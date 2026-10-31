@@ -38,7 +38,7 @@ eleventyExcludeFromCollections: true
           </span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="divide-y divide-base-content/10 md:divide-y-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6">
           {% for post in group.items %}
             {{ postCard(post) }}
           {% endfor %}

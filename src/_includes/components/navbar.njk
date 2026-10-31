@@ -1,5 +1,5 @@
 <header class="border-b border-base-content/10 bg-base-100/80 backdrop-blur-md sticky top-0 z-50">
-  <div class="max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
       <!-- Brand Name: Indu Ghosh in Fraunces font with no icon and no description -->
       <a
@@ -46,34 +46,37 @@
         <button
           id="mobile-menu-button"
           type="button"
-          class="md:hidden btn btn-ghost btn-square btn-sm ml-1 flex items-center justify-center"
+          class="md:hidden btn btn-ghost btn-square btn-sm ml-1 flex items-center justify-center transition-transform"
           aria-label="Toggle Navigation Menu"
           aria-expanded="false"
         >
-          <i class="ph ph-list text-xl"></i>
+          <i id="hamburger-icon" class="ph ph-list text-xl"></i>
+          <i id="close-icon" class="ph ph-x text-xl hidden"></i>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
+    <!-- Mobile Dropdown Menu (Animated via GSAP in app.js) -->
     <div
       id="mobile-menu"
-      class="hidden md:hidden pb-4 pt-2 border-t border-base-content/10 space-y-1"
+      class="hidden md:hidden overflow-hidden"
     >
-      {% for item in site.navigation %}
-        {%
-          set isActive = (page.url == item.url) or (item.url != '/' and page.url.startsWith(item.url))
-        %}
-        <a
-          href="{{ item.url }}"
-          class="block px-3 py-2 rounded-lg text-sm font-medium {{ 'bg-base-200 text-primary font-bold' if isActive else 'text-base-content/70 hover:text-base-content hover:bg-base-200' }}"
-          {% if isActive %}
-            aria-current="page"
-          {% endif %}
-        >
-          {{ item.name }}
-        </a>
-      {% endfor %}
+      <div id="mobile-menu-inner" class="pb-4 pt-2 border-t border-base-content/10 space-y-1">
+        {% for item in site.navigation %}
+          {%
+            set isActive = (page.url == item.url) or (item.url != '/' and page.url.startsWith(item.url))
+          %}
+          <a
+            href="{{ item.url }}"
+            class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium transition-colors {{ 'bg-base-200 text-primary font-bold' if isActive else 'text-base-content/70 hover:text-base-content hover:bg-base-200' }}"
+            {% if isActive %}
+              aria-current="page"
+            {% endif %}
+          >
+            {{ item.name }}
+          </a>
+        {% endfor %}
+      </div>
     </div>
   </div>
 </header>

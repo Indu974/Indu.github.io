@@ -79,12 +79,10 @@ export default async function (eleventyConfig) {
     if (langLabel === "PY") langLabel = "PYTHON";
     if (langLabel === "YML") langLabel = "YAML";
     if (langLabel === "JINJA2" || langLabel === "JINJA" || langLabel === "NJK") langLabel = "NUNJUCKS / JINJA";
-    if (langLabel === "TXT" || langLabel === "TEXT") langLabel = "";
+    if (langLabel === "TXT" || langLabel === "TEXT" || !langLabel) langLabel = "ARCHITECTURE";
 
     const isDiagram = !rawLang || rawLang === "txt" || rawLang === "text";
-    const badgeHtml = langLabel
-      ? `<span class="code-lang-badge">${langLabel}</span>`
-      : "";
+    const badgeHtml = `<span class="code-lang-badge">${langLabel}</span>`;
 
     return `<div class="code-block-wrapper not-prose ${isDiagram ? "is-diagram" : ""}"><div class="code-block-corner-controls">${badgeHtml}<button type="button" class="code-copy-floating-btn" aria-label="Copy code to clipboard"><i class="ph ph-copy text-sm"></i><span>Copy</span></button></div>${renderedCode}</div>`;
   };

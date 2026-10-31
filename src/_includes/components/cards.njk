@@ -94,13 +94,13 @@
 {% endmacro %}
 
 {# =====================================================================
-   BLOG POST CARD MACRO
+   BLOG POST CARD MACRO (Mobile List Item / Desktop Card)
    ===================================================================== #}
 {% macro postCard(post) %}
-  <article class="motion-card card bg-base-200/70 border border-base-content/10 hover:border-primary/50 transition-all duration-300 flex flex-col justify-between">
-    <div class="card-body p-6">
+  <article class="motion-card group transition-all duration-200 py-5 md:py-6 md:px-6 md:rounded-2xl bg-transparent md:bg-base-200/70 border-0 md:border md:border-base-content/10 md:hover:border-primary/50 md:shadow-xs md:hover:shadow-xl md:hover:shadow-primary/5 flex flex-col justify-between">
+    <div>
       <div class="flex items-center gap-2.5 text-xs text-base-content/60 mb-2">
-        <time datetime="{{ post.date | htmlDateString }}">{{
+        <time datetime="{{ post.date | htmlDateString }}" class="font-mono">{{
           post.date | readableDate
         }}</time>
         <span>&middot;</span>
@@ -112,21 +112,25 @@
         {% endif %}
       </div>
 
-      <h3 class="card-title text-xl font-bold text-base-content hover:text-primary transition-colors">
-        <a href="{{ post.url }}">
-          {{ post.data.title }}
+      <h3 class="text-lg sm:text-xl font-bold text-base-content group-hover:text-primary transition-colors leading-snug">
+        <a href="{{ post.url }}" class="flex items-center justify-between gap-3">
+          <span>{{ post.data.title }}</span>
+          <i class="ph ph-arrow-right text-base text-base-content/40 group-hover:text-primary group-hover:translate-x-1 transition-all md:hidden shrink-0"></i>
         </a>
       </h3>
 
-      <p class="text-sm text-base-content/70 leading-relaxed mt-2">
+      <p class="text-sm text-base-content/70 leading-relaxed mt-2 line-clamp-2 md:line-clamp-3">
         {{ post.data.description or post.data.excerpt }}
       </p>
     </div>
 
-    <div class="px-6 pb-6 pt-2 flex items-center justify-between text-xs font-semibold text-primary">
+    <!-- Desktop-only Read Article link -->
+    <div class="hidden md:flex items-center justify-between pt-4 mt-auto text-xs font-semibold text-primary">
       <a
         href="{{ post.url }}"
-        class="inline-flex items-center gap-1.5 hover:underline"
+        class="inline-flex items-center gap-1.5 group-hover:underline"
+        tabindex="-1"
+        aria-hidden="true"
       >
         <span>Read Article</span>
         <i class="ph ph-arrow-right text-xs"></i>

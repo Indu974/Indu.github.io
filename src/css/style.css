@@ -310,11 +310,28 @@ pre.shiki .line {
 }
 
 /* ASCII / Architecture diagrams: tighter line-height so box-drawing characters (┌, ─, │, └) connect */
+.is-diagram pre.shiki,
+pre.shiki:has(code.language-txt),
+pre.shiki:has(code.language-text) {
+  white-space: pre !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+  letter-spacing: 0 !important;
+}
+
+.is-diagram pre.shiki code,
+pre.shiki:has(code.language-txt) code,
+pre.shiki:has(code.language-text) code {
+  display: block !important;
+  white-space: pre !important;
+}
+
 .is-diagram pre.shiki .line,
 pre.shiki:has(code.language-txt) .line,
 pre.shiki:has(code.language-text) .line {
-  line-height: 1.25 !important;
-  min-height: 1.25em !important;
+  display: block !important;
+  line-height: 1.2 !important;
+  min-height: 1.2em !important;
+  white-space: pre !important;
 }
 
 /* Line numbers apply only to programming languages (never ASCII diagrams) */

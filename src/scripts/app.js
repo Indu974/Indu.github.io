@@ -1,5 +1,5 @@
 import { gsap } from "gsap";
-import { animate, spring, inView } from "motion";
+import { inView } from "motion";
 import Lenis from "lenis";
 
 function initApp() {
@@ -143,43 +143,175 @@ function initApp() {
   });
 
   // =========================================================================
-  // 2. MOBILE MENU ACCESSIBILITY TOGGLE
+  // 2. ANIMATED MOBILE HAMBURGER MENU (GSAP Height Reveal + Icon Morph)
   // =========================================================================
   const menuBtn = document.getElementById("mobile-menu-button");
   const mobileNav = document.getElementById("mobile-menu");
+  const hamburgerIcon = document.getElementById("hamburger-icon");
+  const closeIcon = document.getElementById("close-icon");
+  let isMenuOpen = false;
+
+  function openMobileMenu() {
+    isMenuOpen = true;
+    menuBtn?.setAttribute("aria-expanded", "true");
+
+    // Animate hamburger to close cross
+    if (hamburgerIcon && closeIcon) {
+      gsap.to(hamburgerIcon, {
+        scale: 0,
+        rotate: 90,
+        duration: 0.18,
+        ease: "power2.in",
+        onComplete: () => {
+          hamburgerIcon.classList.add("hidden");
+          closeIcon.classList.remove("hidden");
+          gsap.fromTo(
+            closeIcon,
+            { scale: 0, rotate: -90 },
+            { scale: 1, rotate: 0, duration: 0.22, ease: "back.out(2)" }
+          );
+        },
+      });
+    }
+
+    // Expand mobile nav smoothly
+    mobileNav.classList.remove("hidden");
+    const targetHeight = mobileNav.scrollHeight;
+
+    gsap.killTweensOf(mobileNav);
+    gsap.fromTo(
+      mobileNav,
+      { height: 0, opacity: 0 },
+      {
+        height: targetHeight,
+        opacity: 1,
+        duration: 0.35,
+        ease: "power3.out",
+        onComplete: () => {
+          mobileNav.style.height = "auto";
+        },
+      }
+    );
+
+    // Stagger navigation link entries
+    const navLinks = mobileNav.querySelectorAll(".mobile-nav-link");
+    if (navLinks.length > 0) {
+      gsap.fromTo(
+        navLinks,
+        { opacity: 0, y: -8, x: -6 },
+        {
+          opacity: 1,
+          y: 0,
+          x: 0,
+          duration: 0.25,
+          stagger: 0.04,
+          ease: "power2.out",
+          delay: 0.05,
+        }
+      );
+    }
+  }
+
+  function closeMobileMenu(immediate = false) {
+    if (!isMenuOpen) return;
+    isMenuOpen = false;
+    menuBtn?.setAttribute("aria-expanded", "false");
+
+    // Animate close cross back to hamburger
+    if (hamburgerIcon && closeIcon) {
+      if (immediate) {
+        closeIcon.classList.add("hidden");
+        hamburgerIcon.classList.remove("hidden");
+        gsap.set(hamburgerIcon, { scale: 1, rotate: 0 });
+      } else {
+        gsap.to(closeIcon, {
+          scale: 0,
+          rotate: -90,
+          duration: 0.18,
+          ease: "power2.in",
+          onComplete: () => {
+            closeIcon.classList.add("hidden");
+            hamburgerIcon.classList.remove("hidden");
+            gsap.fromTo(
+              hamburgerIcon,
+              { scale: 0, rotate: 90 },
+              { scale: 1, rotate: 0, duration: 0.22, ease: "back.out(2)" }
+            );
+          },
+        });
+      }
+    }
+
+    if (immediate) {
+      mobileNav.classList.add("hidden");
+      mobileNav.style.height = "";
+      mobileNav.style.opacity = "";
+      return;
+    }
+
+    gsap.killTweensOf(mobileNav);
+    gsap.to(mobileNav, {
+      height: 0,
+      opacity: 0,
+      duration: 0.25,
+      ease: "power3.in",
+      onComplete: () => {
+        mobileNav.classList.add("hidden");
+        mobileNav.style.height = "";
+        mobileNav.style.opacity = "";
+      },
+    });
+  }
+
   if (menuBtn && mobileNav) {
     menuBtn.addEventListener("click", () => {
-      const isExpanded = menuBtn.getAttribute("aria-expanded") === "true";
-      menuBtn.setAttribute("aria-expanded", !isExpanded);
-      mobileNav.classList.toggle("hidden");
+      if (isMenuOpen) {
+        closeMobileMenu();
+      } else {
+        openMobileMenu();
+      }
+    });
+
+    // Close menu smoothly when clicking any nav link
+    mobileNav.querySelectorAll(".mobile-nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        closeMobileMenu();
+      });
+    });
+
+    // Automatically reset when resizing to desktop
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 768 && isMenuOpen) {
+        closeMobileMenu(true);
+      }
     });
   }
 
   // =========================================================================
-  // 3. MOTION HERO & SECTION ENTRANCE
+  // 3. HERO & SECTION ENTRANCE (GSAP)
   // =========================================================================
   const heroElements = document.querySelectorAll(".motion-hero");
   if (heroElements.length > 0) {
-    animate(
+    gsap.fromTo(
       heroElements,
-      { opacity: [0, 1], y: [20, 0] },
-      { delay: (i) => i * 0.1, duration: 0.6, easing: spring({ damping: 18, stiffness: 120 }) }
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: "power2.out" }
     );
   }
 
   inView("section", (info) => {
     const cards = info.target.querySelectorAll(".motion-card");
     if (cards.length > 0) {
-      animate(
+      gsap.fromTo(
         cards,
-        { opacity: [0, 1], y: [24, 0] },
-        { delay: (i) => i * 0.08, duration: 0.5, easing: spring({ damping: 20, stiffness: 140 }) }
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: "power2.out" }
       );
     }
   });
 
   // =========================================================================
-  // 4. INTERACTIVE 3D PERSPECTIVE CARD TILT & 5. MAGNETIC BUTTONS
+  // 4. INTERACTIVE 3D PERSPECTIVE CARD TILT & 5. MAGNETIC BUTTONS (GSAP)
   // =========================================================================
   if (!prefersReducedMotion) {
     const tiltCards = document.querySelectorAll(".motion-card");
@@ -199,11 +331,11 @@ function initApp() {
       });
 
       card.addEventListener("mouseleave", () => {
-        animate(
-          card,
-          { transform: "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)" },
-          { easing: spring({ damping: 15, stiffness: 180 }) }
-        );
+        gsap.to(card, {
+          transform: "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)",
+          duration: 0.45,
+          ease: "power2.out",
+        });
       });
     });
 
@@ -214,19 +346,21 @@ function initApp() {
         const x = e.clientX - (rect.left + rect.width / 2);
         const y = e.clientY - (rect.top + rect.height / 2);
 
-        animate(
-          btn,
-          { x: x * 0.25, y: y * 0.25 },
-          { duration: 0.2, easing: "ease-out" }
-        );
+        gsap.to(btn, {
+          x: x * 0.25,
+          y: y * 0.25,
+          duration: 0.2,
+          ease: "power2.out",
+        });
       });
 
       btn.addEventListener("mouseleave", () => {
-        animate(
-          btn,
-          { x: 0, y: 0 },
-          { easing: spring({ damping: 12, stiffness: 200 }) }
-        );
+        gsap.to(btn, {
+          x: 0,
+          y: 0,
+          duration: 0.4,
+          ease: "elastic.out(1, 0.4)",
+        });
       });
     });
   }
