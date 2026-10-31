@@ -37,10 +37,14 @@
         <div class="flex flex-wrap gap-1.5 mt-4">
           {% for tag in pTags %}
             {% if tag != "project" %}
+              {% set icon = tag | deviconClass %}
               <span
-                class="px-2 py-0.5 rounded text-xs font-mono bg-base-300/70 text-base-content/80 border border-base-content/5"
+                class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-mono bg-base-300/70 text-base-content/80 border border-base-content/5"
               >
-                {{ tag }}
+                {% if icon %}
+                  <i class="{{ icon }} text-xs"></i>
+                {% endif %}
+                <span>{{ tag }}</span>
               </span>
             {% endif %}
           {% endfor %}
@@ -245,10 +249,14 @@
     {% if item.technologies %}
       <div class="flex flex-wrap gap-1.5">
         {% for tech in item.technologies %}
+          {% set icon = tech | deviconClass %}
           <span
-            class="px-2 py-0.5 rounded text-xs font-mono bg-base-300/80 text-base-content/80 border border-base-content/5"
+            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-mono bg-base-300/80 text-base-content/80 border border-base-content/5"
           >
-            {{ tech }}
+            {% if icon %}
+              <i class="{{ icon }} text-xs"></i>
+            {% endif %}
+            <span>{{ tech }}</span>
           </span>
         {% endfor %}
       </div>

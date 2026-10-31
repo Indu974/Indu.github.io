@@ -30,37 +30,15 @@ description: Learn more about Indu Ghosh, background, engineering principles, an
       <h2 class="text-2xl font-bold text-base-content mb-6">What I Focus On</h2>
       
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="motion-card card bg-base-200/70 border border-base-content/10 p-5">
-          <span class="text-xs font-mono font-bold text-primary mb-2">01</span>
-          <h3 class="font-bold text-base text-base-content mb-1">Component Systems</h3>
-          <p class="text-sm text-base-content/70">
-            Designing tokenized, composable component libraries that scale across multiple platforms and apps.
-          </p>
-        </div>
-
-        <div class="motion-card card bg-base-200/70 border border-base-content/10 p-5">
-          <span class="text-xs font-mono font-bold text-primary mb-2">02</span>
-          <h3 class="font-bold text-base text-base-content mb-1">Web Performance</h3>
-          <p class="text-sm text-base-content/70">
-            Optimizing Core Web Vitals, tree-shaking, minimal bundles, and asset pipeline tuning.
-          </p>
-        </div>
-
-        <div class="motion-card card bg-base-200/70 border border-base-content/10 p-5">
-          <span class="text-xs font-mono font-bold text-primary mb-2">03</span>
-          <h3 class="font-bold text-base text-base-content mb-1">Static &amp; Jamstack</h3>
-          <p class="text-sm text-base-content/70">
-            Harnessing 11ty, Vite, and modern edge runtimes for zero-friction content publication.
-          </p>
-        </div>
-
-        <div class="motion-card card bg-base-200/70 border border-base-content/10 p-5">
-          <span class="text-xs font-mono font-bold text-primary mb-2">04</span>
-          <h3 class="font-bold text-base text-base-content mb-1">Accessibility (a11y)</h3>
-          <p class="text-sm text-base-content/70">
-            Adhering to WCAG standards, proper ARIA semantics, and keyboard-first user flows.
-          </p>
-        </div>
+        {% for area in about.focusAreas %}
+          <div class="motion-card card bg-base-200/70 border border-base-content/10 p-5">
+            <span class="text-xs font-mono font-bold text-primary mb-2">{{ area.number }}</span>
+            <h3 class="font-bold text-base text-base-content mb-1">{{ area.title }}</h3>
+            <p class="text-sm text-base-content/70">
+              {{ area.description }}
+            </p>
+          </div>
+        {% endfor %}
       </div>
     </div>
 
@@ -68,18 +46,12 @@ description: Learn more about Indu Ghosh, background, engineering principles, an
     <div class="pt-6 border-t border-base-content/10 space-y-4">
       <h2 class="text-2xl font-bold text-base-content">Engineering Principles</h2>
       <ul class="space-y-3 text-sm">
-        <li class="flex items-start gap-3">
-          <span class="text-primary font-bold mt-0.5">✓</span>
-          <span><strong class="text-base-content">Simplicity beats cleverness:</strong> Write code that is easy to delete, easy to reason about, and straightforward to test.</span>
-        </li>
-        <li class="flex items-start gap-3">
-          <span class="text-primary font-bold mt-0.5">✓</span>
-          <span><strong class="text-base-content">Progressive enhancement:</strong> The web works best when core content is accessible first, then enhanced with scripts.</span>
-        </li>
-        <li class="flex items-start gap-3">
-          <span class="text-primary font-bold mt-0.5">✓</span>
-          <span><strong class="text-base-content">Open by default:</strong> Share knowledge, write in public, and build tools that empower the wider developer community.</span>
-        </li>
+        {% for principle in about.principles %}
+          <li class="flex items-start gap-3">
+            <span class="text-primary font-bold mt-0.5">✓</span>
+            <span><strong class="text-base-content">{{ principle.title }}:</strong> {{ principle.description }}</span>
+          </li>
+        {% endfor %}
       </ul>
     </div>
 

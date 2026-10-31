@@ -6,7 +6,7 @@ date: 2025-08-01
 year: "2025"
 featured: true
 status: "Open Source"
-role: "Creator & Lead Full-Stack Architect"
+role: "Creator & Full-Stack Developer"
 timeline: "3 Months · 2025"
 focus: "Static Sites, Git API, Markdown"
 outcome: "Built an open-source headless publishing system with zero database dependencies, adopted by over 450 technical writers and developer blogs."

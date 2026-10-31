@@ -6,7 +6,7 @@ date: 2026-02-15
 year: "2026"
 featured: true
 status: "Production"
-role: "Lead Design Systems Engineer"
+role: "Design Systems Engineer"
 timeline: "6 Months · 2025 - 2026"
 focus: "Tokens, Accessibility, Storybook"
 outcome: "Reduced time-to-ship for new UI features by 42%, cut bundle size by 60%, and established 100% WCAG 2.2 AAA accessibility compliance across 6 core product suites."
@@ -23,7 +23,7 @@ Across our rapidly expanding product portfolio of six core web applications, use
 - **Accessibility Bottlenecks**: Over 30 legacy UI components failed keyboard navigation, focus trapping, and WCAG contrast checks, posing major accessibility risks.
 - **Performance Bloat**: Different apps imported disparate utility libraries and un-treeshaken icon packs, inflating client bundle sizes by hundreds of kilobytes.
 
-As Lead Design Systems Engineer, my objective was to engineer a unified, headless-first design system with automated design token distribution and 100% accessibility compliance.
+As frontend and design systems developer, my objective was to engineer a unified, headless-first design system with automated design token distribution and 100% accessibility compliance.
 
 ---
 

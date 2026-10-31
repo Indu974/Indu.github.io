@@ -1,0 +1,47 @@
+---
+layout: layouts/page.njk
+title: Page Not Found (404)
+description: The page you are looking for does not exist or has been moved.
+permalink: 404.html
+eleventyExcludeFromCollections: true
+---
+
+<div class="py-16 sm:py-24 text-center max-w-xl mx-auto space-y-6">
+  <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-base-200/80 border border-base-content/10 shadow-xs mb-2">
+    <i class="ph ph-compass text-4xl text-primary animate-pulse"></i>
+  </div>
+
+  <div class="space-y-2">
+    <span class="text-xs font-mono font-bold uppercase tracking-wider text-primary">Error 404</span>
+    <h1 class="text-3xl sm:text-5xl font-black text-base-content tracking-tight">
+      Lost in Cyberspace
+    </h1>
+    <p class="text-base text-base-content/70 leading-relaxed pt-2">
+      The link you clicked may be broken, outdated, or the page may have been moved. Let's get you back on track.
+    </p>
+  </div>
+
+  <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
+    <a
+      href="/"
+      class="btn btn-primary motion-magnetic shadow-sm flex items-center gap-2"
+    >
+      <i class="ph ph-house text-base"></i>
+      <span>Back to Homepage</span>
+    </a>
+    <a
+      href="/projects/"
+      class="btn btn-outline motion-magnetic flex items-center gap-2"
+    >
+      <i class="ph ph-folder-open text-base"></i>
+      <span>Browse Projects</span>
+    </a>
+    <a
+      href="/blog/"
+      class="btn btn-ghost motion-magnetic flex items-center gap-2"
+    >
+      <i class="ph ph-article text-base"></i>
+      <span>Read Blog</span>
+    </a>
+  </div>
+</div>

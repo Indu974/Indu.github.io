@@ -8,39 +8,40 @@
   },
   "experience": [
     {
-      "role": "Senior Frontend Engineer",
-      "company": "Veloce Technologies",
-      "location": "San Francisco, CA",
-      "period": "2023 - Present",
+      "role": "Software Engineering Intern",
+      "company": "InnoWave Solutions",
+      "location": "Kolkata, India",
+      "period": "Jan 2024 - Jun 2024",
       "highlights": [
-        "Led the migration of core dashboard to a modular design system, cutting bundle size by 42% and boosting Core Web Vitals to 99+.",
-        "Architected real-time telemetry streaming components using WebSockets and Canvas rendering.",
-        "Mentored junior engineers and championed automated accessibility testing across CI/CD."
+        "Developed modular, accessible UI components with Tailwind CSS and TypeScript, improving web accessibility compliance and achieving 98+ Lighthouse scores.",
+        "Engineered real-time dashboard widgets using WebSockets and client-side caching to reduce server round-trips by 35%.",
+        "Configured automated unit tests and accessibility audits (axe-core) within GitHub Actions CI/CD pipelines."
       ],
-      "technologies": ["TypeScript", "React", "Tailwind CSS", "Vite", "Node.js", "WebSockets"]
+      "technologies": ["TypeScript", "React", "Tailwind CSS", "Vite", "WebSockets", "Jest"]
     },
     {
-      "role": "Full-Stack Software Engineer",
-      "company": "PulseGrid Cloud",
-      "location": "Seattle, WA (Remote)",
-      "period": "2021 - 2023",
+      "role": "Full-Stack Developer Trainee",
+      "company": "CloudByte Technologies",
+      "location": "Remote, India",
+      "period": "Jul 2023 - Dec 2023",
       "highlights": [
-        "Built distributed background job processing pipelines capable of processing 10M+ daily events.",
-        "Developed external REST & GraphQL APIs with token bucket rate limiting and zero-downtime deployment pipelines.",
-        "Collaborated with product design to build interactive analytics charts and CSV report generators."
+        "Built and documented RESTful API endpoints with Node.js, Express, and PostgreSQL, implementing token bucket rate limiting and robust error handling.",
+        "Assisted in developing background worker queues with Redis to handle asynchronous batch processing.",
+        "Collaborated with product designers to implement interactive data visualization charts and CSV export utilities."
       ],
-      "technologies": ["Go", "Node.js", "PostgreSQL", "Redis", "Docker", "GraphQL"]
+      "technologies": ["JavaScript (ESNext)", "Node.js", "Express", "PostgreSQL", "Redis", "Docker"]
     },
     {
-      "role": "Frontend Developer",
-      "company": "PixelCraft Studios",
-      "location": "Boston, MA",
-      "period": "2019 - 2021",
+      "role": "Open-Source Contributor & Web Project Intern",
+      "company": "DevCircle Collective",
+      "location": "Remote",
+      "period": "2022 - 2023",
       "highlights": [
-        "Delivered responsive, SEO-optimized web applications and marketing experiences for high-growth startups.",
-        "Authored reusable static site generation starter kits and component libraries used across 15+ client engagements."
+        "Authored reusable static site generation starter kits and component documentation with Eleventy and modern CSS.",
+        "Contributed bug fixes, documentation improvements, and performance patches to community open-source repositories.",
+        "Conducted peer code reviews and mentored junior cohort members in Git workflows and responsive design principles."
       ],
-      "technologies": ["JavaScript", "HTML5/CSS3", "Eleventy", "Tailwind CSS", "REST APIs"]
+      "technologies": ["HTML5/Modern CSS", "JavaScript", "Eleventy (11ty)", "Git", "REST APIs"]
     }
   ],
   "education": [
@@ -58,20 +59,20 @@
     },
     {
       "category": "Frontend & Frameworks",
-      "items": ["Tailwind CSS v4", "Eleventy (11ty)", "React / Next.js", "Vite", "Web Components", "Storybook"]
+      "items": ["Tailwind CSS v4", "Eleventy (11ty)", "React / Next.js", "Vite", "DaisyUI", "Web Components"]
     },
     {
       "category": "Backend & Storage",
-      "items": ["Node.js", "PostgreSQL", "Redis", "REST APIs", "GraphQL", "SQLite"]
+      "items": ["Node.js", "Express", "PostgreSQL", "Redis", "REST APIs", "SQLite"]
     },
     {
       "category": "DevOps & Tooling",
-      "items": ["Git & GitHub Actions", "Docker", "Linux / Bash", "Vercel / Cloudflare Pages", "Vitest", "Playwright"]
+      "items": ["Git & GitHub Actions", "Docker", "Linux / Bash", "Vercel / Netlify", "Playwright", "Jest"]
     }
   ],
   "certifications": [
     {
-      "name": "AWS Certified Solutions Architect",
+      "name": "AWS Certified Solutions Architect – Associate",
       "issuer": "Amazon Web Services",
       "year": "2024"
     },
@@ -82,4 +83,3 @@
     }
   ]
 }
-

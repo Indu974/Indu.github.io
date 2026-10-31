@@ -21,43 +21,6 @@ title: Home
         {{ site.author.role }} based in {{ site.author.location }}.
       </p>
 
-      <!-- GSAP Vertical Clock Ticker Component -->
-      <div class="motion-hero flex items-center gap-3 py-1">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-base-200/80 border border-base-content/10 text-xs font-mono shrink-0 shadow-2xs">
-          <i id="clock-ticker-icon" class="ph ph-clock-countdown text-primary text-base inline-block"></i>
-          <span class="text-base-content/70 uppercase tracking-wider font-semibold">Live Focus</span>
-        </div>
-
-        <div class="relative h-10 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)] w-full max-w-lg" id="clock-ticker-viewport">
-          <ul class="m-0 p-0 list-none space-y-0" id="clock-ticker-track">
-            <li class="h-10 flex items-center gap-2 font-mono text-sm sm:text-base font-bold text-primary">
-              <span class="text-base-content/40 text-xs font-normal">01:00</span>
-              <span>⚡ Full-Stack Web &amp; Frontend Architecture</span>
-            </li>
-            <li class="h-10 flex items-center gap-2 font-mono text-sm sm:text-base font-bold text-secondary">
-              <span class="text-base-content/40 text-xs font-normal">02:00</span>
-              <span>🎨 Token Design Systems &amp; WCAG AAA Primitives</span>
-            </li>
-            <li class="h-10 flex items-center gap-2 font-mono text-sm sm:text-base font-bold text-accent">
-              <span class="text-base-content/40 text-xs font-normal">03:00</span>
-              <span>🦀 High-Throughput Rust &amp; Tokio Microservices</span>
-            </li>
-            <li class="h-10 flex items-center gap-2 font-mono text-sm sm:text-base font-bold text-primary">
-              <span class="text-base-content/40 text-xs font-normal">04:00</span>
-              <span>🐹 Offline-First Go &amp; Embedded SQLite Tools</span>
-            </li>
-            <li class="h-10 flex items-center gap-2 font-mono text-sm sm:text-base font-bold text-secondary">
-              <span class="text-base-content/40 text-xs font-normal">05:00</span>
-              <span>✨ Interactive 60fps Microinteractions &amp; GSAP</span>
-            </li>
-            <li class="h-10 flex items-center gap-2 font-mono text-sm sm:text-base font-bold text-accent">
-              <span class="text-base-content/40 text-xs font-normal">06:00</span>
-              <span>🌐 Modern Static Sites &amp; Serverless Edge Apps</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
       <p class="motion-hero text-base sm:text-lg text-base-content/70 max-w-2xl leading-relaxed">
         {{ site.author.bio }}
       </p>
@@ -90,29 +53,15 @@ title: Home
       <!-- DaisyUI Stats Component -->
       <div class="motion-hero pt-4">
         <div class="stats stats-vertical sm:stats-horizontal shadow-sm bg-base-200/60 border border-base-content/10 w-full sm:w-auto">
-          <div class="stat py-3 px-6">
-            <div class="stat-title text-xs font-mono">Experience</div>
-            <div class="stat-value text-2xl text-primary font-black">
-              Fresher
+          {% for stat in stats %}
+            <div class="stat py-3 px-6">
+              <div class="stat-title text-xs font-mono">{{ stat.title }}</div>
+              <div class="stat-value text-2xl {{ stat.color or 'text-primary' }} font-black">
+                {{ stat.value }}
+              </div>
+              <div class="stat-desc text-[11px]">{{ stat.description }}</div>
             </div>
-            <div class="stat-desc text-[11px]">Ready to Build &middot; Open to Roles</div>
-          </div>
-
-          <div class="stat py-3 px-6">
-            <div class="stat-title text-xs font-mono">Academics</div>
-            <div class="stat-value text-2xl text-secondary font-black">
-              8.8 CGPA
-            </div>
-            <div class="stat-desc text-[11px]">B.Tech in Computer Science</div>
-          </div>
-
-          <div class="stat py-3 px-6">
-            <div class="stat-title text-xs font-mono">Credentials</div>
-            <div class="stat-value text-2xl text-accent font-black">
-              4+ Completed
-            </div>
-            <div class="stat-desc text-[11px]">Trainings, Internships &amp; Certs</div>
-          </div>
+          {% endfor %}
         </div>
       </div>
     </div>
@@ -143,57 +92,36 @@ title: Home
   </div>
 </section>
 
-<!-- Interactive Mechanical Clock Ticker Strip -->
-<section class="border-y border-base-content/10 bg-base-200/50 py-4 overflow-hidden">
-  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-      
-      <!-- Left indicator with live blinking dot -->
-      <div class="flex items-center gap-2.5 font-mono text-xs text-base-content/70">
-        <span class="relative flex h-2 w-2">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-success"></span>
-        </span>
-        <span class="font-bold uppercase tracking-wider text-base-content">Ticking 24/7</span>
-        <span class="text-base-content/30">&middot;</span>
-        <span>IST (UTC+5:30)</span>
-      </div>
-
-      <!-- Center Dual Clock Reel Ticker -->
-      <div class="flex items-center gap-4 sm:gap-6 font-mono text-xs sm:text-sm">
-        <div class="flex items-center gap-2">
-          <span class="text-base-content/40 uppercase">Status:</span>
-          <div class="h-6 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)]" id="clock-sub-viewport-1">
-            <ul class="m-0 p-0 list-none font-bold text-primary space-y-0" id="clock-sub-track-1">
-              <li class="h-6 flex items-center">Open to Full-Time Roles</li>
-              <li class="h-6 flex items-center">Open for Web Collaborations</li>
-              <li class="h-6 flex items-center">Shipping Open Source</li>
-              <li class="h-6 flex items-center">Continuous Learning</li>
-            </ul>
+<!-- Simple Seamless Infinite Horizontal Tech Marquee using Devicon -->
+<section
+  class="border-y border-base-content/10 bg-base-200/40 py-5 overflow-hidden select-none"
+  aria-label="Technologies and Core Stack"
+>
+  <div class="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+    <div class="animate-infinite-scroll flex items-center gap-4 sm:gap-6 w-max">
+      <!-- Track 1 -->
+      <div class="flex items-center gap-4 sm:gap-6 shrink-0">
+        {% for skill in techstack %}
+          <div class="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-base-100 border border-base-content/10 shadow-2xs hover:border-primary/40 hover:bg-base-200/50 transition-colors shrink-0 cursor-default">
+            <i class="{{ skill.icon }} text-xl"></i>
+            <span
+              class="text-xs sm:text-sm font-mono font-bold text-base-content/85"
+            >{{ skill.name }}</span>
           </div>
-        </div>
+        {% endfor %}
+      </div>
 
-        <span class="text-base-content/20 hidden sm:inline">&vert;</span>
-
-        <div class="hidden sm:flex items-center gap-2">
-          <span class="text-base-content/40 uppercase">Stack:</span>
-          <div class="h-6 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)]" id="clock-sub-viewport-2">
-            <ul class="m-0 p-0 list-none font-bold text-secondary space-y-0" id="clock-sub-track-2">
-              <li class="h-6 flex items-center">TypeScript &middot; React &middot; Tailwind</li>
-              <li class="h-6 flex items-center">Go &middot; Rust &middot; SQLite</li>
-              <li class="h-6 flex items-center">Eleventy v3 &middot; GSAP Motion</li>
-              <li class="h-6 flex items-center">HTML5 &middot; WCAG 2.2 AAA</li>
-            </ul>
+      <!-- Track 2 (Identical duplicate for seamless continuous loop) -->
+      <div class="flex items-center gap-4 sm:gap-6 shrink-0" aria-hidden="true">
+        {% for skill in techstack %}
+          <div class="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-base-100 border border-base-content/10 shadow-2xs hover:border-primary/40 hover:bg-base-200/50 transition-colors shrink-0 cursor-default">
+            <i class="{{ skill.icon }} text-xl"></i>
+            <span
+              class="text-xs sm:text-sm font-mono font-bold text-base-content/85"
+            >{{ skill.name }}</span>
           </div>
-        </div>
+        {% endfor %}
       </div>
-
-      <!-- Right indicator -->
-      <div class="flex items-center gap-1.5 text-xs font-mono text-base-content/50">
-        <i class="ph ph-hourglass-high text-primary animate-spin" style="animation-duration: 4s;"></i>
-        <span>Infinite Clock Loop</span>
-      </div>
-
     </div>
   </div>
 </section>
@@ -218,7 +146,9 @@ title: Home
 
     <!-- Reusable Project Cards Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {% set homeProjects = collections.project | reverse if collections.project.length > 0 else projects %}
+      {%
+        set homeProjects = collections.project | reverse if collections.project.length > 0 else projects
+      %}
       {% for project in homeProjects | slice(3) %}
         {{ projectCard(project) }}
       {% endfor %}
@@ -228,7 +158,7 @@ title: Home
 
 <!-- Latest Articles Section -->
 <section class="py-16 sm:py-20 border-t border-base-content/10">
-  <div class="max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
       <div>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-base-content">
@@ -262,7 +192,7 @@ title: Home
 
 <!-- Friends & Network Spotlight Section -->
 <section class="py-16 sm:py-20 border-t border-base-content/10 bg-base-200/30">
-  <div class="max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
       <div>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-base-content">
@@ -291,7 +221,10 @@ title: Home
 <dialog id="contact_modal" class="modal">
   <div class="modal-box bg-base-200 border border-base-content/10">
     <form method="dialog">
-      <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2" aria-label="Close modal">
+      <button
+        class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
+        aria-label="Close modal"
+      >
         <i class="ph ph-x text-base"></i>
       </button>
     </form>
@@ -299,8 +232,8 @@ title: Home
       Get in Touch with {{ site.author.name }}
     </h3>
     <p class="py-3 text-sm text-base-content/70">
-      Have a question, collaboration proposal, or just want to talk shop about web
-      performance and UI engineering? Reach out on GitHub or LinkedIn.
+      Have a question, collaboration proposal, or just want to talk shop about
+      web performance and UI engineering? Reach out on GitHub or LinkedIn.
     </p>
 
     <div class="space-y-3 py-2">

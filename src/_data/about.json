@@ -1,0 +1,38 @@
+{
+  "focusAreas": [
+    {
+      "number": "01",
+      "title": "Component Systems",
+      "description": "Designing tokenized, composable component libraries that scale across multiple platforms and apps."
+    },
+    {
+      "number": "02",
+      "title": "Web Performance",
+      "description": "Optimizing Core Web Vitals, tree-shaking, minimal bundles, and asset pipeline tuning."
+    },
+    {
+      "number": "03",
+      "title": "Static & Jamstack",
+      "description": "Harnessing 11ty, Vite, and modern edge runtimes for zero-friction content publication."
+    },
+    {
+      "number": "04",
+      "title": "Accessibility (a11y)",
+      "description": "Adhering to WCAG standards, proper ARIA semantics, and keyboard-first user flows."
+    }
+  ],
+  "principles": [
+    {
+      "title": "Simplicity beats cleverness",
+      "description": "Write code that is easy to delete, easy to reason about, and straightforward to test."
+    },
+    {
+      "title": "Progressive enhancement",
+      "description": "The web works best when core content is accessible first, then enhanced with scripts."
+    },
+    {
+      "title": "Open by default",
+      "description": "Share knowledge, write in public, and build tools that empower the wider developer community."
+    }
+  ]
+}

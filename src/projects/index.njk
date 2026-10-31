@@ -2,6 +2,7 @@
 layout: layouts/page.njk
 title: Projects & Case Studies
 description: In-depth engineering case studies, systems architecture, and open-source tools designed and built by Indu Ghosh.
+
 ---
 
 {% from "components/page-header.njk" import pageHeader %}
@@ -14,7 +15,9 @@ description: In-depth engineering case studies, systems architecture, and open-s
   )
 }}
 
-{% set projectList = collections.project | reverse if collections.project.length > 0 else projects %}
+{%
+  set projectList = collections.project | reverse if collections.project.length > 0 else projects
+%}
 {% set projectsByYear = projectList | groupByYear %}
 
 <!-- Grouped by Year -->
@@ -26,8 +29,12 @@ description: In-depth engineering case studies, systems architecture, and open-s
         <h2 class="text-2xl font-bold font-mono text-base-content tracking-tight">
           {{ group.year }}
         </h2>
-        <span class="text-xs font-mono text-base-content/50 px-2 py-0.5 rounded-full bg-base-200 border border-base-content/10">
-          {{ group.items.length }} {{ 'case study' if group.items.length == 1 else 'case studies' }}
+        <span
+          class="text-xs font-mono text-base-content/50 px-2 py-0.5 rounded-full bg-base-200 border border-base-content/10"
+        >
+          {{ group.items.length }} {{
+            'case study' if group.items.length == 1 else 'case studies'
+          }}
         </span>
       </div>
 

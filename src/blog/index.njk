@@ -3,15 +3,18 @@ layout: layouts/page.njk
 title: Blog & Writing
 description: Articles, engineering notes, lessons learned, and deep-dives on web development and architecture.
 eleventyExcludeFromCollections: true
+
 ---
 
 {% from "components/page-header.njk" import pageHeader %}
 {% from "components/cards.njk" import postCard %}
 
-{{ pageHeader(
-  "Writing & Notes",
-  "Articles, field notes, and technical writeups covering frontend architecture, Eleventy, Tailwind CSS, DaisyUI, and software design."
-) }}
+{{
+  pageHeader(
+    "Writing & Notes",
+    "Articles, field notes, and technical writeups covering frontend architecture, Eleventy, Tailwind CSS, DaisyUI, and software design."
+  )
+}}
 
 {% set posts = collections.post | reverse %}
 {% set postsByYear = posts | groupByYear %}
@@ -26,8 +29,12 @@ eleventyExcludeFromCollections: true
           <h2 class="text-2xl font-bold font-mono text-base-content tracking-tight">
             {{ group.year }}
           </h2>
-          <span class="text-xs font-mono text-base-content/50 px-2 py-0.5 rounded-full bg-base-200 border border-base-content/10">
-            {{ group.items.length }} {{ 'article' if group.items.length == 1 else 'articles' }}
+          <span
+            class="text-xs font-mono text-base-content/50 px-2 py-0.5 rounded-full bg-base-200 border border-base-content/10"
+          >
+            {{ group.items.length }} {{
+              'article' if group.items.length == 1 else 'articles'
+            }}
           </span>
         </div>
 

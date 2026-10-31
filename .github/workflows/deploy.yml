@@ -1,0 +1,142 @@
+# =============================================================================
+# Deploy to GitHub Pages
+# =============================================================================
+# Builds a static site (Eleventy + Vite) and publishes it to GitHub Pages.
+#
+# Triggers:
+#   - Any push to `main` (except docs-only changes)
+#   - Manual run from the "Actions" tab (workflow_dispatch)
+#
+# One-time setup:
+#   Repo → Settings → Pages → Build and deployment → Source: "GitHub Actions"
+# =============================================================================
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    # Skip deployments when only non-site files change (faster, saves minutes)
+    paths-ignore:
+      - "**.md"
+      - ".gitignore"
+      - "LICENSE"
+  workflow_dispatch:
+
+# -----------------------------------------------------------------------------
+# Permissions (least privilege)
+# -----------------------------------------------------------------------------
+# contents: read   → checkout the code
+# pages: write     → publish to GitHub Pages
+# id-token: write  → verify the deployment source (OIDC)
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# -----------------------------------------------------------------------------
+# Concurrency
+# -----------------------------------------------------------------------------
+# Only one Pages deployment runs at a time. In-progress deployments are NOT
+# cancelled, so a half-finished publish can never leave the site broken.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+# -----------------------------------------------------------------------------
+# Global environment variables
+# -----------------------------------------------------------------------------
+env:
+  # 👉 EDIT ME: your repository name (used as the URL sub-path).
+  # Site URL will be: https://<username>.github.io/<REPO_NAME>/
+  # Use "" for a user/org site (<username>.github.io) or a custom domain.
+  REPO_NAME: "your-repo-name"
+
+  NODE_VERSION: 20
+
+  # Quieter, faster npm
+  NPM_CONFIG_FUND: false
+  NPM_CONFIG_AUDIT: false
+
+jobs:
+  # ===========================================================================
+  # BUILD: install dependencies, compile the site, upload the artifact
+  # ===========================================================================
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10 # Fail fast instead of hanging for 6 hours
+
+    steps:
+      # Shallow clone (default depth 1) is enough and much faster
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Installs Node and caches ~/.npm keyed on package-lock.json
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      # Prepares Pages metadata for the deploy step
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      # Derives BASE_PATH from REPO_NAME and exposes it to all later steps.
+      # Read by .eleventy.js (pathPrefix) and Vite (base).
+      #   REPO_NAME="my-site" → BASE_PATH=/my-site/
+      #   REPO_NAME=""        → BASE_PATH=/
+      - name: Compute base path
+        run: |
+          if [ -n "$REPO_NAME" ]; then
+            echo "BASE_PATH=/$REPO_NAME/" >> "$GITHUB_ENV"
+          else
+            echo "BASE_PATH=/" >> "$GITHUB_ENV"
+          fi
+
+      # Caches Eleventy and Vite build caches between runs for faster rebuilds.
+      # Adjust the paths if your project uses different cache folders.
+      - name: Restore build cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cache
+            node_modules/.vite
+          key: build-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            build-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+            build-${{ runner.os }}-
+
+      # `npm ci` = clean, reproducible install straight from the lockfile
+      - name: Install dependencies
+        run: npm ci --prefer-offline --no-audit --no-fund
+
+      # Runs the "build" script from package.json (Eleventy + Vite)
+      - name: Build static site with 11ty and Vite
+        run: npm run build
+
+      # Uploads the built `_site` folder for the deploy job
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  # ===========================================================================
+  # DEPLOY: publish the uploaded artifact to GitHub Pages
+  # ===========================================================================
+  deploy:
+    name: Deploy to Pages
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    # Shows the live URL on the workflow run and in the repo's Environments tab
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

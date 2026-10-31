@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Experience",
+    "value": "Fresher",
+    "description": "Ready to Build · Open to Roles",
+    "color": "text-primary"
+  },
+  {
+    "title": "Academics",
+    "value": "8.8 CGPA",
+    "description": "B.Tech in Computer Science",
+    "color": "text-secondary"
+  },
+  {
+    "title": "Credentials",
+    "value": "4+ Completed",
+    "description": "Trainings, Internships & Certs",
+    "color": "text-accent"
+  }
+]

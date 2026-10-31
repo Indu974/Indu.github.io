@@ -15,6 +15,7 @@ Single-page applications (SPAs) often bring excessive runtime overhead for conte
 
 Nunjucks macros provide first-class functional components on the server:
 
+{% raw %}
 ```jinja2
 {% macro projectCard(project) %}
   <article class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
@@ -23,14 +24,17 @@ Nunjucks macros provide first-class functional components on the server:
   </article>
 {% endmacro %}
 ```
+{% endraw %}
 
 Whenever you need a project card, you simply invoke:
 
+{% raw %}
 ```jinja2
 {% for item in projects %}
   {{ projectCard(item) }}
 {% endfor %}
 ```
+{% endraw %}
 
 ## Benefits of the Macro Architecture
 

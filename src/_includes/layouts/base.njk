@@ -13,6 +13,22 @@
       content="{{ description or site.description }}"
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{ site.url ~ page.url }}" />
+    {% set pageCover = cover or coverImage or image %}
+    {% set metaImg = (site.url ~ pageCover) if pageCover else (site.url ~ '/images/indu.jpg') %}
+    <meta property="og:image" content="{{ metaImg }}" />
+
+    <!-- Twitter Card Meta -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ title ~ ' | ' ~ site.title if title else site.title }}" />
+    <meta name="twitter:description" content="{{ description or site.description }}" />
+    <meta name="twitter:image" content="{{ metaImg }}" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{{ site.url ~ page.url }}" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
 
     <!-- Prevent theme flicker before paint -->
     <script>
@@ -33,17 +49,28 @@
       rel="stylesheet"
     />
 
+    <!-- Devicon: Programming Languages and Tech Stack Icons -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
     <link rel="stylesheet" href="/css/style.css" />
   </head>
   <body
     class="min-h-full bg-base-100 text-base-content flex flex-col font-sans antialiased selection:bg-primary selection:text-primary-content"
     id="top"
   >
+    <!-- Accessible Skip to Content Link -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-primary focus:text-primary-content focus:rounded-xl focus:shadow-xl focus:font-semibold focus:outline-none focus:ring-2 focus:ring-accent"
+    >
+      Skip to main content
+    </a>
+
     <!-- Navbar Component with DaisyUI Theme Switcher -->
     {% include "components/navbar.njk" %}
 
     <!-- Main Content Area -->
-    <main class="flex-1">
+    <main id="main-content" class="flex-1">
       {{ content | safe }}
     </main>
 

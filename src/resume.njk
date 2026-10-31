@@ -99,10 +99,14 @@ description: Professional experience, education, engineering skills, and career 
           </h3>
           <div class="flex flex-wrap gap-1.5">
             {% for item in group.items %}
+              {% set icon = item | deviconClass %}
               <span
-                class="px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-base-300/80 text-base-content/90 border border-base-content/10"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-base-300/80 text-base-content/90 border border-base-content/10 shadow-2xs"
               >
-                {{ item }}
+                {% if icon %}
+                  <i class="{{ icon }} text-sm"></i>
+                {% endif %}
+                <span>{{ item }}</span>
               </span>
             {% endfor %}
           </div>

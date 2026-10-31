@@ -2,7 +2,7 @@ import { gsap } from "gsap";
 import { animate, spring, inView } from "motion";
 import Lenis from "lenis";
 
-document.addEventListener("DOMContentLoaded", () => {
+function initApp() {
   // =========================================================================
   // 0. BUTTERY SMOOTH SCROLLING (Lenis + GSAP RAF)
   // =========================================================================
@@ -179,144 +179,87 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // =========================================================================
-  // 4. INTERACTIVE 3D PERSPECTIVE CARD TILT
+  // 4. INTERACTIVE 3D PERSPECTIVE CARD TILT & 5. MAGNETIC BUTTONS
   // =========================================================================
-  const tiltCards = document.querySelectorAll(".motion-card");
-  tiltCards.forEach((card) => {
-    card.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
+  if (!prefersReducedMotion) {
+    const tiltCards = document.querySelectorAll(".motion-card");
+    tiltCards.forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
 
-      const rotateX = ((y - centerY) / centerY) * -6;
-      const rotateY = ((x - centerX) / centerX) * 6;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
 
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
-      card.style.transition = "transform 0.08s ease-out";
-    });
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
+        card.style.transition = "transform 0.08s ease-out";
+      });
 
-    card.addEventListener("mouseleave", () => {
-      animate(
-        card,
-        { transform: "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)" },
-        { easing: spring({ damping: 15, stiffness: 180 }) }
-      );
-    });
-  });
-
-  // =========================================================================
-  // 5. MAGNETIC MICROINTERACTION FOR ACTION BUTTONS
-  // =========================================================================
-  const magneticButtons = document.querySelectorAll(".motion-magnetic");
-  magneticButtons.forEach((btn) => {
-    btn.addEventListener("mousemove", (e) => {
-      const rect = btn.getBoundingClientRect();
-      const x = e.clientX - (rect.left + rect.width / 2);
-      const y = e.clientY - (rect.top + rect.height / 2);
-
-      animate(
-        btn,
-        { x: x * 0.25, y: y * 0.25 },
-        { duration: 0.2, easing: "ease-out" }
-      );
-    });
-
-    btn.addEventListener("mouseleave", () => {
-      animate(
-        btn,
-        { x: 0, y: 0 },
-        { easing: spring({ damping: 12, stiffness: 200 }) }
-      );
-    });
-  });
-
-  // =========================================================================
-  // 6. GSAP INFINITE VERTICAL CLOCK TICKING SCROLLER
-  // =========================================================================
-  function initVerticalClockTicker({
-    trackId,
-    interval = 1.8,
-    duration = 0.55,
-    iconId = null,
-    staggerDelay = 0,
-  }) {
-    const track = document.getElementById(trackId);
-    if (!track) return;
-
-    const originalItems = Array.from(track.children);
-    if (originalItems.length === 0) return;
-
-    // Clone the first item to the end for seamless infinite looping
-    const clone = originalItems[0].cloneNode(true);
-    track.appendChild(clone);
-
-    const totalSteps = originalItems.length;
-    const totalItems = totalSteps + 1;
-    const percentPerStep = 100 / totalItems;
-
-    const iconEl = iconId ? document.getElementById(iconId) : null;
-    let rotationDeg = 0;
-
-    const tl = gsap.timeline({
-      repeat: -1,
-      delay: staggerDelay,
-    });
-
-    for (let i = 0; i < totalSteps; i++) {
-      tl.to(
-        track,
-        {
-          yPercent: -((i + 1) * percentPerStep),
-          duration: duration,
-          ease: "back.out(1.5)", // Snappy mechanical click/clock ticking feeling
-        },
-        `+=${interval}`
-      );
-
-      if (iconEl) {
-        rotationDeg += 60;
-        tl.to(
-          iconEl,
-          {
-            rotate: rotationDeg,
-            duration: 0.35,
-            ease: "power2.out",
-          },
-          "<" // Synchronized with the tick!
+      card.addEventListener("mouseleave", () => {
+        animate(
+          card,
+          { transform: "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)" },
+          { easing: spring({ damping: 15, stiffness: 180 }) }
         );
-      }
-    }
+      });
+    });
 
-    // Instantly reset position to 0% with no transition (matches clone)
-    tl.set(track, { yPercent: 0 });
-    if (iconEl && rotationDeg >= 360) {
-      tl.set(iconEl, { rotate: 0 });
-      rotationDeg = 0;
-    }
+    const magneticButtons = document.querySelectorAll(".motion-magnetic");
+    magneticButtons.forEach((btn) => {
+      btn.addEventListener("mousemove", (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - (rect.left + rect.width / 2);
+        const y = e.clientY - (rect.top + rect.height / 2);
+
+        animate(
+          btn,
+          { x: x * 0.25, y: y * 0.25 },
+          { duration: 0.2, easing: "ease-out" }
+        );
+      });
+
+      btn.addEventListener("mouseleave", () => {
+        animate(
+          btn,
+          { x: 0, y: 0 },
+          { easing: spring({ damping: 12, stiffness: 200 }) }
+        );
+      });
+    });
   }
 
-  // Initialize Hero Focus Ticker (rotates every 1.8s with clock icon sync)
-  initVerticalClockTicker({
-    trackId: "clock-ticker-track",
-    interval: 1.8,
-    duration: 0.55,
-    iconId: "clock-ticker-icon",
-  });
+  // =========================================================================
+  // 6. 1-CLICK CLIPBOARD COPY (FOR BUILD-TIME CODE CARDS)
+  // =========================================================================
+  document.addEventListener("click", async (e) => {
+    const copyBtn = e.target.closest(".code-copy-floating-btn");
+    if (!copyBtn) return;
+    const wrapper = copyBtn.closest(".code-block-wrapper") || copyBtn.parentElement;
+    const code = wrapper ? wrapper.querySelector("code") : null;
+    if (!code) return;
 
-  // Initialize Secondary Strip Tickers
-  initVerticalClockTicker({
-    trackId: "clock-sub-track-1",
-    interval: 2.2,
-    duration: 0.5,
-    staggerDelay: 0.3,
+    try {
+      await navigator.clipboard.writeText(code.innerText);
+      const originalHtml = copyBtn.innerHTML;
+      copyBtn.innerHTML = `
+        <i class="ph ph-check text-sm text-success"></i>
+        <span class="text-success font-medium">Copied!</span>
+      `;
+      setTimeout(() => {
+        copyBtn.innerHTML = originalHtml;
+      }, 2000);
+    } catch (err) {
+      console.error("Failed to copy code: ", err);
+    }
   });
+}
 
-  initVerticalClockTicker({
-    trackId: "clock-sub-track-2",
-    interval: 2.2,
-    duration: 0.5,
-    staggerDelay: 0.6,
-  });
-});
+// Bulletproof execution: runs whether the DOM is still loading or already parsed
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initApp);
+} else {
+  initApp();
+}

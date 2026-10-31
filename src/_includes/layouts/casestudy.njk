@@ -3,7 +3,7 @@ layout: layouts/base.njk
 
 ---
 
-<div class="max-w-300 mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+<div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
   <!-- Back Link -->
   <a
     href="/projects/"
@@ -78,7 +78,7 @@ layout: layouts/base.njk
           Role
         </p>
         <p class="text-sm font-semibold text-base-content mt-1">
-          {{ role or 'Lead Engineer' }}
+          {{ role or 'Software Developer' }}
         </p>
       </div>
       <div>
@@ -139,10 +139,23 @@ layout: layouts/base.njk
     {% endif %}
   </header>
 
+  <!-- Optional Cover Image (Displayed on Case Study page only, omitted from cards) -->
+  {% set heroCover = cover or coverImage or image %}
+  {% if heroCover %}
+    <div class="my-8 rounded-3xl overflow-hidden border border-base-content/10 bg-base-200/50 shadow-md">
+      <img
+        src="{{ heroCover }}"
+        alt="{{ title }}"
+        class="w-full h-auto max-h-[520px] object-cover"
+        loading="eager"
+      />
+    </div>
+  {% endif %}
+
   <!-- ===================================================================
        BODY CONTENT (Key Stages, Final Design, Impact, Learnings)
        =================================================================== -->
-  <div class="prose prose-base sm:prose-lg max-w-none pt-10 prose-headings:font-bold prose-headings:text-base-content prose-img:rounded-2xl prose-pre:bg-base-200 prose-pre:border prose-pre:border-base-content/10">
+  <div class="prose prose-base sm:prose-lg max-w-none pt-10 prose-headings:font-bold prose-headings:text-base-content prose-img:rounded-2xl">
     {{ content | safe }}
   </div>
 

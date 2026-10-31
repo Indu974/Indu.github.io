@@ -1,0 +1,512 @@
+# =============================================================================
+# Pages CMS configuration
+# =============================================================================
+# Place this file at the repository root (.pages.yml).
+# Docs: https://pagescms.org/docs/configuration/
+#
+# Sections:
+#   1. media    → where uploaded images are stored
+#   2. actions  → buttons that trigger GitHub Actions workflows
+#   3. content  → everything editable, organised into menu groups
+#        • Writing → Blog Articles
+#        • Work    → Project Case Studies
+#        • Site    → Settings, Hero Stats, Tech Stack, About, Friends
+#        • Career  → Resume
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# 1. MEDIA
+# -----------------------------------------------------------------------------
+# `input`  = folder in the repo where files are saved
+# `output` = path written into your content (what the site uses)
+# `rename: safe` cleans uploaded filenames (no spaces or odd characters)
+media:
+  - name: images
+    label: Images
+    input: src/images
+    output: /images
+    rename: safe
+    extensions: [jpg, jpeg, png, webp, svg, gif]
+
+# -----------------------------------------------------------------------------
+# 2. ACTIONS
+# -----------------------------------------------------------------------------
+# Runs .github/workflows/deploy.yml (needs `workflow_dispatch`, which it has).
+# Publishing content already triggers a deploy on push, so use this button
+# for a manual re-deploy.
+actions:
+  - name: deploy
+    label: Deploy Website
+    workflow: deploy.yml
+
+# -----------------------------------------------------------------------------
+# 3. CONTENT
+# -----------------------------------------------------------------------------
+content:
+  # ===========================================================================
+  # WRITING
+  # ===========================================================================
+  - name: writing
+    label: Writing
+    type: group
+    items:
+      # -----------------------------------------------------------------------
+      # Blog articles (src/blog/*.md)
+      # -----------------------------------------------------------------------
+      - name: blog
+        label: Blog Articles
+        type: collection
+        path: src/blog
+        format: yaml-frontmatter
+        exclude: ["index.njk"]
+
+        # The filename becomes the URL slug, so you can edit it when creating
+        # a new article (e.g. "my-first-post" → /blog/my-first-post/).
+        filename:
+          template: "{primary}.md"
+          field: create
+
+        # How the list looks in the CMS: columns, sorting, search
+        view:
+          fields: [title, date, tags]
+          primary: title
+          sort: [date, title]
+          search: [title, description, tags]
+          default:
+            sort: date
+            order: desc
+
+        fields:
+          - name: title
+            label: Article Title
+            type: string
+            required: true
+          - name: description
+            label: Excerpt / Short Description
+            description: Shown on listing cards and used as the meta description.
+            type: text
+            required: true
+          - name: date
+            label: Published Date
+            type: date
+            required: true
+          - name: readingTime
+            label: Estimated Reading Time
+            type: string
+            default: "5 min read"
+          - name: tags
+            label: Tags & Topics
+            description: One tag per entry. The first non-"post" tag is shown as the main tag.
+            type: string
+            list: true
+          - name: cover
+            label: Cover Image (Optional)
+            description: Shown on the article page only.
+            type: image
+            required: false
+          - name: body
+            label: Article Content (Markdown)
+            type: rich-text
+
+  # ===========================================================================
+  # WORK
+  # ===========================================================================
+  - name: work
+    label: Work
+    type: group
+    items:
+      # -----------------------------------------------------------------------
+      # Project case studies (src/projects/*.md)
+      # -----------------------------------------------------------------------
+      - name: projects
+        label: Project Case Studies
+        type: collection
+        path: src/projects
+        format: yaml-frontmatter
+        exclude: ["index.njk"]
+
+        # Editable slug on create, same as blog articles
+        filename:
+          template: "{primary}.md"
+          field: create
+
+        view:
+          fields: [title, year, status, featured]
+          primary: title
+          sort: [year, title, featured]
+          search: [title, description, tags]
+          default:
+            sort: year
+            order: desc
+
+        fields:
+          - name: title
+            label: Project Name
+            type: string
+            required: true
+          - name: description
+            label: Tagline / Description
+            type: text
+            required: true
+          - name: cover
+            label: Cover Image (Optional)
+            description: Shown on the case study page only.
+            type: image
+            required: false
+          - name: date
+            label: Release Date
+            type: date
+          - name: year
+            label: Project Year
+            description: Used to group projects on the listing page (e.g. 2026).
+            type: string
+          - name: featured
+            label: Feature on Homepage
+            type: boolean
+            default: false
+          - name: status
+            label: Project Status
+            type: select
+            options:
+              - Production
+              - Active
+              - Open Source
+              - Archived
+          - name: role
+            label: Your Role
+            type: string
+          - name: timeline
+            label: Timeline / Duration
+            type: string
+          - name: focus
+            label: Key Architectural Focus
+            type: string
+          - name: outcome
+            label: Highlighted Key Outcome
+            type: text
+          - name: link
+            label: Live Demo URL
+            description: Full URL including https://
+            type: string
+          - name: github
+            label: GitHub Repository URL
+            description: Full URL including https://
+            type: string
+          - name: tags
+            label: Tech Stack Tags
+            description: Names like "TypeScript" or "Node.js" also get matching Devicon icons.
+            type: string
+            list: true
+          - name: body
+            label: Case Study Narrative (Markdown)
+            type: rich-text
+
+  # ===========================================================================
+  # SITE
+  # ===========================================================================
+  - name: site
+    label: Site
+    type: group
+    items:
+      # -----------------------------------------------------------------------
+      # Global metadata (src/_data/site.json)
+      # -----------------------------------------------------------------------
+      - name: site-settings
+        label: Site Metadata & Author
+        type: file
+        path: src/_data/site.json
+        format: json
+        fields:
+          - name: title
+            label: Site Title
+            type: string
+            required: true
+          - name: url
+            label: Production URL
+            description: No trailing slash, e.g. https://username.github.io. Used for social previews and the sitemap.
+            type: string
+            required: true
+          - name: tagline
+            label: Tagline
+            type: string
+          - name: description
+            label: Meta Description
+            type: text
+          - name: author
+            label: Author Profile
+            type: object
+            fields:
+              - name: name
+                label: Full Name
+                type: string
+              - name: role
+                label: Professional Title
+                type: string
+              - name: location
+                label: Geographic Location
+                type: string
+              - name: avatar
+                label: Avatar Image (JPG)
+                type: image
+              - name: avatarWebp
+                label: Avatar Image (WebP)
+                type: image
+              - name: bio
+                label: Short Biography
+                type: text
+          - name: navigation
+            label: Navigation Menu Links
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: Link Text
+                type: string
+              - name: url
+                label: Target Path
+                description: Start and end with a slash, e.g. /about/
+                type: string
+          - name: socials
+            label: Social Profile Links
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: Platform Name
+                type: string
+              - name: url
+                label: Profile URL
+                type: string
+              - name: icon
+                label: Icon Identifier
+                type: string
+
+      # -----------------------------------------------------------------------
+      # Homepage stat cards (src/_data/stats.json)
+      # -----------------------------------------------------------------------
+      - name: hero-stats
+        label: Hero Stats Cards
+        type: file
+        path: src/_data/stats.json
+        format: json
+        list: true
+        fields:
+          - name: title
+            label: Metric Title
+            type: string
+            required: true
+          - name: value
+            label: Metric Value
+            description: e.g. 8.8 CGPA
+            type: string
+            required: true
+          - name: description
+            label: Description / Subtext
+            type: string
+          - name: color
+            label: Accent Color Class
+            description: A Tailwind class such as text-primary.
+            type: string
+
+      # -----------------------------------------------------------------------
+      # Scrolling tech marquee (src/_data/techstack.json)
+      # -----------------------------------------------------------------------
+      - name: techstack
+        label: Tech Stack Marquee
+        type: file
+        path: src/_data/techstack.json
+        format: json
+        list: true
+        fields:
+          - name: name
+            label: Technology Name
+            type: string
+            required: true
+          - name: icon
+            label: Devicon Class
+            description: e.g. devicon-typescript-plain colored
+            type: string
+            required: true
+
+      # -----------------------------------------------------------------------
+      # About page (src/_data/about.json)
+      # -----------------------------------------------------------------------
+      - name: about-content
+        label: About Page Sections
+        type: file
+        path: src/_data/about.json
+        format: json
+        fields:
+          - name: focusAreas
+            label: What I Focus On Cards
+            type: object
+            list: true
+            fields:
+              - name: number
+                label: Item Index
+                description: 01, 02, 03...
+                type: string
+              - name: title
+                label: Area Title
+                type: string
+              - name: description
+                label: Area Summary
+                type: text
+          - name: principles
+            label: Engineering Principles
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Principle Name
+                type: string
+              - name: description
+                label: Core Philosophy
+                type: text
+
+      # -----------------------------------------------------------------------
+      # Friends & webring (src/_data/friends.json)
+      # -----------------------------------------------------------------------
+      - name: friends
+        label: Friends & Webring
+        type: file
+        path: src/_data/friends.json
+        format: json
+        list: true
+        fields:
+          - name: name
+            label: Friend Name
+            type: string
+            required: true
+          - name: role
+            label: Role / Tagline
+            type: string
+          - name: bio
+            label: Short Bio
+            type: text
+          - name: website
+            label: Personal Website
+            type: string
+          - name: github
+            label: GitHub URL
+            type: string
+          - name: avatar
+            label: Avatar Image URL
+            type: string
+          - name: tags
+            label: Interest Tags
+            type: string
+            list: true
+          - name: relationship
+            label: Connection / Relationship
+            type: string
+
+  # ===========================================================================
+  # CAREER
+  # ===========================================================================
+  - name: career
+    label: Career
+    type: group
+    items:
+      # -----------------------------------------------------------------------
+      # Resume data (src/_data/resume.json)
+      # -----------------------------------------------------------------------
+      - name: resume
+        label: Resume & Experience
+        type: file
+        path: src/_data/resume.json
+        format: json
+        fields:
+          - name: basics
+            label: Professional Summary
+            type: object
+            fields:
+              - name: name
+                label: Name
+                type: string
+              - name: title
+                label: Current Title
+                type: string
+              - name: website
+                label: Website URL
+                type: string
+              - name: location
+                label: Location
+                type: string
+              - name: summary
+                label: Executive Summary
+                type: text
+          - name: experience
+            label: Work & Internship Experience
+            type: object
+            list: true
+            fields:
+              - name: role
+                label: Job / Intern Title
+                type: string
+                required: true
+              - name: company
+                label: Organization / Company
+                type: string
+                required: true
+              - name: location
+                label: Job Location
+                description: e.g. Kolkata, India
+                type: string
+              - name: period
+                label: Time Period
+                description: e.g. Jan 2024 - Jun 2024
+                type: string
+              - name: highlights
+                label: Key Bullet Highlights
+                type: string
+                list: true
+              - name: technologies
+                label: Technologies Used
+                type: string
+                list: true
+          - name: education
+            label: Educational Background
+            type: object
+            list: true
+            fields:
+              - name: degree
+                label: Degree Program
+                type: string
+              - name: institution
+                label: Institution / College
+                type: string
+              - name: year
+                label: Years Attended
+                description: e.g. 2020 - 2024
+                type: string
+              - name: honors
+                label: Honors / Grade
+                description: e.g. 8.8 / 10 CGPA
+                type: string
+          - name: skills
+            label: Technical Skill Categories
+            type: object
+            list: true
+            fields:
+              - name: category
+                label: Category Name
+                type: string
+              - name: items
+                label: Skills List
+                type: string
+                list: true
+          - name: certifications
+            label: Professional Certifications
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: Certification Name
+                type: string
+              - name: issuer
+                label: Issuing Organization
+                type: string
+              - name: year
+                label: Issue Year
+                type: string

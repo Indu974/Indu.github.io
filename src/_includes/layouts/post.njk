@@ -44,8 +44,20 @@ layout: layouts/base.njk
     <!-- Author Details -->
     <div class="mt-6 flex items-center gap-3 pt-6 border-t border-base-content/10">
       <div class="avatar">
-        <div class="w-10 h-10 rounded-full ring-1 ring-primary/40">
-          <img src="{{ site.author.avatar }}" alt="{{ site.author.name }}" />
+        <div class="w-10 h-10 rounded-full ring-1 ring-primary/40 overflow-hidden">
+          <picture>
+            {% if site.author.avatarWebp %}
+              <source srcset="{{ site.author.avatarWebp }}" type="image/webp" />
+            {% endif %}
+            <img 
+              src="{{ site.author.avatar }}" 
+              alt="{{ site.author.name }}" 
+              width="40" 
+              height="40" 
+              loading="lazy" 
+              class="w-full h-full object-cover" 
+            />
+          </picture>
         </div>
       </div>
       <div>
@@ -54,6 +66,19 @@ layout: layouts/base.njk
       </div>
     </div>
   </header>
+
+  <!-- Optional Cover Image (Displayed on Article page only, omitted from cards) -->
+  {% set heroCover = cover or coverImage or image %}
+  {% if heroCover %}
+    <div class="my-8 rounded-3xl overflow-hidden border border-base-content/10 bg-base-200/50 shadow-md">
+      <img
+        src="{{ heroCover }}"
+        alt="{{ title }}"
+        class="w-full h-auto max-h-[480px] object-cover"
+        loading="eager"
+      />
+    </div>
+  {% endif %}
 
   <!-- Prose Content with Typography Plugin -->
   <div class="prose prose-base sm:prose-lg max-w-none pt-8 prose-headings:font-bold prose-headings:text-base-content prose-p:text-base-content/80 prose-a:text-primary prose-code:text-primary prose-img:rounded-2xl">
