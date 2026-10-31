@@ -2,7 +2,7 @@
 layout: layouts/base.njk
 ---
 
-<div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+<div class="max-w-300 mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
   <article class="max-w-3xl mx-auto">
     <!-- Back Link -->
     <a 
@@ -74,14 +74,14 @@ layout: layouts/base.njk
       <img
         src="{{ heroCover }}"
         alt="{{ title }}"
-        class="w-full h-auto max-h-[480px] object-cover"
+        class="w-full h-auto max-h-120 object-cover"
         loading="eager"
       />
     </div>
   {% endif %}
 
   <!-- Prose Content with Typography Plugin -->
-  <div class="prose prose-base sm:prose-lg max-w-none pt-8 prose-headings:font-bold prose-headings:text-base-content prose-p:text-base-content/80 prose-a:text-primary prose-code:text-primary prose-img:rounded-2xl">
+  <div class="prose prose-base sm:prose-lg max-w-none pt-8 prose-headings:font-bold prose-headings:text-base-content prose-img:rounded-2xl">
     {{ content | safe }}
   </div>
 
