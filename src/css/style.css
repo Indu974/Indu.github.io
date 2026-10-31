@@ -297,23 +297,33 @@ pre.shiki,
   }
 }
 
-/* ---- 7.3 Line Numbers (CSS Counters) ----
-   Displays an IDE-style gutter with line numbers and a vertical separator line.
-   display: block + min-height: 1.5em ensures crisp single line spacing without blank gaps.
-   user-select: none ensures copying or selecting code never grabs line numbers.
-   ASCII diagrams (.language-txt) are gracefully excluded. */
-pre.shiki:not([class*="txt"]):not(:has(code.language-txt)) code:not(.language-txt) {
+/* ---- 7.3 Line Rendering & Numbers (CSS Counters) ----
+   Every line in Shiki is display: block to maintain proper rows.
+   ASCII diagrams (.is-diagram / .language-txt) have tighter line-height for clean box-drawing connections
+   and are gracefully excluded from line numbering gutters. */
+pre.shiki .line {
+  display: block;
+  min-height: 1.5em;
+  line-height: 1.6;
+  width: max-content;
+  min-width: 100%;
+}
+
+/* ASCII / Architecture diagrams: tighter line-height so box-drawing characters (┌, ─, │, └) connect */
+.is-diagram pre.shiki .line,
+pre.shiki:has(code.language-txt) .line,
+pre.shiki:has(code.language-text) .line {
+  line-height: 1.25 !important;
+  min-height: 1.25em !important;
+}
+
+/* Line numbers apply only to programming languages (never ASCII diagrams) */
+pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text)) code:not(.language-txt):not(.language-text) {
   counter-reset: step;
   counter-increment: step 0;
 }
 
-pre.shiki:not([class*="txt"]):not(:has(code.language-txt)) code:not(.language-txt) .line {
-  display: block;
-  min-height: 1.5em;
-  line-height: 1.6;
-}
-
-pre.shiki:not([class*="txt"]):not(:has(code.language-txt)) code:not(.language-txt) .line::before {
+pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text)) code:not(.language-txt):not(.language-text) .line::before {
   content: counter(step);
   counter-increment: step;
   width: 1.75rem;
@@ -329,13 +339,13 @@ pre.shiki:not([class*="txt"]):not(:has(code.language-txt)) code:not(.language-tx
   border-right: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
 }
 
-pre.shiki:not([class*="txt"]):not(:has(code.language-txt)) code:not(.language-txt) .line.diff.add::before {
+pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text)) code:not(.language-txt):not(.language-text) .line.diff.add::before {
   content: counter(step);
   border-right-color: #2ea043;
   color: #2ea043;
 }
 
-pre.shiki:not([class*="txt"]):not(:has(code.language-txt)) code:not(.language-txt) .line.diff.remove::before {
+pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text)) code:not(.language-txt):not(.language-text) .line.diff.remove::before {
   content: counter(step);
   border-right-color: #f85149;
   color: #f85149;
