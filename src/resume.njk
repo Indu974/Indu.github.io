@@ -1,0 +1,133 @@
+---
+layout: layouts/page.njk
+title: Resume & Experience
+description: Professional experience, education, engineering skills, and career history of Indu Ghosh.
+
+---
+
+{% from "components/page-header.njk" import pageHeader %}
+{% from "components/cards.njk" import timelineItem %}
+
+<header class="py-12 sm:py-16 border-b border-base-content/10 mb-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+  <div class="motion-hero">
+    <h1 class="text-3xl sm:text-5xl font-black text-base-content tracking-tight">
+      {{ resume.basics.name }}
+    </h1>
+    <p class="text-lg text-primary font-medium mt-1">
+      {{ resume.basics.title }} &middot; <span
+        class="text-base-content/60 text-base font-normal"
+      >{{ resume.basics.location }}</span>
+    </p>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <button
+      onclick="window.print()"
+      class="btn btn-outline btn-sm motion-magnetic"
+    >
+      <i class="ph ph-printer text-base"></i>
+      <span>Print / PDF</span>
+    </button>
+    <a
+      href="https://linkedin.com"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-primary btn-sm motion-magnetic shadow-sm shadow-primary/20"
+    >
+      <i class="ph ph-linkedin-logo text-base"></i>
+      <span>Connect</span>
+    </a>
+  </div>
+</header>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+  <!-- Left Main Column (Experience & Education) -->
+  <div class="lg:col-span-8 space-y-12">
+    <!-- Executive Summary -->
+    <section>
+      <h2 class="text-xl font-bold text-base-content mb-3 flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+        Professional Summary
+      </h2>
+      <p class="text-base-content/80 leading-relaxed text-base">
+        {{ resume.basics.summary }}
+      </p>
+    </section>
+
+    <!-- Work Experience -->
+    <section>
+      <h2 class="text-xl font-bold text-base-content mb-6 flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+        Work Experience
+      </h2>
+
+      <div class="space-y-2">
+        {% for job in resume.experience %}
+          {{ timelineItem(job) }}
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section>
+      <h2 class="text-xl font-bold text-base-content mb-6 flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+        Education
+      </h2>
+
+      <div class="space-y-2">
+        {% for edu in resume.education %}
+          {{ timelineItem(edu) }}
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+
+  <!-- Right Sidebar (Skills & Certifications) -->
+  <aside class="lg:col-span-4 space-y-8">
+    <!-- Skills by Category -->
+    <div class="motion-card card bg-base-200/80 border border-base-content/10 p-6 space-y-6">
+      <h2 class="text-lg font-bold text-base-content flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+        Technical Expertise
+      </h2>
+
+      {% for group in resume.skills %}
+        <div class="space-y-2.5">
+          <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-base-content/60">
+            {{ group.category }}
+          </h3>
+          <div class="flex flex-wrap gap-1.5">
+            {% for item in group.items %}
+              <span
+                class="px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-base-300/80 text-base-content/90 border border-base-content/10"
+              >
+                {{ item }}
+              </span>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Certifications -->
+    <div class="motion-card card bg-base-200/80 border border-base-content/10 p-6 space-y-4">
+      <h2 class="text-lg font-bold text-base-content flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+        Certifications
+      </h2>
+
+      <div class="space-y-3">
+        {% for cert in resume.certifications %}
+          <div class="p-3.5 rounded-xl bg-base-300/60 border border-base-content/5">
+            <h3 class="text-sm font-bold text-base-content">{{ cert.name }}</h3>
+            <div class="flex justify-between items-center text-xs text-base-content/60 mt-1">
+              <span>{{ cert.issuer }}</span>
+              <span class="font-mono">{{ cert.year }}</span>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </aside>
+</div>

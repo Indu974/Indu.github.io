@@ -1,0 +1,56 @@
+<footer class="border-t border-base-content/10 bg-base-100/80 mt-auto overflow-hidden">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 relative">
+      
+      <!-- Left: Brand Name in Fraunces font with no icon and no description -->
+      <a
+        href="/"
+        class="font-headline text-xl sm:text-2xl font-bold tracking-tight text-base-content hover:text-primary transition-colors"
+      >
+        {{ site.author.name }}
+      </a>
+
+      <!-- Center: Centered Copyright Notice -->
+      <div class="text-xs sm:text-sm text-base-content/60 font-mono text-center sm:absolute sm:left-1/2 sm:-translate-x-1/2">
+        &copy; {{ "now" | year }} {{ site.author.name }}. All rights reserved.
+      </div>
+
+      <!-- Right: Social Links with Phosphor Icons -->
+      <div class="flex items-center gap-2 text-base-content/70">
+        {% for social in site.socials %}
+          <a
+            href="{{ social.url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-primary transition-colors p-1.5 flex items-center justify-center rounded-lg hover:bg-base-200"
+            title="{{ social.name }}"
+            aria-label="{{ social.name }}"
+          >
+            {% if social.name == "GitHub" %}
+              <i class="ph ph-github-logo text-lg"></i>
+            {% elif social.name == "LinkedIn" %}
+              <i class="ph ph-linkedin-logo text-lg"></i>
+            {% elif "Twitter" in social.name or "X" in social.name %}
+              <i class="ph ph-x-logo text-lg"></i>
+            {% else %}
+              <span class="font-mono text-xs">{{ social.name }}</span>
+            {% endif %}
+          </a>
+        {% endfor %}
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Giant Brand Watermark Below the Footer -->
+  <div class="w-full overflow-hidden border-t border-base-content/5 pt-4 sm:pt-8 pb-3 sm:pb-6 text-center select-none">
+    <a
+      href="#top"
+      class="inline-block font-headline font-black text-[13.5vw] leading-[0.8] tracking-tighter text-base-content/10 hover:text-base-content/20 transition-all duration-500 whitespace-nowrap cursor-pointer"
+      title="Back to top"
+      aria-label="Indu Ghosh - Back to top"
+    >
+      Indu Ghosh
+    </a>
+  </div>
+</footer>

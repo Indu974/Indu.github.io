@@ -1,0 +1,65 @@
+---
+layout: layouts/page.njk
+title: Friends & Webring
+description: A digital garden webring connecting colleagues, friends, designers, and open-source collaborators.
+---
+
+{% from "components/page-header.njk" import pageHeader %}
+{% from "components/cards.njk" import friendCard %}
+
+{{ pageHeader(
+  "Friends & Collaborators",
+  "A personal webring connecting friends, open-source contributors, peers, and creators whose work inspires me."
+) }}
+
+<!-- Intro Note -->
+<div class="mb-10 p-5 rounded-2xl bg-base-200/80 border border-base-content/10 text-base-content/80 text-sm flex items-start gap-3 shadow-xs">
+  <i class="ph ph-globe text-2xl text-primary shrink-0 mt-0.5"></i>
+  <p class="leading-relaxed">
+    The indie web thrives on decentralized links and personal homepages. Here are some of my favorite people building incredible things across software, design, distributed systems, and creative technology.
+  </p>
+</div>
+
+<!-- Friends Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-16">
+  {% for friend in friends %}
+    {{ friendCard(friend) }}
+  {% endfor %}
+</div>
+
+<!-- How to Exchange Links Section -->
+<section class="motion-card card bg-base-200/70 border border-base-content/10 p-8 sm:p-10 shadow-sm">
+  <div class="max-w-2xl space-y-4">
+    <h2 class="text-2xl font-bold text-base-content tracking-tight">
+      Want to exchange links or join the webring?
+    </h2>
+
+    <p class="text-sm text-base-content/70 leading-relaxed">
+      If we have worked together, contributed to the same projects, or if you maintain a personal blog or digital garden, feel free to submit a pull request on GitHub with your details.
+    </p>
+
+    <!-- Code Snippet Box -->
+    <div class="pt-2">
+      <p class="text-xs font-mono text-base-content/60 mb-2">Sample entry format in <code class="text-primary font-bold">src/_data/friends.json</code>:</p>
+      <pre class="p-4 rounded-xl bg-base-300 border border-base-content/10 text-xs font-mono text-base-content/90 overflow-x-auto"><code>{
+  "name": "Your Name",
+  "role": "Software Engineer / Designer",
+  "website": "https://yourwebsite.com",
+  "github": "https://github.com/yourhandle",
+  "avatar": "https://yourwebsite.com/avatar.jpg"
+}</code></pre>
+    </div>
+
+    <div class="pt-4 flex flex-wrap items-center gap-4">
+      <a 
+        href="https://github.com" 
+        target="_blank" 
+        rel="noopener noreferrer" 
+        class="btn btn-primary btn-sm motion-magnetic shadow-sm flex items-center gap-2"
+      >
+        <i class="ph ph-git-pull-request text-base"></i>
+        <span>Submit via GitHub PR</span>
+      </a>
+    </div>
+  </div>
+</section>

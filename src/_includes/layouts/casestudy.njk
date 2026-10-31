@@ -1,0 +1,177 @@
+---
+layout: layouts/base.njk
+
+---
+
+<div class="max-w-300 mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+  <!-- Back Link -->
+  <a
+    href="/projects/"
+    class="btn btn-ghost btn-sm text-primary hover:bg-base-200 gap-2 mb-8 pl-0 inline-flex items-center"
+  >
+    <i class="ph ph-arrow-left text-sm"></i>
+    <span>Back to all case studies</span>
+  </a>
+
+  <!-- ===================================================================
+       1. CONTEXT HEADER
+       =================================================================== -->
+  <header class="pb-10 border-b border-base-content/10 motion-hero space-y-6">
+    <!-- Meta Bar: Status & Year -->
+    <div class="flex flex-wrap items-center gap-3 text-xs font-mono">
+      <span
+        class="font-semibold {{ 'text-success' if status == 'Production' else 'text-primary' }}"
+      >
+        {{ status or 'Case Study' }}
+      </span>
+      <span class="text-base-content/30">&middot;</span>
+      <span class="text-base-content/60">{{ year or '2026' }}</span>
+      {% if client or role %}
+        <span class="text-base-content/30">&middot;</span>
+        <span class="text-base-content/70">{{ role or client }}</span>
+      {% endif %}
+    </div>
+
+    <!-- Title -->
+    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-base-content tracking-tight leading-[1.1]">
+      {{ title }}
+    </h1>
+
+    <!-- Executive Summary / Tagline -->
+    {% if description %}
+      <p class="text-lg sm:text-xl text-base-content/80 leading-relaxed max-w-3xl">
+        {{ description }}
+      </p>
+    {% endif %}
+
+    <!-- Action Buttons -->
+    <div class="flex flex-wrap items-center gap-3 pt-2">
+      {% if link %}
+        <a
+          href="{{ link }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary motion-magnetic shadow-sm shadow-primary/20 flex items-center gap-1.5"
+        >
+          <span>Live Demo</span>
+          <i class="ph ph-arrow-up-right text-base"></i>
+        </a>
+      {% endif %}
+
+      {% if github %}
+        <a
+          href="{{ github }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline motion-magnetic flex items-center gap-1.5"
+        >
+          <span>Source Code</span>
+          <i class="ph ph-github-logo text-base"></i>
+        </a>
+      {% endif %}
+    </div>
+
+    <!-- Context Metadata Grid: Role, Timeline, Status, Focus -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 p-5 rounded-2xl bg-base-200/60 border border-base-content/10 mt-6">
+      <div>
+        <p class="text-xs font-mono text-base-content/50 uppercase tracking-wider">
+          Role
+        </p>
+        <p class="text-sm font-semibold text-base-content mt-1">
+          {{ role or 'Lead Engineer' }}
+        </p>
+      </div>
+      <div>
+        <p class="text-xs font-mono text-base-content/50 uppercase tracking-wider">
+          Timeline
+        </p>
+        <p class="text-sm font-semibold text-base-content mt-1">
+          {{ timeline or (year ~ ' - Present') }}
+        </p>
+      </div>
+      <div>
+        <p class="text-xs font-mono text-base-content/50 uppercase tracking-wider">
+          Status
+        </p>
+        <p class="text-sm font-semibold text-base-content mt-1">
+          {{ status or 'Production' }}
+        </p>
+      </div>
+      <div>
+        <p class="text-xs font-mono text-base-content/50 uppercase tracking-wider">
+          Focus
+        </p>
+        <p class="text-sm font-semibold text-base-content mt-1">
+          {{ focus or 'Architecture & UX' }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Technologies -->
+    {% if tags %}
+      <div class="flex flex-wrap items-center gap-2 pt-2">
+        <span class="text-xs font-mono text-base-content/60">Tech:</span>
+        {% for tag in tags %}
+          {% if tag != "project" %}
+            <span
+              class="px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-base-300/80 text-base-content/90 border border-base-content/10"
+            >
+              {{ tag }}
+            </span>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <!-- ===================================================================
+         2. OUTCOME (Upfront Highlight)
+         =================================================================== -->
+    {% if outcome %}
+      <div class="mt-6 p-6 rounded-2xl bg-primary/10 border border-primary/25 space-y-2">
+        <div class="flex items-center gap-2 text-primary font-mono text-xs uppercase tracking-wider font-bold">
+          <i class="ph ph-check-circle text-base"></i>
+          <span>Key Outcome</span>
+        </div>
+        <p class="text-base sm:text-lg text-base-content font-medium leading-relaxed">
+          {{ outcome }}
+        </p>
+      </div>
+    {% endif %}
+  </header>
+
+  <!-- ===================================================================
+       BODY CONTENT (Key Stages, Final Design, Impact, Learnings)
+       =================================================================== -->
+  <div class="prose prose-base sm:prose-lg max-w-none pt-10 prose-headings:font-bold prose-headings:text-base-content prose-img:rounded-2xl prose-pre:bg-base-200 prose-pre:border prose-pre:border-base-content/10">
+    {{ content | safe }}
+  </div>
+
+  <!-- Post Footer Navigation -->
+  <footer class="mt-16 pt-8 border-t border-base-content/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <a
+      href="/projects/"
+      class="btn btn-outline btn-sm motion-magnetic flex items-center gap-1.5"
+    >
+      <i class="ph ph-arrow-left text-sm"></i>
+      <span>All Case Studies</span>
+    </a>
+
+    <div class="flex items-center gap-3">
+      <a
+        href="/about/"
+        class="text-xs font-semibold text-base-content/70 hover:text-primary transition flex items-center gap-1"
+      >
+        <span>Learn more about me</span>
+        <i class="ph ph-arrow-right text-xs"></i>
+      </a>
+      <span class="text-base-content/20">&middot;</span>
+      <a
+        href="#top"
+        class="text-xs font-semibold text-base-content/60 hover:text-primary transition flex items-center gap-1"
+      >
+        <span>Back to top</span>
+        <i class="ph ph-arrow-up text-xs"></i>
+      </a>
+    </div>
+  </footer>
+</div>

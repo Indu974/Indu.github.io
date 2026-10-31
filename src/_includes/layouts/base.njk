@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title ~ ' | ' ~ site.title if title else site.title }}</title>
+    <meta name="description" content="{{ description or site.description }}" />
+
+    <!-- Open Graph / Meta -->
+    <meta property="og:title" content="{{ title or site.title }}" />
+    <meta
+      property="og:description"
+      content="{{ description or site.description }}"
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Prevent theme flicker before paint -->
+    <script>
+    (function() {
+  const saved = localStorage.getItem("theme")
+    || (window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light");
+  document.documentElement.setAttribute("data-theme", saved);
+})();
+    </script>
+
+    <!-- Google Fonts: Fraunces (Headlines), Sora (Body) & Roboto Mono (Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Roboto+Mono:ital,wght@0,400..700;1,400..700&family=Sora:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body
+    class="min-h-full bg-base-100 text-base-content flex flex-col font-sans antialiased selection:bg-primary selection:text-primary-content"
+    id="top"
+  >
+    <!-- Navbar Component with DaisyUI Theme Switcher -->
+    {% include "components/navbar.njk" %}
+
+    <!-- Main Content Area -->
+    <main class="flex-1">
+      {{ content | safe }}
+    </main>
+
+    <!-- Footer Component -->
+    {% include "components/footer.njk" %}
+
+    <!-- Motion, GSAP & Interactive Microinteractions Script -->
+    <script type="module" src="/scripts/app.js"></script>
+  </body>
+</html>

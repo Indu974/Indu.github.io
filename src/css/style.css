@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "@phosphor-icons/web/regular";
+@import "lenis/dist/lenis.css";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  /* Body / Sans fonts -> Sora */
+  --font-sans: "Sora", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Sora", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sora: "Sora", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Headline / Serif fonts -> Fraunces */
+  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-headline: "Fraunces", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-fraunces: "Fraunces", Georgia, Cambria, "Times New Roman", Times, serif;
+
+  /* Monospace fonts -> Roboto Mono */
+  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-roboto-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-code: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@layer base {
+  /* Default page & body font to Sora */
+  html,
+  body {
+    font-family: var(--font-sans);
+  }
+
+  /* All headings default to Fraunces automatically */
+  h1, h2, h3, h4, h5, h6,
+  .font-headline,
+  .font-serif,
+  .card-title {
+    font-family: var(--font-headline);
+  }
+
+  /* All code and monospace blocks default to Roboto Mono automatically */
+  code, kbd, samp, pre,
+  .font-mono,
+  .font-code,
+  .font-roboto-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Form controls inherit body typography */
+  input, button, textarea, select {
+    font-family: inherit;
+  }
+}
+
+@plugin "daisyui" {
+  themes: light --default, dark;
+}
+
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #F4F1E8;
+  --color-base-200: #EAE6DB;
+  --color-base-300: #DFDACD;
+  --color-base-content: #2D3A1F;
+  --color-primary: #2D3A1F;
+  --color-primary-content: #F4F1E8;
+  --color-accent: #B8A678;
+  --color-accent-content: #2D3A1F;
+  --color-secondary: #748360;
+  --color-secondary-content: #F4F1E8;
+  --color-neutral: #EAE6DB;
+  --color-neutral-content: #2D3A1F;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  color-scheme: dark;
+  --color-base-100: #1A2340;
+  --color-base-200: #243054;
+  --color-base-300: #2E3E6E;
+  --color-base-content: #F4EAD5;
+  --color-primary: #D4A574;
+  --color-primary-content: #1A2340;
+  --color-accent: #E8C77A;
+  --color-accent-content: #1A2340;
+  --color-secondary: #D4A574;
+  --color-secondary-content: #1A2340;
+  --color-neutral: #243054;
+  --color-neutral-content: #F4EAD5;
+}
+
+/* =====================================================================
+   Secondary & Outline Buttons - Dynamic Theme Adaptation
+   ===================================================================== */
+.btn-outline,
+.btn-secondary {
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 25%, transparent) !important;
+  color: var(--color-base-content) !important;
+  background-color: transparent !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-outline:hover,
+.btn-secondary:hover {
+  background-color: var(--color-base-200) !important;
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+}
+
+/* =====================================================================
+   Radial / Circular Theme Transition (View Transitions API + GSAP)
+   ===================================================================== */
+::view-transition-group(root) {
+  animation-duration: 0.8s;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  height: 100%;
+  overflow: clip;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}

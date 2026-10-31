@@ -1,0 +1,53 @@
+[
+  {
+    "title": "Aura Design System",
+    "description": "An accessible, token-driven component library engineered for modern web applications with comprehensive Figma parity.",
+    "tags": ["TypeScript", "Tailwind CSS", "Storybook", "React"],
+    "year": "2026",
+    "featured": true,
+    "status": "Production",
+    "link": "https://example.com/aura",
+    "github": "https://github.com/example/aura"
+  },
+  {
+    "title": "HyperGraph Visualizer",
+    "description": "Interactive WebGL and canvas-based graph engine to visualize million-node knowledge graphs in real time.",
+    "tags": ["JavaScript", "WebGL", "Three.js", "Algorithms"],
+    "year": "2025",
+    "featured": true,
+    "status": "Active",
+    "link": "https://example.com/hypergraph",
+    "github": "https://github.com/example/hypergraph"
+  },
+  {
+    "title": "StaticPulse CMS",
+    "description": "A Git-backed headless markdown publishing platform tailored for 11ty and static site generators.",
+    "tags": ["Eleventy", "Node.js", "Markdown", "Edge Functions"],
+    "year": "2025",
+    "featured": true,
+    "status": "Open Source",
+    "link": "https://example.com/staticpulse",
+    "github": "https://github.com/example/staticpulse"
+  },
+  {
+    "title": "Chronicle CLI",
+    "description": "A developer productivity command-line tool to track tasks, time spent, and git commits across microservices.",
+    "tags": ["Go", "CLI", "SQLite", "Developer Tools"],
+    "year": "2024",
+    "featured": false,
+    "status": "Archived",
+    "link": null,
+    "github": "https://github.com/example/chronicle"
+  },
+  {
+    "title": "DevStream API Gateway",
+    "description": "Ultra-low-latency distributed reverse proxy with rate limiting, JWT validation, and live observability metrics.",
+    "tags": ["Rust", "Tokio", "HTTP/3", "Docker"],
+    "year": "2024",
+    "featured": false,
+    "status": "Production",
+    "link": "https://example.com/devstream",
+    "github": "https://github.com/example/devstream"
+  }
+]
+

@@ -1,0 +1,85 @@
+{
+  "basics": {
+    "name": "Indu Ghosh",
+    "title": "Software Developer",
+    "website": "https://indughosh.dev",
+    "location": "West Bengal, India",
+    "summary": "High-achieving Computer Science graduate (8.8 CGPA) and software developer with hands-on internship experience building modern, accessible web applications and developer tools. Passionate about frontend architecture, UI performance, and clean code."
+  },
+  "experience": [
+    {
+      "role": "Senior Frontend Engineer",
+      "company": "Veloce Technologies",
+      "location": "San Francisco, CA",
+      "period": "2023 - Present",
+      "highlights": [
+        "Led the migration of core dashboard to a modular design system, cutting bundle size by 42% and boosting Core Web Vitals to 99+.",
+        "Architected real-time telemetry streaming components using WebSockets and Canvas rendering.",
+        "Mentored junior engineers and championed automated accessibility testing across CI/CD."
+      ],
+      "technologies": ["TypeScript", "React", "Tailwind CSS", "Vite", "Node.js", "WebSockets"]
+    },
+    {
+      "role": "Full-Stack Software Engineer",
+      "company": "PulseGrid Cloud",
+      "location": "Seattle, WA (Remote)",
+      "period": "2021 - 2023",
+      "highlights": [
+        "Built distributed background job processing pipelines capable of processing 10M+ daily events.",
+        "Developed external REST & GraphQL APIs with token bucket rate limiting and zero-downtime deployment pipelines.",
+        "Collaborated with product design to build interactive analytics charts and CSV report generators."
+      ],
+      "technologies": ["Go", "Node.js", "PostgreSQL", "Redis", "Docker", "GraphQL"]
+    },
+    {
+      "role": "Frontend Developer",
+      "company": "PixelCraft Studios",
+      "location": "Boston, MA",
+      "period": "2019 - 2021",
+      "highlights": [
+        "Delivered responsive, SEO-optimized web applications and marketing experiences for high-growth startups.",
+        "Authored reusable static site generation starter kits and component libraries used across 15+ client engagements."
+      ],
+      "technologies": ["JavaScript", "HTML5/CSS3", "Eleventy", "Tailwind CSS", "REST APIs"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Tech in Computer Science and Engineering",
+      "institution": "Institute of Technology",
+      "year": "2020 - 2024",
+      "honors": "8.8 / 10 CGPA · First Class with Distinction"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages",
+      "items": ["TypeScript", "JavaScript (ESNext)", "Go", "HTML5", "CSS3 / Modern CSS", "SQL", "Python"]
+    },
+    {
+      "category": "Frontend & Frameworks",
+      "items": ["Tailwind CSS v4", "Eleventy (11ty)", "React / Next.js", "Vite", "Web Components", "Storybook"]
+    },
+    {
+      "category": "Backend & Storage",
+      "items": ["Node.js", "PostgreSQL", "Redis", "REST APIs", "GraphQL", "SQLite"]
+    },
+    {
+      "category": "DevOps & Tooling",
+      "items": ["Git & GitHub Actions", "Docker", "Linux / Bash", "Vercel / Cloudflare Pages", "Vitest", "Playwright"]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "AWS Certified Solutions Architect",
+      "issuer": "Amazon Web Services",
+      "year": "2024"
+    },
+    {
+      "name": "Web Accessibility Specialist (WAS)",
+      "issuer": "IAAP",
+      "year": "2023"
+    }
+  ]
+}
+

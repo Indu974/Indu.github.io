@@ -1,0 +1,46 @@
+---
+layout: layouts/page.njk
+title: Blog & Writing
+description: Articles, engineering notes, lessons learned, and deep-dives on web development and architecture.
+eleventyExcludeFromCollections: true
+---
+
+{% from "components/page-header.njk" import pageHeader %}
+{% from "components/cards.njk" import postCard %}
+
+{{ pageHeader(
+  "Writing & Notes",
+  "Articles, field notes, and technical writeups covering frontend architecture, Eleventy, Tailwind CSS, DaisyUI, and software design."
+) }}
+
+{% set posts = collections.post | reverse %}
+{% set postsByYear = posts | groupByYear %}
+
+<!-- Grouped by Year -->
+<div class="space-y-12">
+  {% if postsByYear.length > 0 %}
+    {% for group in postsByYear %}
+      <section>
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+          <h2 class="text-2xl font-bold font-mono text-base-content tracking-tight">
+            {{ group.year }}
+          </h2>
+          <span class="text-xs font-mono text-base-content/50 px-2 py-0.5 rounded-full bg-base-200 border border-base-content/10">
+            {{ group.items.length }} {{ 'article' if group.items.length == 1 else 'articles' }}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {% for post in group.items %}
+            {{ postCard(post) }}
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+  {% else %}
+    <div class="p-12 text-center rounded-2xl bg-base-200 border border-base-content/10">
+      <p class="text-base-content/60">No blog posts found yet.</p>
+    </div>
+  {% endif %}
+</div>

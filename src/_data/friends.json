@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Sarah Chen",
+    "role": "Frontend Architect @ Vercel",
+    "bio": "Building the future of web performance, CSS architecture, and delightful micro-interactions.",
+    "website": "https://example.com/sarah",
+    "github": "https://github.com",
+    "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
+    "tags": ["Design Systems", "Web Standards", "React"],
+    "relationship": "Former Colleague & Open Source Co-maintainer"
+  },
+  {
+    "name": "Alex Rivera",
+    "role": "Distributed Systems Engineer",
+    "bio": "Obsessed with databases, consensus algorithms, Rust, and writing clear technical deep dives.",
+    "website": "https://example.com/alex",
+    "github": "https://github.com",
+    "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+    "tags": ["Rust", "Databases", "Distributed Systems"],
+    "relationship": "College Friend & Hackathon Buddy"
+  },
+  {
+    "name": "Maya Patel",
+    "role": "Staff Product Designer",
+    "bio": "Crafting thoughtful developer experiences, typography systems, and high-craft interfaces.",
+    "website": "https://example.com/maya",
+    "github": "https://github.com",
+    "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80",
+    "tags": ["Product Design", "Figma", "Accessibility"],
+    "relationship": "Design Mentor & Creative Collaborator"
+  },
+  {
+    "name": "David Kim",
+    "role": "Compiler & Tooling Engineer",
+    "bio": "Exploring programming language ergonomics, static analysis, and fast developer toolchains.",
+    "website": "https://example.com/david",
+    "github": "https://github.com",
+    "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+    "tags": ["Compilers", "WebAssembly", "TypeScript"],
+    "relationship": "Study Group Friend"
+  },
+  {
+    "name": "Elena Rostova",
+    "role": "Technical Writer & Educator",
+    "bio": "Demystifying complex systems through interactive tutorials, sketches, and open documentation.",
+    "website": "https://example.com/elena",
+    "github": "https://github.com",
+    "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+    "tags": ["Technical Writing", "Docs", "Community"],
+    "relationship": "Open Source Community Friend"
+  },
+  {
+    "name": "Liam Thorne",
+    "role": "Indie Hacker & Solo Founder",
+    "bio": "Shipping bootstrapped micro-SaaS products from anywhere with good coffee and Wi-Fi.",
+    "website": "https://example.com/liam",
+    "github": "https://github.com",
+    "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=200&q=80",
+    "tags": ["Micro-SaaS", "Indie Hacking", "Full-Stack"],
+    "relationship": "Maker Peer & Accountability Partner"
+  }
+]
+

@@ -1,0 +1,79 @@
+<header class="border-b border-base-content/10 bg-base-100/80 backdrop-blur-md sticky top-0 z-50">
+  <div class="max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Brand Name: Indu Ghosh in Fraunces font with no icon and no description -->
+      <a
+        href="/"
+        class="font-headline text-2xl sm:text-3xl font-bold tracking-tight text-base-content hover:text-primary transition-colors"
+      >
+        {{ site.author.name }}
+      </a>
+
+      <!-- Right Aligned Group: Nav Links + Theme Toggle + Mobile Hamburger -->
+      <div class="flex items-center gap-1 sm:gap-2">
+        <!-- Desktop Navigation Links (Aligned to the right) -->
+        <nav class="hidden md:flex items-center gap-1 mr-2">
+          {% for item in site.navigation %}
+            {%
+              set isActive = (page.url == item.url) or (item.url != '/' and page.url.startsWith(item.url))
+            %}
+            <a
+              href="{{ item.url }}"
+              class="px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all {{ 'bg-base-200 text-primary font-bold shadow-xs' if isActive else 'text-base-content/70 hover:text-base-content hover:bg-base-200/50' }}"
+              {% if isActive %}
+                aria-current="page"
+              {% endif %}
+            >
+              {{ item.name }}
+            </a>
+          {% endfor %}
+        </nav>
+
+        <!-- Theme Toggle Button -->
+        <button
+          id="theme-toggle"
+          class="btn btn-ghost btn-circle btn-sm flex items-center justify-center"
+          aria-label="Toggle Theme"
+          title="Toggle Light / Dark theme"
+        >
+          <!-- Sun Icon (visible in dark mode) -->
+          <i id="theme-icon-sun" class="ph ph-sun text-lg hidden"></i>
+          <!-- Moon Icon (visible in light mode) -->
+          <i id="theme-icon-moon" class="ph ph-moon text-lg hidden"></i>
+        </button>
+
+        <!-- Mobile Menu Hamburger Button -->
+        <button
+          id="mobile-menu-button"
+          type="button"
+          class="md:hidden btn btn-ghost btn-square btn-sm ml-1 flex items-center justify-center"
+          aria-label="Toggle Navigation Menu"
+          aria-expanded="false"
+        >
+          <i class="ph ph-list text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div
+      id="mobile-menu"
+      class="hidden md:hidden pb-4 pt-2 border-t border-base-content/10 space-y-1"
+    >
+      {% for item in site.navigation %}
+        {%
+          set isActive = (page.url == item.url) or (item.url != '/' and page.url.startsWith(item.url))
+        %}
+        <a
+          href="{{ item.url }}"
+          class="block px-3 py-2 rounded-lg text-sm font-medium {{ 'bg-base-200 text-primary font-bold' if isActive else 'text-base-content/70 hover:text-base-content hover:bg-base-200' }}"
+          {% if isActive %}
+            aria-current="page"
+          {% endif %}
+        >
+          {{ item.name }}
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</header>

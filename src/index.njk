@@ -1,0 +1,349 @@
+---
+layout: layouts/base.njk
+title: Home
+
+---
+
+{% from "components/cards.njk" import projectCard, postCard, friendCard %}
+
+<!-- Hero Section -->
+<section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-16">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <!-- Hero Copy -->
+    <div class="lg:col-span-8 space-y-6">
+      <h1 class="motion-hero text-4xl sm:text-6xl font-black text-base-content tracking-tight leading-[1.1]">
+        Hi, I'm <span
+          class="bg-linear-to-r from-primary via-secondary to-accent bg-clip-text text-transparent"
+        >{{ site.author.name }}</span>.
+      </h1>
+
+      <p class="motion-hero text-xl sm:text-2xl text-base-content/90 font-medium">
+        {{ site.author.role }} based in {{ site.author.location }}.
+      </p>
+
+      <!-- GSAP Vertical Clock Ticker Component -->
+      <div class="motion-hero flex items-center gap-3 py-1">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-base-200/80 border border-base-content/10 text-xs font-mono shrink-0 shadow-2xs">
+          <i id="clock-ticker-icon" class="ph ph-clock-countdown text-primary text-base inline-block"></i>
+          <span class="text-base-content/70 uppercase tracking-wider font-semibold">Live Focus</span>
+        </div>
+
+        <div class="relative h-10 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)] w-full max-w-lg" id="clock-ticker-viewport">
+          <ul class="m-0 p-0 list-none space-y-0" id="clock-ticker-track">
+            <li class="h-10 flex items-center gap-2 font-mono text-sm sm:text-base font-bold text-primary">
+              <span class="text-base-content/40 text-xs font-normal">01:00</span>
+              <span>⚡ Full-Stack Web &amp; Frontend Architecture</span>
+            </li>
+            <li class="h-10 flex items-center gap-2 font-mono text-sm sm:text-base font-bold text-secondary">
+              <span class="text-base-content/40 text-xs font-normal">02:00</span>
+              <span>🎨 Token Design Systems &amp; WCAG AAA Primitives</span>
+            </li>
+            <li class="h-10 flex items-center gap-2 font-mono text-sm sm:text-base font-bold text-accent">
+              <span class="text-base-content/40 text-xs font-normal">03:00</span>
+              <span>🦀 High-Throughput Rust &amp; Tokio Microservices</span>
+            </li>
+            <li class="h-10 flex items-center gap-2 font-mono text-sm sm:text-base font-bold text-primary">
+              <span class="text-base-content/40 text-xs font-normal">04:00</span>
+              <span>🐹 Offline-First Go &amp; Embedded SQLite Tools</span>
+            </li>
+            <li class="h-10 flex items-center gap-2 font-mono text-sm sm:text-base font-bold text-secondary">
+              <span class="text-base-content/40 text-xs font-normal">05:00</span>
+              <span>✨ Interactive 60fps Microinteractions &amp; GSAP</span>
+            </li>
+            <li class="h-10 flex items-center gap-2 font-mono text-sm sm:text-base font-bold text-accent">
+              <span class="text-base-content/40 text-xs font-normal">06:00</span>
+              <span>🌐 Modern Static Sites &amp; Serverless Edge Apps</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="motion-hero text-base sm:text-lg text-base-content/70 max-w-2xl leading-relaxed">
+        {{ site.author.bio }}
+      </p>
+
+      <!-- CTAs & DaisyUI Microinteractions -->
+      <div class="motion-hero flex flex-wrap items-center gap-3 pt-2">
+        <a
+          href="/projects/"
+          class="btn btn-primary motion-magnetic shadow-lg shadow-primary/20 flex items-center gap-2"
+        >
+          <span>Explore Projects</span>
+          <i class="ph ph-arrow-right text-sm"></i>
+        </a>
+        <a
+          href="/about/"
+          class="btn btn-outline motion-magnetic"
+        >
+          More About Me
+        </a>
+        <!-- DaisyUI Modal Trigger -->
+        <button
+          class="btn btn-ghost flex items-center gap-1.5"
+          onclick="contact_modal.showModal()"
+        >
+          <span>Quick Contact</span>
+          <i class="ph ph-chat-circle text-base"></i>
+        </button>
+      </div>
+
+      <!-- DaisyUI Stats Component -->
+      <div class="motion-hero pt-4">
+        <div class="stats stats-vertical sm:stats-horizontal shadow-sm bg-base-200/60 border border-base-content/10 w-full sm:w-auto">
+          <div class="stat py-3 px-6">
+            <div class="stat-title text-xs font-mono">Experience</div>
+            <div class="stat-value text-2xl text-primary font-black">
+              Fresher
+            </div>
+            <div class="stat-desc text-[11px]">Ready to Build &middot; Open to Roles</div>
+          </div>
+
+          <div class="stat py-3 px-6">
+            <div class="stat-title text-xs font-mono">Academics</div>
+            <div class="stat-value text-2xl text-secondary font-black">
+              8.8 CGPA
+            </div>
+            <div class="stat-desc text-[11px]">B.Tech in Computer Science</div>
+          </div>
+
+          <div class="stat py-3 px-6">
+            <div class="stat-title text-xs font-mono">Credentials</div>
+            <div class="stat-value text-2xl text-accent font-black">
+              4+ Completed
+            </div>
+            <div class="stat-desc text-[11px]">Trainings, Internships &amp; Certs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Profile Picture -->
+    <div class="lg:col-span-4 flex justify-center lg:justify-end">
+      <div class="motion-card relative group">
+        <!-- Ambient decorative back-glow -->
+        <div class="absolute -inset-1.5 rounded-3xl bg-linear-to-tr from-accent/30 via-primary/20 to-secondary/30 blur-xl opacity-60 group-hover:opacity-90 transition-opacity">
+        </div>
+
+        <!-- Picture Frame -->
+        <div class="relative w-64 sm:w-72 lg:w-80 aspect-4/5 rounded-3xl overflow-hidden border-2 border-base-content/10 shadow-2xl bg-base-200">
+          <picture>
+            {% if site.author.avatarWebp %}
+              <source srcset="{{ site.author.avatarWebp }}" type="image/webp" />
+            {% endif %}
+            <img
+              src="{{ site.author.avatar }}"
+              alt="{{ site.author.name }}"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+              loading="eager"
+            />
+          </picture>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive Mechanical Clock Ticker Strip -->
+<section class="border-y border-base-content/10 bg-base-200/50 py-4 overflow-hidden">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+      
+      <!-- Left indicator with live blinking dot -->
+      <div class="flex items-center gap-2.5 font-mono text-xs text-base-content/70">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-success"></span>
+        </span>
+        <span class="font-bold uppercase tracking-wider text-base-content">Ticking 24/7</span>
+        <span class="text-base-content/30">&middot;</span>
+        <span>IST (UTC+5:30)</span>
+      </div>
+
+      <!-- Center Dual Clock Reel Ticker -->
+      <div class="flex items-center gap-4 sm:gap-6 font-mono text-xs sm:text-sm">
+        <div class="flex items-center gap-2">
+          <span class="text-base-content/40 uppercase">Status:</span>
+          <div class="h-6 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)]" id="clock-sub-viewport-1">
+            <ul class="m-0 p-0 list-none font-bold text-primary space-y-0" id="clock-sub-track-1">
+              <li class="h-6 flex items-center">Open to Full-Time Roles</li>
+              <li class="h-6 flex items-center">Open for Web Collaborations</li>
+              <li class="h-6 flex items-center">Shipping Open Source</li>
+              <li class="h-6 flex items-center">Continuous Learning</li>
+            </ul>
+          </div>
+        </div>
+
+        <span class="text-base-content/20 hidden sm:inline">&vert;</span>
+
+        <div class="hidden sm:flex items-center gap-2">
+          <span class="text-base-content/40 uppercase">Stack:</span>
+          <div class="h-6 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)]" id="clock-sub-viewport-2">
+            <ul class="m-0 p-0 list-none font-bold text-secondary space-y-0" id="clock-sub-track-2">
+              <li class="h-6 flex items-center">TypeScript &middot; React &middot; Tailwind</li>
+              <li class="h-6 flex items-center">Go &middot; Rust &middot; SQLite</li>
+              <li class="h-6 flex items-center">Eleventy v3 &middot; GSAP Motion</li>
+              <li class="h-6 flex items-center">HTML5 &middot; WCAG 2.2 AAA</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right indicator -->
+      <div class="flex items-center gap-1.5 text-xs font-mono text-base-content/50">
+        <i class="ph ph-hourglass-high text-primary animate-spin" style="animation-duration: 4s;"></i>
+        <span>Infinite Clock Loop</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Featured Projects Section -->
+<section class="border-t border-base-content/10 bg-base-200/20 py-16 sm:py-20">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+      <div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-base-content">
+          Featured Projects &amp; Case Studies
+        </h2>
+      </div>
+      <a
+        href="/projects/"
+        class="btn btn-ghost btn-sm text-primary hover:bg-base-200 flex items-center gap-1.5"
+      >
+        <span>View all case studies</span>
+        <i class="ph ph-arrow-right text-xs"></i>
+      </a>
+    </div>
+
+    <!-- Reusable Project Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% set homeProjects = collections.project | reverse if collections.project.length > 0 else projects %}
+      {% for project in homeProjects | slice(3) %}
+        {{ projectCard(project) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Latest Articles Section -->
+<section class="py-16 sm:py-20 border-t border-base-content/10">
+  <div class="max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+      <div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-base-content">
+          Latest Articles
+        </h2>
+      </div>
+      <a
+        href="/blog/"
+        class="btn btn-ghost btn-sm text-primary hover:bg-base-200 flex items-center gap-1.5"
+      >
+        <span>View blog archives</span>
+        <i class="ph ph-arrow-right text-xs"></i>
+      </a>
+    </div>
+
+    <!-- Reusable Post Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {% set posts = collections.post | reverse %}
+      {% if posts.length > 0 %}
+        {% for post in posts | slice(3) %}
+          {{ postCard(post) }}
+        {% endfor %}
+      {% else %}
+        <p class="text-base-content/60 text-sm col-span-3">
+          No articles published yet.
+        </p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- Friends & Network Spotlight Section -->
+<section class="py-16 sm:py-20 border-t border-base-content/10 bg-base-200/30">
+  <div class="max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+      <div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-base-content">
+          Friends &amp; Collaborators
+        </h2>
+      </div>
+      <a
+        href="/friends/"
+        class="btn btn-ghost btn-sm text-primary hover:bg-base-200 flex items-center gap-1.5"
+      >
+        <span>View full webring</span>
+        <i class="ph ph-arrow-right text-xs"></i>
+      </a>
+    </div>
+
+    <!-- Reusable Friend Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {% for friend in friends | slice(6) %}
+        {{ friendCard(friend) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- DaisyUI Quick Contact Modal Component -->
+<dialog id="contact_modal" class="modal">
+  <div class="modal-box bg-base-200 border border-base-content/10">
+    <form method="dialog">
+      <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2" aria-label="Close modal">
+        <i class="ph ph-x text-base"></i>
+      </button>
+    </form>
+    <h3 class="text-lg font-bold text-base-content">
+      Get in Touch with {{ site.author.name }}
+    </h3>
+    <p class="py-3 text-sm text-base-content/70">
+      Have a question, collaboration proposal, or just want to talk shop about web
+      performance and UI engineering? Reach out on GitHub or LinkedIn.
+    </p>
+
+    <div class="space-y-3 py-2">
+      <div class="p-3.5 rounded-xl bg-base-100 border border-base-content/10 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <i class="ph ph-github-logo text-2xl text-primary"></i>
+          <div>
+            <p class="text-xs text-base-content/50">GitHub</p>
+            <p class="text-sm font-semibold text-base-content">@indughosh</p>
+          </div>
+        </div>
+        <a
+          href="https://github.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline btn-xs motion-magnetic"
+        >Follow</a>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-base-100 border border-base-content/10 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <i class="ph ph-linkedin-logo text-2xl text-primary"></i>
+          <div>
+            <p class="text-xs text-base-content/50">LinkedIn</p>
+            <p class="text-sm font-semibold text-base-content">in/indughosh</p>
+          </div>
+        </div>
+        <a
+          href="https://linkedin.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-xs motion-magnetic shadow-xs"
+        >Connect</a>
+      </div>
+    </div>
+
+    <div class="modal-action">
+      <form method="dialog">
+        <button class="btn btn-sm">Close</button>
+      </form>
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop">
+    <button>close</button>
+  </form>
+</dialog>
