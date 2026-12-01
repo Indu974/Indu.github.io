@@ -7,7 +7,7 @@
     <meta name="description" content="{{ description or site.description }}" />
 
     <!-- Open Graph / Meta -->
-    <meta property="og:title" content="{{ title or site.title }}" />
+    <meta property="og:title" content="{{ title ~ ' | ' ~ site.title if title else site.title }}" />
     <meta
       property="og:description"
       content="{{ description or site.description }}"
@@ -30,27 +30,64 @@
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
 
-    <!-- Prevent theme flicker before paint -->
+    <!-- Prevent theme flicker before paint & detect internal website navigation -->
     <script>
-    (function() {
-  const saved = localStorage.getItem("theme")
-    || (window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light");
-  document.documentElement.setAttribute("data-theme", saved);
-})();
-    </script>
+      (function() {
+        const saved = localStorage.getItem("theme")
+          || (window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light");
+        document.documentElement.setAttribute("data-theme", saved);
 
-    <!-- Google Fonts: Fraunces (Headlines), Sora (Body) & Roboto Mono (Mono) -->
+        // Check if navigated from an internal website link or back/forward history
+        const isInternalNav = sessionStorage.getItem("internal-nav") === "true";
+        sessionStorage.removeItem("internal-nav"); // Consume immediately so subsequent reloads/outside entries show loading
+
+        const isBackForward = window.performance &&
+          window.performance.getEntriesByType &&
+          window.performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+
+        if (isInternalNav || isBackForward) {
+          document.documentElement.classList.add("skip-preloader");
+        }
+      })();
+    </script>
+    <style>
+      /* When navigating from inside the site, hide preloader immediately before paint */
+      html.skip-preloader #page-preloader {
+        display: none !important;
+      }
+      /* Prevent content flash/flicker on internal page transitions before JS initializes */
+      html.skip-preloader main {
+        opacity: 0;
+      }
+    </style>
+    <noscript>
+      <style>
+        #page-preloader { display: none !important; }
+        html.skip-preloader main { opacity: 1 !important; }
+      </style>
+    </noscript>
+
+    <!-- Google Fonts: Fraunces (Headlines), Sora (Body), Roboto Mono & Geist Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Roboto+Mono:ital,wght@0,400..700;1,400..700&family=Sora:wght@300;400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Geist+Mono:wght@100..900&family=Roboto+Mono:ital,wght@0,400..700;1,400..700&family=Sora:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Devicon: Programming Languages and Tech Stack Icons -->
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    <!-- Devicon: Programming Languages and Tech Stack Icons (non-render-blocking) -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    </noscript>
 
     <link rel="stylesheet" href="/css/style.css" />
   </head>
@@ -58,6 +95,41 @@
     class="min-h-full bg-base-100 text-base-content flex flex-col font-sans antialiased selection:bg-primary selection:text-primary-content"
     id="top"
   >
+    <!-- GSAP Column Reveal Loading Screen -->
+    <div
+      id="page-preloader"
+      class="fixed inset-0 z-9999 pointer-events-auto select-none overflow-hidden"
+      aria-label="Loading portfolio"
+      role="status"
+    >
+      <!-- Background Column Strips (3 on Mobile, 4 on Tablet, 5 on Desktop) -->
+      <div class="absolute inset-0 flex w-full h-full pointer-events-none z-0">
+        <div class="loader-column flex-1 h-full bg-base-200 border-r border-base-content/5"></div>
+        <div class="loader-column flex-1 h-full bg-base-200 border-r border-base-content/5"></div>
+        <div class="loader-column flex-1 h-full bg-base-200 border-r border-base-content/5"></div>
+        <div class="loader-column hidden sm:block flex-1 h-full bg-base-200 border-r border-base-content/5"></div>
+        <div class="loader-column hidden md:block flex-1 h-full bg-base-200 border-r border-base-content/5"></div>
+      </div>
+
+      <!-- Center Content: Monogram + Title + Minimal Status -->
+      <div id="loader-content" class="relative z-10 m-auto flex flex-col items-center justify-center text-center px-4 h-full">
+        <div class="overflow-hidden mb-2">
+          <p id="loader-title" class="font-headline font-bold text-3xl sm:text-4xl tracking-tight text-base-content">
+            Indu Ghosh
+          </p>
+        </div>
+        <div class="overflow-hidden flex items-center gap-2 text-xs sm:text-sm font-mono text-base-content/60">
+          <span class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          <span id="loader-subtitle">Software Developer</span>
+        </div>
+      </div>
+    </div>
+    <noscript>
+      <style>
+        #page-preloader { display: none !important; }
+      </style>
+    </noscript>
+
     <!-- Accessible Skip to Content Link -->
     <a
       href="#main-content"

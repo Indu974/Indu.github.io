@@ -14,7 +14,6 @@
      8. Print stylesheet (resume / PDF export)
    ============================================================================= */
 
-
 /* =============================================================================
    1. IMPORTS & PLUGINS
    ============================================================================= */
@@ -27,9 +26,10 @@
 
 /* Component library. `light --default` makes light the default theme. */
 @plugin "daisyui" {
-  themes: light --default, dark;
+	themes:
+		light --default,
+		dark;
 }
-
 
 /* =============================================================================
    2. TYPOGRAPHY
@@ -39,50 +39,175 @@
    Note: the Google Fonts (Sora, Fraunces, Roboto Mono) must be loaded in your
    layout's <head>. These tokens only name them, with system fallbacks. */
 @theme {
-  --font-sans: "Sora", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
-    Consolas, "Liberation Mono", "Courier New", monospace;
+	--font-sans:
+		"Sora", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+		"Segoe UI", Roboto, sans-serif;
+	--font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", Times, serif;
+	--font-mono:
+		"Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+		"Liberation Mono", "Courier New", monospace;
 }
 
 /* ---- Font aliases ----
    Extra utility names such as `font-headline` and `font-code`.
    `inline` makes them follow the tokens above instead of copying values. */
 @theme inline {
-  --font-body: var(--font-sans);
-  --font-sora: var(--font-sans);
+	--font-body: var(--font-sans);
+	--font-sora: var(--font-sans);
 
-  --font-headline: var(--font-serif);
-  --font-fraunces: var(--font-serif);
+	--font-headline: var(--font-serif);
+	--font-fraunces: var(--font-serif);
 
-  --font-roboto-mono: var(--font-mono);
-  --font-code: var(--font-mono);
+	--font-roboto-mono: var(--font-mono);
+	--font-code: var(--font-mono);
 }
 
 /* ---- Base element fonts ---- */
 @layer base {
-  /* Body copy: sans */
-  body {
-    font-family: var(--font-sans);
-  }
+	/* Body copy: sans */
+	body {
+		font-family: var(--font-sans);
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
 
-  /* Headings and daisyUI card titles: serif */
-  :is(h1, h2, h3, h4, h5, h6, .card-title) {
-    font-family: var(--font-serif);
-  }
+	/* Headings and daisyUI card titles: serif */
+	:is(h1, h2, h3, h4, h5, h6, .card-title) {
+		font-family: var(--font-serif);
+	}
 
-  /* Code-like elements: mono */
-  :is(code, kbd, samp, pre) {
-    font-family: var(--font-mono);
-  }
+	/* Code-like elements: mono */
+	:is(code, kbd, samp, pre) {
+		font-family: var(--font-mono);
+	}
 
-  /* Form controls don't inherit fonts by default, so force it */
-  :is(input, button, textarea, select) {
-    font-family: inherit;
-  }
+	/* Form controls don't inherit fonts by default, so force it */
+	:is(input, button, textarea, select) {
+		font-family: inherit;
+	}
 }
 
+.hero-ascii-canvas {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	opacity: 0.24;
+	mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+}
+
+html[data-theme="dark"] .hero-ascii-canvas {
+	opacity: 0.4;
+}
+
+.hero-ascii-content {
+	position: relative;
+	z-index: 1;
+}
+
+.mobile-menu-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 60;
+	display: none;
+	background-color: var(--color-base-200);
+}
+
+.mobile-menu-overlay[aria-hidden="false"]:not([hidden]) {
+	display: block;
+}
+
+.mobile-menu-panel {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 100%;
+	overflow-y: auto;
+	padding: clamp(1rem, 3vw, 2rem);
+	background-color: var(--color-base-100);
+}
+
+.mobile-menu-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.mobile-menu-control {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.35rem 0.65rem;
+	border: 1px solid color-mix(in oklab, var(--color-base-content) 24%, transparent);
+	border-radius: 0.25rem;
+	color: var(--color-base-content);
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+	transition:
+		background-color 160ms ease,
+		border-color 160ms ease;
+}
+
+.mobile-menu-control:hover {
+	border-color: var(--color-primary);
+	background-color: var(--color-base-200);
+}
+
+.mobile-menu-inner {
+	width: min(100%, 34rem);
+	margin: auto 0;
+}
+
+.mobile-nav-link {
+	display: flex;
+	align-items: center;
+	min-height: 2.8rem;
+	margin-bottom: 0.45rem;
+	padding: 0.1em 0.35em;
+	border-radius: 0.2rem;
+	font-family: "Geist Mono", var(--font-mono);
+	font-size: clamp(1.55rem, 6.5vw, 2.15rem);
+	font-weight: 600;
+	line-height: 1.2;
+	transition:
+		background-color 160ms ease,
+		color 160ms ease;
+}
+
+.mobile-nav-link:hover {
+	background-color: var(--color-base-200);
+	color: var(--color-primary);
+}
+
+.mobile-nav-link[aria-current="page"] {
+	background-color: var(--color-accent);
+	color: var(--color-accent-content);
+}
+
+body.mobile-menu-open {
+	overflow: hidden;
+}
+
+@media (min-width: 768px) {
+	.mobile-menu-overlay {
+		display: none !important;
+	}
+}
+
+.footer-watermark .hero-ascii-canvas {
+	mask-image: none;
+	opacity: 0.6;
+}
+
+html[data-theme="dark"] .footer-watermark .hero-ascii-canvas {
+	opacity: 0.72;
+}
+
+.footer-watermark-link {
+	color: var(--color-base-content);
+}
 
 /* =============================================================================
    3. DAISYUI THEMES
@@ -93,61 +218,60 @@
 
 /* ---- Light theme ---- */
 @plugin "daisyui/theme" {
-  name: "light";
-  default: true;
-  color-scheme: light;
+	name: "light";
+	default: true;
+	color-scheme: light;
 
-  /* Surfaces (lightest → darkest) and text */
-  --color-base-100: #F4F1E8;
-  --color-base-200: #EAE6DB;
-  --color-base-300: #DFDACD;
-  --color-base-content: #2D3A1F;
+	/* Surfaces (lightest → darkest) and text */
+	--color-base-100: #f4f1e8;
+	--color-base-200: #eae6db;
+	--color-base-300: #dfdacd;
+	--color-base-content: #2d3a1f;
 
-  /* Primary: forest green */
-  --color-primary: #2D3A1F;
-  --color-primary-content: #F4F1E8;
+	/* Primary: forest green */
+	--color-primary: #2d3a1f;
+	--color-primary-content: #f4f1e8;
 
-  /* Accent: sand */
-  --color-accent: #B8A678;
-  --color-accent-content: #2D3A1F;
+	/* Accent: sand */
+	--color-accent: #b8a678;
+	--color-accent-content: #2d3a1f;
 
-  /* Secondary: sage */
-  --color-secondary: #748360;
-  --color-secondary-content: #F4F1E8;
+	/* Secondary: sage */
+	--color-secondary: #748360;
+	--color-secondary-content: #f4f1e8;
 
-  /* Neutral */
-  --color-neutral: #EAE6DB;
-  --color-neutral-content: #2D3A1F;
+	/* Neutral */
+	--color-neutral: #eae6db;
+	--color-neutral-content: #2d3a1f;
 }
 
 /* ---- Dark theme ---- */
 @plugin "daisyui/theme" {
-  name: "dark";
-  color-scheme: dark;
+	name: "dark";
+	color-scheme: dark;
 
-  /* Surfaces (darkest → lightest) and text */
-  --color-base-100: #1A2340;
-  --color-base-200: #243054;
-  --color-base-300: #2E3E6E;
-  --color-base-content: #F4EAD5;
+	/* Surfaces (darkest → lightest) and text */
+	--color-base-100: #1a2340;
+	--color-base-200: #243054;
+	--color-base-300: #2e3e6e;
+	--color-base-content: #f4ead5;
 
-  /* Primary: warm tan */
-  --color-primary: #D4A574;
-  --color-primary-content: #1A2340;
+	/* Primary: warm tan */
+	--color-primary: #d4a574;
+	--color-primary-content: #1a2340;
 
-  /* Accent: gold */
-  --color-accent: #E8C77A;
-  --color-accent-content: #1A2340;
+	/* Accent: gold */
+	--color-accent: #e8c77a;
+	--color-accent-content: #1a2340;
 
-  /* Secondary: matches primary in dark mode */
-  --color-secondary: #D4A574;
-  --color-secondary-content: #1A2340;
+	/* Secondary: matches primary in dark mode */
+	--color-secondary: #d4a574;
+	--color-secondary-content: #1a2340;
 
-  /* Neutral */
-  --color-neutral: #243054;
-  --color-neutral-content: #F4EAD5;
+	/* Neutral */
+	--color-neutral: #243054;
+	--color-neutral-content: #f4ead5;
 }
-
 
 /* =============================================================================
    4. COMPONENT OVERRIDES: BUTTONS
@@ -156,22 +280,22 @@
    `!important` is needed to beat daisyUI's own button rules. */
 .btn-outline,
 .btn-secondary {
-  border: 1px solid color-mix(in oklab, var(--color-base-content) 25%, transparent) !important;
-  color: var(--color-base-content) !important;
-  background-color: transparent !important;
-  transition:
-    color 200ms cubic-bezier(0.4, 0, 0.2, 1),
-    background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+	border: 1px solid
+		color-mix(in oklab, var(--color-base-content) 25%, transparent) !important;
+	color: var(--color-base-content) !important;
+	background-color: transparent !important;
+	transition:
+		color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+		background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+		border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .btn-outline:hover,
 .btn-secondary:hover {
-  background-color: var(--color-base-200) !important;
-  border-color: var(--color-primary) !important;
-  color: var(--color-primary) !important;
+	background-color: var(--color-base-200) !important;
+	border-color: var(--color-primary) !important;
+	color: var(--color-primary) !important;
 }
-
 
 /* =============================================================================
    5. THEME-TOGGLE VIEW TRANSITION
@@ -179,29 +303,28 @@
    Uses the View Transitions API. GSAP animates the circular clip-path in JS;
    the CSS below only stops the browser's default cross-fade from interfering. */
 ::view-transition-group(root) {
-  animation-duration: 0.8s;
+	animation-duration: 0.8s;
 }
 
 ::view-transition-image-pair(root) {
-  isolation: auto;
+	isolation: auto;
 }
 
 /* Disable the default fade; stack the new snapshot above the old one */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: none;
-  display: block;
-  mix-blend-mode: normal;
+	animation: none;
+	display: block;
+	mix-blend-mode: normal;
 }
 
 ::view-transition-old(root) {
-  z-index: 1;
+	z-index: 1;
 }
 
 ::view-transition-new(root) {
-  z-index: 2;
+	z-index: 2;
 }
-
 
 /* =============================================================================
    6. INFINITE MARQUEE
@@ -210,32 +333,33 @@
    Markup requirement: the track contains its items TWICE, so shifting by -50%
    lands exactly where the animation started. */
 @keyframes infinite-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+	from {
+		transform: translate3d(0, 0, 0);
+	}
+	to {
+		transform: translate3d(-50%, 0, 0);
+	}
 }
 
 .animate-infinite-scroll {
-  display: flex;
-  width: max-content;
-  animation: infinite-scroll 35s linear infinite;
+	display: flex;
+	width: max-content;
+	animation: infinite-scroll 35s linear infinite;
+	will-change: transform;
 }
 
-/* Pause on hover so people can read the items */
-.animate-infinite-scroll:hover {
-  animation-play-state: paused;
+/* Pause on hover or when scrolled off-screen */
+.animate-infinite-scroll:hover,
+.animate-infinite-scroll.is-offscreen {
+	animation-play-state: paused;
 }
 
 /* Respect the OS "reduce motion" setting */
 @media (prefers-reduced-motion: reduce) {
-  .animate-infinite-scroll {
-    animation: none;
-  }
+	.animate-infinite-scroll {
+		animation: none;
+	}
 }
-
 
 /* =============================================================================
    7. CODE BLOCKS (SHIKI)
@@ -245,10 +369,10 @@
      --shiki-light / --shiki-dark         token colours
      --shiki-light-bg / --shiki-dark-bg   block background
 
-   Final structure (the wrapper and header are injected by app.js):
+   Final structure (rendered at build time in eleventy.config.js):
      .code-block-wrapper
-       ├─ .code-block-header   (language label + copy button)
-       └─ pre.shiki            (highlighted code) */
+       ├─ .code-block-corner-controls   (language badge + copy button)
+       └─ pre.shiki                     (highlighted code) */
 
 /* ---- 7.1 Dual-theme colours ----
    Light is the default; dark applies when <html data-theme="dark">.
@@ -256,18 +380,18 @@
    themes in .eleventy.js needs no CSS edits. */
 html:not([data-theme="dark"]) .shiki,
 html:not([data-theme="dark"]) .shiki span {
-  color: var(--shiki-light);
+	color: var(--shiki-light);
 }
 html:not([data-theme="dark"]) .shiki {
-  background-color: var(--shiki-light-bg, #ffffff) !important;
+	background-color: var(--shiki-light-bg, #ffffff) !important;
 }
 
 html[data-theme="dark"] .shiki,
 html[data-theme="dark"] .shiki span {
-  color: var(--shiki-dark);
+	color: var(--shiki-dark);
 }
 html[data-theme="dark"] .shiki {
-  background-color: var(--shiki-dark-bg, #0d1117) !important;
+	background-color: var(--shiki-dark-bg, #0d1117) !important;
 }
 
 /* ---- 7.2 Code block body ----
@@ -277,24 +401,25 @@ html[data-theme="dark"] .shiki {
    Top padding (2.85rem) provides dedicated room for the corner controls (language badge & copy button). */
 pre.shiki,
 .prose pre.shiki {
-  --code-pad-x: 1.5rem;
-  margin: 1.75rem 0 !important;
-  padding: 2.85rem var(--code-pad-x) 1.35rem var(--code-pad-x) !important;
-  border-radius: 1rem !important;
-  border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent) !important;
-  box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.08) !important;
-  font-family: var(--font-mono) !important;
-  font-size: 0.95rem !important;
-  line-height: 1.6 !important;
-  overflow-x: auto !important;
-  tab-size: 2;
+	--code-pad-x: 1.5rem;
+	margin: 1.75rem 0 !important;
+	padding: 2.85rem var(--code-pad-x) 1.35rem var(--code-pad-x) !important;
+	border-radius: 1rem !important;
+	border: 1px solid
+		color-mix(in oklab, var(--color-base-content) 12%, transparent) !important;
+	box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.08) !important;
+	font-family: var(--font-mono) !important;
+	font-size: 0.95rem !important;
+	line-height: 1.6 !important;
+	overflow-x: auto !important;
+	tab-size: 2;
 }
 
 @media (min-width: 640px) {
-  pre.shiki,
-  .prose pre.shiki {
-    font-size: 1rem !important;
-  }
+	pre.shiki,
+	.prose pre.shiki {
+		font-size: 1rem !important;
+	}
 }
 
 /* ---- 7.3 Line Rendering & Numbers (CSS Counters) ----
@@ -302,151 +427,164 @@ pre.shiki,
    ASCII diagrams (.is-diagram / .language-txt) have tighter line-height for clean box-drawing connections
    and are gracefully excluded from line numbering gutters. */
 pre.shiki .line {
-  display: block;
-  min-height: 1.5em;
-  line-height: 1.6;
-  width: max-content;
-  min-width: 100%;
+	display: block;
+	min-height: 1.5em;
+	line-height: 1.6;
+	width: max-content;
+	min-width: 100%;
 }
 
 /* ASCII / Architecture diagrams: tighter line-height so box-drawing characters (┌, ─, │, └) connect */
 .is-diagram pre.shiki,
 pre.shiki:has(code.language-txt),
 pre.shiki:has(code.language-text) {
-  white-space: pre !important;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
-  letter-spacing: 0 !important;
+	white-space: pre !important;
+	font-family:
+		ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+		"Courier New", monospace !important;
+	letter-spacing: 0 !important;
 }
 
 .is-diagram pre.shiki code,
 pre.shiki:has(code.language-txt) code,
 pre.shiki:has(code.language-text) code {
-  display: block !important;
-  white-space: pre !important;
+	display: block !important;
+	white-space: pre !important;
 }
 
 .is-diagram pre.shiki .line,
 pre.shiki:has(code.language-txt) .line,
 pre.shiki:has(code.language-text) .line {
-  display: block !important;
-  line-height: 1.2 !important;
-  min-height: 1.2em !important;
-  white-space: pre !important;
+	display: block !important;
+	line-height: 1.2 !important;
+	min-height: 1.2em !important;
+	white-space: pre !important;
 }
 
 /* Line numbers apply only to programming languages (never ASCII diagrams) */
-pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text)) code:not(.language-txt):not(.language-text) {
-  counter-reset: step;
-  counter-increment: step 0;
+pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text))
+	code:not(.language-txt):not(.language-text) {
+	counter-reset: step;
+	counter-increment: step 0;
 }
 
-pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text)) code:not(.language-txt):not(.language-text) .line::before {
-  content: counter(step);
-  counter-increment: step;
-  width: 1.75rem;
-  margin-right: 1.25rem;
-  padding-right: 0.75rem;
-  display: inline-block;
-  text-align: right;
-  color: color-mix(in oklab, var(--color-base-content) 30%, transparent);
-  font-size: 0.825em;
-  font-family: var(--font-mono);
-  user-select: none;
-  -webkit-user-select: none;
-  border-right: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
+pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text))
+	code:not(.language-txt):not(.language-text)
+	.line::before {
+	content: counter(step);
+	counter-increment: step;
+	width: 1.75rem;
+	margin-right: 1.25rem;
+	padding-right: 0.75rem;
+	display: inline-block;
+	text-align: right;
+	color: color-mix(in oklab, var(--color-base-content) 30%, transparent);
+	font-size: 0.825em;
+	font-family: var(--font-mono);
+	user-select: none;
+	-webkit-user-select: none;
+	border-right: 1px solid
+		color-mix(in oklab, var(--color-base-content) 12%, transparent);
 }
 
-pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text)) code:not(.language-txt):not(.language-text) .line.diff.add::before {
-  content: counter(step);
-  border-right-color: #2ea043;
-  color: #2ea043;
+pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text))
+	code:not(.language-txt):not(.language-text)
+	.line.diff.add::before {
+	content: counter(step);
+	border-right-color: #2ea043;
+	color: #2ea043;
 }
 
-pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text)) code:not(.language-txt):not(.language-text) .line.diff.remove::before {
-  content: counter(step);
-  border-right-color: #f85149;
-  color: #f85149;
+pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text))
+	code:not(.language-txt):not(.language-text)
+	.line.diff.remove::before {
+	content: counter(step);
+	border-right-color: #f85149;
+	color: #f85149;
 }
 
 /* ---- 7.4 Inline code (outside <pre>) ---- */
 .prose :not(pre) > code {
-  font-family: var(--font-mono) !important;
-  font-size: 0.925em !important;
-  padding: 0.25em 0.45em !important;
-  border-radius: 0.375rem !important;
-  background-color: var(--color-base-200) !important;
-  color: var(--color-primary) !important;
-  font-weight: 500 !important;
+	font-family: var(--font-mono) !important;
+	font-size: 0.925em !important;
+	padding: 0.25em 0.45em !important;
+	border-radius: 0.375rem !important;
+	background-color: var(--color-base-200) !important;
+	color: var(--color-primary) !important;
+	font-weight: 500 !important;
 }
 
 /* Remove the backticks the Typography plugin adds around inline code */
 .prose :not(pre) > code::before,
 .prose :not(pre) > code::after {
-  content: "" !important;
+	content: "" !important;
 }
 
 /* ---- 7.4 Code block wrapper & corner controls (Language badge + Copy button) ---- */
 .code-block-wrapper {
-  position: relative;
-  margin-top: 1.75rem;
-  margin-bottom: 1.75rem;
-  border-radius: 1rem;
+	position: relative;
+	margin-top: 1.75rem;
+	margin-bottom: 1.75rem;
+	border-radius: 1rem;
 }
 
 .code-block-wrapper pre.shiki,
 .prose .code-block-wrapper pre.shiki {
-  margin: 0 !important;
-  border-radius: 1rem !important;
+	margin: 0 !important;
+	border-radius: 1rem !important;
 }
 
 .code-block-corner-controls {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  z-index: 10;
-  user-select: none;
+	position: absolute;
+	top: 0.75rem;
+	right: 0.75rem;
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	z-index: 10;
+	user-select: none;
 }
 
 .code-lang-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.25rem 0.55rem;
-  font-size: 0.7rem;
-  font-family: var(--font-mono);
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  border-radius: 0.45rem;
-  background-color: color-mix(in oklab, var(--color-base-200) 80%, transparent);
-  backdrop-filter: blur(8px);
-  border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
-  color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+	display: inline-flex;
+	align-items: center;
+	padding: 0.25rem 0.55rem;
+	font-size: 0.7rem;
+	font-family: var(--font-mono);
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	border-radius: 0.45rem;
+	background-color: color-mix(in oklab, var(--color-base-200) 92%, transparent);
+	border: 1px solid
+		color-mix(in oklab, var(--color-base-content) 12%, transparent);
+	color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
 }
 
 .code-copy-floating-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.25rem 0.65rem;
-  font-size: 0.75rem;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  border-radius: 0.45rem;
-  background-color: color-mix(in oklab, var(--color-base-200) 85%, transparent);
-  backdrop-filter: blur(8px);
-  border: 1px solid color-mix(in oklab, var(--color-base-content) 15%, transparent);
-  color: color-mix(in oklab, var(--color-base-content) 75%, transparent);
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-  cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	padding: 0.25rem 0.65rem;
+	font-size: 0.75rem;
+	font-family: var(--font-mono);
+	font-weight: 500;
+	border-radius: 0.45rem;
+	background-color: color-mix(in oklab, var(--color-base-200) 94%, transparent);
+	border: 1px solid
+		color-mix(in oklab, var(--color-base-content) 15%, transparent);
+	color: color-mix(in oklab, var(--color-base-content) 75%, transparent);
+	transition:
+		background-color 0.15s ease,
+		color 0.15s ease,
+		border-color 0.15s ease;
+	cursor: pointer;
 }
 
 .code-copy-floating-btn:hover {
-  background-color: var(--color-base-200);
-  border-color: var(--color-primary);
-  color: var(--color-primary);
+	background-color: var(--color-base-200);
+	border-color: var(--color-primary);
+	color: var(--color-primary);
 }
 
 /* ---- 7.5 Transformer annotations ----
@@ -460,50 +598,49 @@ pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text)) code:not(.l
    the <pre> padding, and the matching padding keeps the text where it was. */
 .shiki .line.highlighted,
 .shiki .line.diff {
-  display: inline-block;
-  width: calc(100% + (var(--code-pad-x, 1.25rem) * 2));
-  margin: 0 calc(var(--code-pad-x, 1.25rem) * -1);
-  padding: 0 var(--code-pad-x, 1.25rem);
+	display: inline-block;
+	width: calc(100% + (var(--code-pad-x, 1.25rem) * 2));
+	margin: 0 calc(var(--code-pad-x, 1.25rem) * -1);
+	padding: 0 var(--code-pad-x, 1.25rem);
 }
 
 /* Highlight: soft blue */
 .shiki .line.highlighted {
-  background-color: rgba(56, 139, 253, 0.15);
+	background-color: rgba(56, 139, 253, 0.15);
 }
 
 /* Diff: added line (green, with a "+" marker) */
 .shiki .line.diff.add {
-  background-color: rgba(46, 160, 67, 0.15);
+	background-color: rgba(46, 160, 67, 0.15);
 }
 .shiki .line.diff.add::before {
-  content: "+ ";
-  color: #2ea043;
+	content: "+ ";
+	color: #2ea043;
 }
 
 /* Diff: removed line (red, with a "-" marker, slightly faded) */
 .shiki .line.diff.remove {
-  background-color: rgba(248, 81, 73, 0.15);
-  opacity: 0.75;
+	background-color: rgba(248, 81, 73, 0.15);
+	opacity: 0.75;
 }
 .shiki .line.diff.remove::before {
-  content: "- ";
-  color: #f85149;
+	content: "- ";
+	color: #f85149;
 }
 
 /* Focus: Shiki puts `has-focused` on the <pre> itself (not on a child),
    so the selector is `.shiki.has-focused`. Un-focused lines blur until hover. */
 .shiki.has-focused .line:not(.focused) {
-  filter: blur(1.5px);
-  opacity: 0.4;
-  transition:
-    filter 0.25s,
-    opacity 0.25s;
+	filter: blur(1.5px);
+	opacity: 0.4;
+	transition:
+		filter 0.25s,
+		opacity 0.25s;
 }
 .shiki.has-focused:hover .line:not(.focused) {
-  filter: blur(0);
-  opacity: 1;
+	filter: blur(0);
+	opacity: 1;
 }
-
 
 /* =============================================================================
    8. PRINT STYLESHEET (resume & PDF export)
@@ -511,71 +648,72 @@ pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text)) code:not(.l
    Strips the interface, uses paper-friendly colours, and avoids awkward page
    breaks. */
 @media print {
-  /* ---- 8.1 Hide non-printable UI ---- */
-  header,
+	/* ---- 8.1 Hide non-printable UI ---- */
+	header,
   footer,
   dialog,
   .modal,
+  #page-preloader,
   #theme-toggle,
   #mobile-menu-button,
   .btn,
-  .code-block-header button, /* "Copy" button on code blocks */
+  .code-block-corner-controls, /* Language badge & "Copy" button on code blocks */
   a[href^="#"],
   .motion-hero + div button,
   .no-print {
-    display: none !important;
-  }
+		display: none !important;
+	}
 
-  /* ---- 8.2 Clean page basics ---- */
-  html,
-  body {
-    background: #ffffff !important;
-    color: #1a1a1a !important;
-    font-size: 11pt !important;
-    line-height: 1.45 !important;
-  }
+	/* ---- 8.2 Clean page basics ---- */
+	html,
+	body {
+		background: #ffffff !important;
+		color: #1a1a1a !important;
+		font-size: 11pt !important;
+		line-height: 1.45 !important;
+	}
 
-  main {
-    padding: 0 !important;
-    margin: 0 !important;
-  }
+	main {
+		padding: 0 !important;
+		margin: 0 !important;
+	}
 
-  /* ---- 8.3 Avoid page breaks inside cards and timeline items ---- */
-  article,
-  section,
-  .motion-card,
-  .relative.pl-8.pb-10 {
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
+	/* ---- 8.3 Avoid page breaks inside cards and timeline items ---- */
+	article,
+	section,
+	.motion-card,
+	.relative.pl-8.pb-10 {
+		break-inside: avoid !important;
+		page-break-inside: avoid !important;
+	}
 
-  /* ---- 8.4 High-contrast borders ---- */
-  .border-b,
-  .border-l,
-  .border-t {
-    border-color: #d1d5db !important;
-  }
+	/* ---- 8.4 High-contrast borders ---- */
+	.border-b,
+	.border-l,
+	.border-t {
+		border-color: #d1d5db !important;
+	}
 
-  /* ---- 8.5 Flatten tinted backgrounds on badges and cards ---- */
-  .bg-base-200,
-  .bg-base-300,
-  .bg-base-200\/60,
-  .bg-base-200\/70,
-  .bg-base-200\/80 {
-    background-color: transparent !important;
-    border: 1px solid #e5e7eb !important;
-  }
+	/* ---- 8.5 Flatten tinted backgrounds on badges and cards ---- */
+	.bg-base-200,
+	.bg-base-300,
+	.bg-base-200\/60,
+	.bg-base-200\/70,
+	.bg-base-200\/80 {
+		background-color: transparent !important;
+		border: 1px solid #e5e7eb !important;
+	}
 
-  /* ---- 8.6 Code blocks: always light, wrapped instead of scrolling ----
+	/* ---- 8.6 Code blocks: always light, wrapped instead of scrolling ----
      Without this, printing from dark mode gives a near-black code block. */
-  html[data-theme="dark"] .shiki,
-  html[data-theme="dark"] .shiki span {
-    color: var(--shiki-light) !important;
-  }
-  .shiki {
-    background-color: #f6f8fa !important;
-    white-space: pre-wrap !important;
-    word-break: break-word;
-    overflow: visible !important;
-  }
+	html[data-theme="dark"] .shiki,
+	html[data-theme="dark"] .shiki span {
+		color: var(--shiki-light) !important;
+	}
+	.shiki {
+		background-color: #f6f8fa !important;
+		white-space: pre-wrap !important;
+		word-break: break-word;
+		overflow: visible !important;
+	}
 }

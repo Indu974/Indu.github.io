@@ -2,7 +2,7 @@
 layout: layouts/base.njk
 ---
 
-<div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+<div class="max-w-300 mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
   <article class="max-w-3xl mx-auto">
     <!-- Back Link -->
     <a 
@@ -55,6 +55,7 @@ layout: layouts/base.njk
               width="40" 
               height="40" 
               loading="lazy" 
+              decoding="async"
               class="w-full h-full object-cover" 
             />
           </picture>
@@ -89,7 +90,7 @@ layout: layouts/base.njk
   <footer class="mt-16 pt-8 border-t border-base-content/10 flex items-center justify-between">
     <a 
       href="/blog/" 
-      class="btn btn-outline btn-sm motion-magnetic flex items-center gap-1.5"
+      class="btn btn-outline btn-sm flex items-center gap-1.5"
     >
       <i class="ph ph-arrow-left text-sm"></i>
       <span>More articles</span>

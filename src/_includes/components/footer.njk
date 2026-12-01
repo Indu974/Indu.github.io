@@ -1,5 +1,5 @@
 <footer class="border-t border-base-content/10 bg-base-100/80 mt-auto overflow-hidden">
-  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+  <div class="max-w-300 mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
     <div class="flex flex-col sm:flex-row items-center justify-between gap-4 relative">
       
       <!-- Left: Brand Name in Fraunces font with no icon and no description -->
@@ -43,10 +43,16 @@
   </div>
 
   <!-- Giant Brand Watermark Below the Footer -->
-  <div class="w-full overflow-hidden border-t border-base-content/5 pt-4 sm:pt-8 pb-3 sm:pb-6 text-center select-none">
+  <div class="footer-watermark relative isolate w-full overflow-hidden border-t border-base-content/5 pt-4 sm:pt-6 lg:pt-8 pb-3 sm:pb-5 lg:pb-7 text-center select-none flex items-center justify-center">
+    <canvas
+      class="hero-ascii-canvas footer-ascii-canvas"
+      data-hero-ascii
+      data-ascii-effect="letter-glitch"
+      aria-hidden="true"
+    ></canvas>
     <a
       href="#top"
-      class="inline-block font-headline font-black text-[13.5vw] leading-[0.8] tracking-tighter text-base-content/10 hover:text-base-content/20 transition-all duration-500 whitespace-nowrap cursor-pointer"
+      class="footer-watermark-link relative z-10 block w-full font-headline font-black text-[18.5vw] sm:text-[16.5vw] md:text-[15.2vw] lg:text-[13.8vw] leading-none tracking-tight transition-colors duration-300 whitespace-nowrap cursor-pointer text-center"
       title="Back to top"
       aria-label="Indu Ghosh - Back to top"
     >

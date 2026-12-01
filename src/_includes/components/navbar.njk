@@ -1,5 +1,5 @@
-<header class="border-b border-base-content/10 bg-base-100/80 backdrop-blur-md sticky top-0 z-50">
-  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+<header class="border-b border-base-content/10 bg-base-100/95 sticky top-0 z-50 contain-layout">
+  <div class="max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
       <!-- Brand Name: Indu Ghosh in Fraunces font with no icon and no description -->
       <a
@@ -12,14 +12,14 @@
       <!-- Right Aligned Group: Nav Links + Theme Toggle + Mobile Hamburger -->
       <div class="flex items-center gap-1 sm:gap-2">
         <!-- Desktop Navigation Links (Aligned to the right) -->
-        <nav class="hidden md:flex items-center gap-1 mr-2">
+        <nav class="hidden md:flex items-center gap-1 mr-2" aria-label="Primary navigation">
           {% for item in site.navigation %}
             {%
               set isActive = (page.url == item.url) or (item.url != '/' and page.url.startsWith(item.url))
             %}
             <a
               href="{{ item.url }}"
-              class="px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all {{ 'bg-base-200 text-primary font-bold shadow-xs' if isActive else 'text-base-content/70 hover:text-base-content hover:bg-base-200/50' }}"
+              class="px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors {{ 'bg-base-200 text-primary font-bold shadow-xs' if isActive else 'text-base-content/70 hover:text-base-content hover:bg-base-200/50' }}"
               {% if isActive %}
                 aria-current="page"
               {% endif %}
@@ -49,6 +49,7 @@
           class="md:hidden btn btn-ghost btn-square btn-sm ml-1 flex items-center justify-center transition-transform"
           aria-label="Toggle Navigation Menu"
           aria-expanded="false"
+          aria-controls="mobile-menu"
         >
           <i id="hamburger-icon" class="ph ph-list text-xl"></i>
           <i id="close-icon" class="ph ph-x text-xl hidden"></i>
@@ -56,27 +57,44 @@
       </div>
     </div>
 
-    <!-- Mobile Dropdown Menu (Animated via GSAP in app.js) -->
-    <div
-      id="mobile-menu"
-      class="hidden md:hidden overflow-hidden"
-    >
-      <div id="mobile-menu-inner" class="pb-4 pt-2 border-t border-base-content/10 space-y-1">
-        {% for item in site.navigation %}
-          {%
-            set isActive = (page.url == item.url) or (item.url != '/' and page.url.startsWith(item.url))
-          %}
-          <a
-            href="{{ item.url }}"
-            class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium transition-colors {{ 'bg-base-200 text-primary font-bold' if isActive else 'text-base-content/70 hover:text-base-content hover:bg-base-200' }}"
-            {% if isActive %}
-              aria-current="page"
-            {% endif %}
-          >
-            {{ item.name }}
-          </a>
-        {% endfor %}
-      </div>
-    </div>
   </div>
 </header>
+
+<!-- Full-screen mobile navigation overlay (animated via GSAP in app.js) -->
+<nav
+  id="mobile-menu"
+  class="mobile-menu-overlay"
+  aria-label="Mobile navigation"
+  aria-hidden="true"
+  data-lenis-prevent
+  hidden
+>
+  <div class="mobile-menu-panel">
+    <div class="mobile-menu-toolbar">
+      <button id="mobile-menu-theme-toggle" type="button" class="mobile-menu-control">
+        <i id="mobile-menu-theme-icon" class="ph ph-moon" aria-hidden="true"></i>
+        <span id="mobile-menu-theme-label">Dark</span>
+      </button>
+      <button id="mobile-menu-close" type="button" class="mobile-menu-control">
+        <i class="ph ph-x" aria-hidden="true"></i>
+        <span>Close</span>
+      </button>
+    </div>
+    <div id="mobile-menu-inner" class="mobile-menu-inner">
+      {% for item in site.navigation %}
+        {%
+          set isActive = (page.url == item.url) or (item.url != '/' and page.url.startsWith(item.url))
+        %}
+        <a
+          href="{{ item.url }}"
+          class="mobile-nav-link {{ 'text-primary font-bold' if isActive else 'text-base-content/75' }}"
+          {% if isActive %}
+            aria-current="page"
+          {% endif %}
+        >
+          <span>{{ item.name }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</nav>

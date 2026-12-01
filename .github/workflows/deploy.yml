@@ -50,9 +50,9 @@ env:
   # 👉 EDIT ME: your repository name (used as the URL sub-path).
   # Site URL will be: https://<username>.github.io/<REPO_NAME>/
   # Use "" for a user/org site (<username>.github.io) or a custom domain.
-  REPO_NAME: "your-repo-name"
+  REPO_NAME: "indughosh.github.io"
 
-  NODE_VERSION: 20
+  NODE_VERSION: 22
 
   # Quieter, faster npm
   NPM_CONFIG_FUND: false

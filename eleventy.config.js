@@ -184,14 +184,17 @@ export default async function (eleventyConfig) {
   });
 
   /**
-   * Returns the first `limit` items of an array.
-   * NOTE: this overrides Nunjucks' built-in `slice` filter. Rename it
-   * (e.g. "limit") if you also need the built-in behavior.
-   * Usage: {{ collections.post | slice(3) }}
+   * Returns the first `limit` items of an array or a standard slice(start, end)
+   * on arrays and strings.
+   * Usage: {{ collections.post | slice(3) }} or {{ name | slice(0, 1) }}
    */
-  eleventyConfig.addFilter("slice", (array, limit) => {
-    if (!Array.isArray(array)) return [];
-    return array.slice(0, limit);
+  eleventyConfig.addFilter("slice", (value, startOrLimit, end) => {
+    if (typeof value === "string" || Array.isArray(value)) {
+      return end === undefined
+        ? value.slice(0, startOrLimit)
+        : value.slice(startOrLimit, end);
+    }
+    return [];
   });
 
   /**

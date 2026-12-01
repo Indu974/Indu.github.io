@@ -7,13 +7,18 @@ title: Home
 {% from "components/cards.njk" import projectCard, postCard, friendCard %}
 
 <!-- Hero Section -->
-<section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-20 pb-16">
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+<section class="relative isolate max-w-300 mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 lg:pt-20 pb-16">
+  <canvas
+    class="hero-ascii-canvas"
+    data-hero-ascii
+    aria-hidden="true"
+  ></canvas>
+  <div class="hero-ascii-content grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
     <!-- Hero Profile Picture (On mobile: on the top; On desktop: on the right) -->
     <div class="order-1 lg:order-2 lg:col-span-4 flex justify-center lg:justify-end">
       <div class="motion-card relative group">
         <!-- Ambient decorative back-glow -->
-        <div class="absolute -inset-1.5 rounded-3xl bg-linear-to-tr from-accent/30 via-primary/20 to-secondary/30 blur-xl opacity-60 group-hover:opacity-90 transition-opacity">
+        <div class="pointer-events-none absolute -inset-1.5 rounded-3xl bg-linear-to-tr from-accent/30 via-primary/20 to-secondary/30 blur-xl opacity-60 group-hover:opacity-90 transition-opacity">
         </div>
 
         <!-- Picture Frame -->
@@ -25,8 +30,12 @@ title: Home
             <img
               src="{{ site.author.avatar }}"
               alt="{{ site.author.name }}"
+              width="1200"
+              height="1600"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
               loading="eager"
+              decoding="async"
+              fetchpriority="high"
             />
           </picture>
         </div>
@@ -53,21 +62,22 @@ title: Home
       <div class="motion-hero flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
         <a
           href="/projects/"
-          class="btn btn-primary motion-magnetic shadow-lg shadow-primary/20 flex items-center gap-2"
+          class="btn btn-primary shadow-lg shadow-primary/20 flex items-center gap-2"
         >
           <span>Explore Projects</span>
           <i class="ph ph-arrow-right text-sm"></i>
         </a>
         <a
           href="/about/"
-          class="btn btn-outline motion-magnetic"
+          class="btn btn-outline"
         >
           More About Me
         </a>
         <!-- DaisyUI Modal Trigger -->
         <button
+          id="contact-modal-trigger"
+          type="button"
           class="btn btn-ghost flex items-center gap-1.5"
-          onclick="contact_modal.showModal()"
         >
           <span>Quick Contact</span>
           <i class="ph ph-chat-circle text-base"></i>
@@ -128,7 +138,7 @@ title: Home
 
 <!-- Featured Projects Section -->
 <section class="border-t border-base-content/10 bg-base-200/20 py-16 sm:py-20">
-  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
       <div>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-base-content">
@@ -158,7 +168,7 @@ title: Home
 
 <!-- Latest Articles Section -->
 <section class="py-16 sm:py-20 border-t border-base-content/10">
-  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
       <div>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-base-content">
@@ -192,7 +202,7 @@ title: Home
 
 <!-- Friends & Network Spotlight Section -->
 <section class="py-16 sm:py-20 border-t border-base-content/10 bg-base-200/30">
-  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
       <div>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-base-content">
@@ -218,7 +228,7 @@ title: Home
 </section>
 
 <!-- DaisyUI Quick Contact Modal Component -->
-<dialog id="contact_modal" class="modal">
+<dialog id="contact_modal" class="modal" data-lenis-prevent>
   <div class="modal-box bg-base-200 border border-base-content/10">
     <form method="dialog">
       <button
@@ -249,7 +259,7 @@ title: Home
           href="https://github.com"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-outline btn-xs motion-magnetic"
+          class="btn btn-outline btn-xs"
         >Follow</a>
       </div>
 
@@ -265,7 +275,7 @@ title: Home
           href="https://linkedin.com"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-primary btn-xs motion-magnetic shadow-xs"
+          class="btn btn-primary btn-xs shadow-xs"
         >Connect</a>
       </div>
     </div>
