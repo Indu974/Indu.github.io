@@ -109,10 +109,13 @@ html[data-theme="dark"] .hero-ascii-canvas {
 
 .mobile-menu-overlay {
 	position: fixed;
-	inset: 0;
-	z-index: 60;
+	top: calc(4rem + 1px);
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 40;
 	display: none;
-	background-color: var(--color-base-200);
+	background-color: var(--color-base-100);
 }
 
 .mobile-menu-overlay[aria-hidden="false"]:not([hidden]) {
@@ -125,34 +128,8 @@ html[data-theme="dark"] .hero-ascii-canvas {
 	width: 100%;
 	height: 100%;
 	overflow-y: auto;
-	padding: clamp(1rem, 3vw, 2rem);
+	padding: clamp(1.25rem, 4vw, 2rem);
 	background-color: var(--color-base-100);
-}
-
-.mobile-menu-toolbar {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-}
-
-.mobile-menu-control {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.45rem;
-	padding: 0.35rem 0.65rem;
-	border: 1px solid color-mix(in oklab, var(--color-base-content) 24%, transparent);
-	border-radius: 0.25rem;
-	color: var(--color-base-content);
-	font-family: var(--font-mono);
-	font-size: 0.8rem;
-	transition:
-		background-color 160ms ease,
-		border-color 160ms ease;
-}
-
-.mobile-menu-control:hover {
-	border-color: var(--color-primary);
-	background-color: var(--color-base-200);
 }
 
 .mobile-menu-inner {

@@ -60,7 +60,7 @@
   </div>
 </header>
 
-<!-- Full-screen mobile navigation overlay (animated via GSAP in app.js) -->
+<!-- Mobile navigation drawer below navbar (animated via GSAP in app.js) -->
 <nav
   id="mobile-menu"
   class="mobile-menu-overlay"
@@ -70,16 +70,6 @@
   hidden
 >
   <div class="mobile-menu-panel">
-    <div class="mobile-menu-toolbar">
-      <button id="mobile-menu-theme-toggle" type="button" class="mobile-menu-control">
-        <i id="mobile-menu-theme-icon" class="ph ph-moon" aria-hidden="true"></i>
-        <span id="mobile-menu-theme-label">Dark</span>
-      </button>
-      <button id="mobile-menu-close" type="button" class="mobile-menu-control">
-        <i class="ph ph-x" aria-hidden="true"></i>
-        <span>Close</span>
-      </button>
-    </div>
     <div id="mobile-menu-inner" class="mobile-menu-inner">
       {% for item in site.navigation %}
         {%
