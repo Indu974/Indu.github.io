@@ -1,62 +1,62 @@
 [
-  {
-    "name": "Sarah Chen",
-    "role": "Frontend Architect at Vercel",
-    "bio": "Works on web performance, CSS architecture, and UI motion.",
-    "website": "https://example.com/sarah",
-    "github": "https://github.com",
-    "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
-    "tags": ["Design Systems", "Web Standards", "React"],
-    "relationship": "Former colleague and open-source co-maintainer"
-  },
-  {
-    "name": "Alex Rivera",
-    "role": "Distributed Systems Engineer",
-    "bio": "Writes about databases, consensus algorithms, and systems programming in Rust.",
-    "website": "https://example.com/alex",
-    "github": "https://github.com",
-    "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
-    "tags": ["Rust", "Databases", "Distributed Systems"],
-    "relationship": "College friend and hackathon teammate"
-  },
-  {
-    "name": "Maya Patel",
-    "role": "Staff Product Designer",
-    "bio": "Designs developer tools, typography systems, and accessible web interfaces.",
-    "website": "https://example.com/maya",
-    "github": "https://github.com",
-    "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80",
-    "tags": ["Product Design", "Figma", "Accessibility"],
-    "relationship": "Design mentor and collaborator"
-  },
-  {
-    "name": "David Kim",
-    "role": "Compiler and Tooling Engineer",
-    "bio": "Builds static analyzers, compiler toolchains, and TypeScript tooling.",
-    "website": "https://example.com/david",
-    "github": "https://github.com",
-    "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
-    "tags": ["Compilers", "WebAssembly", "TypeScript"],
-    "relationship": "Study group friend"
-  },
-  {
-    "name": "Elena Rostova",
-    "role": "Technical Writer and Educator",
-    "bio": "Writes technical documentation, interactive tutorials, and system diagrams.",
-    "website": "https://example.com/elena",
-    "github": "https://github.com",
-    "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
-    "tags": ["Technical Writing", "Docs", "Community"],
-    "relationship": "Open-source community friend"
-  },
-  {
-    "name": "Liam Thorne",
-    "role": "Independent Developer",
-    "bio": "Builds and operates web apps and small developer utilities.",
-    "website": "https://example.com/liam",
-    "github": "https://github.com",
-    "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=200&q=80",
-    "tags": ["Indie Web", "Full-Stack"],
-    "relationship": "Maker peer"
-  }
+	{
+		"name": "Sarah Chen",
+		"role": "Frontend Architect at Vercel",
+		"bio": "Works on web performance, CSS architecture, and UI motion.",
+		"website": "https://example.com/sarah",
+		"github": "https://github.com",
+		"avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
+		"tags": ["Design Systems", "Web Standards", "React"],
+		"relationship": "Former colleague and open-source co-maintainer"
+	},
+	{
+		"name": "Alex Rivera",
+		"role": "Distributed Systems Engineer",
+		"bio": "Writes about databases, consensus algorithms, and systems programming in Rust.",
+		"website": "https://example.com/alex",
+		"github": "https://github.com",
+		"avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+		"tags": ["Rust", "Databases", "Distributed Systems"],
+		"relationship": "College friend and hackathon teammate"
+	},
+	{
+		"name": "Maya Patel",
+		"role": "Staff Product Designer",
+		"bio": "Designs developer tools, typography systems, and accessible web interfaces.",
+		"website": "https://example.com/maya",
+		"github": "https://github.com",
+		"avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80",
+		"tags": ["Product Design", "Figma", "Accessibility"],
+		"relationship": "Design mentor and collaborator"
+	},
+	{
+		"name": "David Kim",
+		"role": "Compiler and Tooling Engineer",
+		"bio": "Builds static analyzers, compiler toolchains, and TypeScript tooling.",
+		"website": "https://example.com/david",
+		"github": "https://github.com",
+		"avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+		"tags": ["Compilers", "WebAssembly", "TypeScript"],
+		"relationship": "Study group friend"
+	},
+	{
+		"name": "Elena Rostova",
+		"role": "Technical Writer and Educator",
+		"bio": "Writes technical documentation, interactive tutorials, and system diagrams.",
+		"website": "https://example.com/elena",
+		"github": "https://github.com",
+		"avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+		"tags": ["Technical Writing", "Docs", "Community"],
+		"relationship": "Open-source community friend"
+	},
+	{
+		"name": "Liam Thorne",
+		"role": "Independent Developer",
+		"bio": "Builds and operates web apps and small developer utilities.",
+		"website": "https://example.com/liam",
+		"github": "https://github.com",
+		"avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=200&q=80",
+		"tags": ["Indie Web", "Full-Stack"],
+		"relationship": "Maker peer"
+	}
 ]

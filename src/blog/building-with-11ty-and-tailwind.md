@@ -20,12 +20,12 @@ Eleventy v3 introduces native ECMAScript Modules (ESM) support by default. This 
 import EleventyVitePlugin from "@11ty/eleventy-plugin-vite";
 import tailwindcss from "@tailwindcss/vite";
 
-export default function(eleventyConfig) {
-  eleventyConfig.addPlugin(EleventyVitePlugin, {
-    viteOptions: {
-      plugins: [tailwindcss()],
-    },
-  });
+export default function (eleventyConfig) {
+	eleventyConfig.addPlugin(EleventyVitePlugin, {
+		viteOptions: {
+			plugins: [tailwindcss()],
+		},
+	});
 }
 ```
 
@@ -38,6 +38,7 @@ Tailwind CSS v4 has transitioned from JavaScript-based configurations (`tailwind
 ```
 
 ### Key Advantages:
+
 1. **Rust Oxide Engine**: Build times drop significantly. Even large templates are scanned in milliseconds.
 2. **Native OKLCH Color Palette**: Vibrant, perceptually uniform color palettes out of the box.
 3. **No Config Clutter**: Custom fonts, themes, and container rules live natively inside CSS using `@theme`.
@@ -49,4 +50,3 @@ By defining Nunjucks macros for UI elements like cards, headers, and layout bloc
 > Reusable code isn't just about reducing lines of code — it's about establishing clear design boundaries and consistency.
 
 Stay tuned for more updates as we continue refining our static-first stack!
-

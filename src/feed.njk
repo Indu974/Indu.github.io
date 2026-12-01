@@ -14,8 +14,8 @@ eleventyExcludeFromCollections: true
     <name>{{ site.author.name }}</name>
   </author>
   {%- for post in collections.post | reverse %}
-    {%- if not post.data.noindex %}
-      {%- set postUrl = post.url | absoluteUrl(site.url) %}
+  {%- if not post.data.noindex %}
+  {%- set postUrl = post.url | absoluteUrl(site.url) %}
   <entry>
     <title>{{ post.data.title | escape }}</title>
     <link href="{{ postUrl }}" rel="alternate" type="text/html" />
@@ -25,14 +25,14 @@ eleventyExcludeFromCollections: true
     <summary type="text">{{ post.data.description | escape }}</summary>
     {%- endif %}
     {%- if post.data.tags %}
-      {%- for tag in post.data.tags %}
-        {%- if tag != "post" %}
+    {%- for tag in post.data.tags %}
+    {%- if tag != "post" %}
     <category term="{{ tag | escape }}" />
-        {%- endif %}
-      {%- endfor %}
+    {%- endif %}
+    {%- endfor %}
     {%- endif %}
     <content type="html">{{ (post.content or post.templateContent) | escape }}</content>
   </entry>
-    {%- endif %}
+  {%- endif %}
   {%- endfor %}
 </feed>

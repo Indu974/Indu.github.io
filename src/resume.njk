@@ -5,33 +5,25 @@ seoKey: resume
 
 {% from "components/cards.njk" import timelineItem %}
 
-<header class="py-8 sm:py-14 border-b border-base-content/10 mb-8 sm:mb-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+<header
+  class="py-8 sm:py-14 border-b border-base-content/10 mb-8 sm:mb-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
   <div class="motion-hero min-w-0">
     <h1 class="text-3xl sm:text-5xl font-black text-base-content tracking-tight">
       {{ resume.basics.name }}
     </h1>
     <p class="text-base sm:text-lg text-primary font-medium mt-1">
       {{ resume.basics.title }} &middot; <span
-        class="text-base-content/60 text-sm sm:text-base font-normal"
-      >{{ resume.basics.location }}</span>
+        class="text-base-content/60 text-sm sm:text-base font-normal">{{ resume.basics.location }}</span>
     </p>
   </div>
 
   <div class="flex flex-wrap items-center gap-3 shrink-0">
-    <button
-      type="button"
-      onclick="window.print()"
-      class="btn btn-outline btn-sm"
-    >
+    <button type="button" onclick="window.print()" class="btn btn-outline btn-sm">
       <i class="ph ph-printer text-base"></i>
       <span>{{ resume.actions.printLabel }}</span>
     </button>
-    <a
-      href="{{ resume.actions.connectUrl }}"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn btn-primary btn-sm shadow-sm shadow-primary/20"
-    >
+    <a href="{{ resume.actions.connectUrl }}" target="_blank" rel="noopener noreferrer"
+      class="btn btn-primary btn-sm shadow-sm shadow-primary/20">
       <i class="ph ph-linkedin-logo text-base"></i>
       <span>{{ resume.actions.connectLabel }}</span>
     </a>
@@ -61,7 +53,7 @@ seoKey: resume
 
       <div class="space-y-2">
         {% for job in resume.experience %}
-          {{ timelineItem(job) }}
+        {{ timelineItem(job) }}
         {% endfor %}
       </div>
     </section>
@@ -75,7 +67,7 @@ seoKey: resume
 
       <div class="space-y-2">
         {% for edu in resume.education %}
-          {{ timelineItem(edu) }}
+        {{ timelineItem(edu) }}
         {% endfor %}
       </div>
     </section>
@@ -91,24 +83,23 @@ seoKey: resume
       </h2>
 
       {% for group in resume.skills %}
-        <div class="space-y-2.5">
-          <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-base-content/60">
-            {{ group.category }}
-          </h3>
-          <div class="flex flex-wrap gap-1.5">
-            {% for item in group.items %}
-              {% set icon = item | deviconClass %}
-              <span
-                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-base-300/80 text-base-content/90 border border-base-content/10 shadow-2xs"
-              >
-                {% if icon %}
-                  <i class="{{ icon }} text-sm"></i>
-                {% endif %}
-                <span>{{ item }}</span>
-              </span>
-            {% endfor %}
-          </div>
+      <div class="space-y-2.5">
+        <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-base-content/60">
+          {{ group.category }}
+        </h3>
+        <div class="flex flex-wrap gap-1.5">
+          {% for item in group.items %}
+          {% set icon = item | deviconClass %}
+          <span
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-base-300/80 text-base-content/90 border border-base-content/10 shadow-2xs">
+            {% if icon %}
+            <i class="{{ icon }} text-sm"></i>
+            {% endif %}
+            <span>{{ item }}</span>
+          </span>
+          {% endfor %}
         </div>
+      </div>
       {% endfor %}
     </div>
 
@@ -121,13 +112,13 @@ seoKey: resume
 
       <div class="space-y-3">
         {% for cert in resume.certifications %}
-          <div class="p-3.5 rounded-xl bg-base-300/60 border border-base-content/5">
-            <h3 class="text-sm font-bold text-base-content">{{ cert.name }}</h3>
-            <div class="flex justify-between gap-2 items-center text-xs text-base-content/60 mt-1">
-              <span>{{ cert.issuer }}</span>
-              <span class="font-mono shrink-0">{{ cert.year }}</span>
-            </div>
+        <div class="p-3.5 rounded-xl bg-base-300/60 border border-base-content/5">
+          <h3 class="text-sm font-bold text-base-content">{{ cert.name }}</h3>
+          <div class="flex justify-between gap-2 items-center text-xs text-base-content/60 mt-1">
+            <span>{{ cert.issuer }}</span>
+            <span class="font-mono shrink-0">{{ cert.year }}</span>
           </div>
+        </div>
         {% endfor %}
       </div>
     </div>

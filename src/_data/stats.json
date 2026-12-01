@@ -1,20 +1,20 @@
 [
-  {
-    "title": "Experience",
-    "value": "Entry level",
-    "description": "Open to full-time roles",
-    "color": "text-primary"
-  },
-  {
-    "title": "Academics",
-    "value": "8.8 CGPA",
-    "description": "B.Tech in Computer Science",
-    "color": "text-secondary"
-  },
-  {
-    "title": "Credentials",
-    "value": "4+ completed",
-    "description": "Internships and certifications",
-    "color": "text-accent"
-  }
+	{
+		"title": "Experience",
+		"value": "Entry level",
+		"description": "Open to full-time roles",
+		"color": "text-primary"
+	},
+	{
+		"title": "Academics",
+		"value": "8.8 CGPA",
+		"description": "B.Tech in Computer Science",
+		"color": "text-secondary"
+	},
+	{
+		"title": "Credentials",
+		"value": "4+ completed",
+		"description": "Internships and certifications",
+		"color": "text-accent"
+	}
 ]

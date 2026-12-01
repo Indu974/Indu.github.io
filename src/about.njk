@@ -8,29 +8,29 @@ seoKey: about
 {{ pageHeader(about.pageTitle, about.pageDescription) }}
 
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-  
+
   <!-- Main Bio Content -->
   <div class="lg:col-span-8 space-y-8 text-base-content/80 leading-relaxed min-w-0">
-    
+
     <div class="space-y-4 text-base sm:text-lg">
       {% for paragraph in about.bioParagraphs %}
-        <p>{{ paragraph | mdInline | safe }}</p>
+      <p>{{ paragraph | mdInline | safe }}</p>
       {% endfor %}
     </div>
 
     <!-- What I Focus On -->
     <div class="pt-6 border-t border-base-content/10">
       <h2 class="text-2xl font-bold text-base-content mb-6">{{ about.focusHeading }}</h2>
-      
+
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {% for area in about.focusAreas %}
-          <div class="motion-card card bg-base-200/70 border border-base-content/10 p-5">
-            <span class="text-xs font-mono font-bold text-primary mb-2">{{ area.number }}</span>
-            <h3 class="font-bold text-base text-base-content mb-1">{{ area.title }}</h3>
-            <p class="text-sm text-base-content/70">
-              {{ area.description }}
-            </p>
-          </div>
+        <div class="motion-card card bg-base-200/70 border border-base-content/10 p-5">
+          <span class="text-xs font-mono font-bold text-primary mb-2">{{ area.number }}</span>
+          <h3 class="font-bold text-base text-base-content mb-1">{{ area.title }}</h3>
+          <p class="text-sm text-base-content/70">
+            {{ area.description }}
+          </p>
+        </div>
         {% endfor %}
       </div>
     </div>
@@ -40,10 +40,10 @@ seoKey: about
       <h2 class="text-2xl font-bold text-base-content">{{ about.principlesHeading }}</h2>
       <ul class="space-y-3 text-sm">
         {% for principle in about.principles %}
-          <li class="flex items-start gap-3">
-            <span class="text-primary font-bold mt-0.5">✓</span>
-            <span><strong class="text-base-content">{{ principle.title }}:</strong> {{ principle.description }}</span>
-          </li>
+        <li class="flex items-start gap-3">
+          <span class="text-primary font-bold mt-0.5">✓</span>
+          <span><strong class="text-base-content">{{ principle.title }}:</strong> {{ principle.description }}</span>
+        </li>
         {% endfor %}
       </ul>
     </div>
@@ -58,16 +58,10 @@ seoKey: about
           <div class="w-full aspect-square rounded-2xl ring-2 ring-primary/30 overflow-hidden">
             <picture>
               {% if site.author.avatarWebp %}
-                <source srcset="{{ site.author.avatarWebp }}" type="image/webp" />
+              <source srcset="{{ site.author.avatarWebp }}" type="image/webp" />
               {% endif %}
-              <img 
-                src="{{ site.author.avatar }}" 
-                alt="{{ site.author.name }}" 
-                width="1200"
-                height="1600"
-                decoding="async"
-                class="w-full h-full object-cover" 
-              />
+              <img src="{{ site.author.avatar }}" alt="{{ site.author.name }}" width="1200" height="1600"
+                decoding="async" class="w-full h-full object-cover" />
             </picture>
           </div>
         </div>
@@ -84,18 +78,17 @@ seoKey: about
 
           <div class="pt-4 border-t border-base-content/10 space-y-2 text-xs">
             {% for fact in about.sidebar.facts %}
-              <div class="flex justify-between gap-3 py-1 text-base-content/70">
-                <span>{{ fact.label }}</span>
-                <span class="text-right {{ 'font-semibold text-success' if fact.highlight else 'font-bold text-base-content' }}">{{ fact.value }}</span>
-              </div>
+            <div class="flex justify-between gap-3 py-1 text-base-content/70">
+              <span>{{ fact.label }}</span>
+              <span
+                class="text-right {{ 'font-semibold text-success' if fact.highlight else 'font-bold text-base-content' }}">{{ fact.value }}</span>
+            </div>
             {% endfor %}
           </div>
 
           <div class="pt-4 border-t border-base-content/10">
-            <a 
-              href="{{ about.sidebar.ctaUrl }}" 
-              class="btn btn-primary btn-block btn-sm shadow-sm flex items-center justify-center gap-1.5"
-            >
+            <a href="{{ about.sidebar.ctaUrl }}"
+              class="btn btn-primary btn-block btn-sm shadow-sm flex items-center justify-center gap-1.5">
               <span>{{ about.sidebar.ctaLabel }}</span>
               <i class="ph ph-arrow-right text-xs"></i>
             </a>

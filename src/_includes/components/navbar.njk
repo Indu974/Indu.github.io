@@ -2,10 +2,8 @@
   <div class="max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
       <!-- Brand Name: Indu Ghosh in Fraunces font with no icon and no description -->
-      <a
-        href="/"
-        class="font-headline text-2xl sm:text-3xl font-bold tracking-tight text-base-content hover:text-primary transition-colors min-w-0 truncate"
-      >
+      <a href="/"
+        class="font-headline text-2xl sm:text-3xl font-bold tracking-tight text-base-content hover:text-primary transition-colors min-w-0 truncate">
         {{ site.author.name }}
       </a>
 
@@ -14,28 +12,21 @@
         <!-- Desktop Navigation Links (Aligned to the right) -->
         <nav class="hidden md:flex items-center gap-1 mr-2" aria-label="Primary navigation">
           {% for item in site.navigation %}
-            {%
+          {%
               set isActive = (page.url == item.url) or (item.url != '/' and page.url.startsWith(item.url))
             %}
-            <a
-              href="{{ item.url }}"
-              class="px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors {{ 'bg-base-200 text-primary font-bold shadow-xs' if isActive else 'text-base-content/70 hover:text-base-content hover:bg-base-200/50' }}"
-              {% if isActive %}
-                aria-current="page"
-              {% endif %}
-            >
-              {{ item.name }}
-            </a>
+          <a href="{{ item.url }}"
+            class="px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors {{ 'bg-base-200 text-primary font-bold shadow-xs' if isActive else 'text-base-content/70 hover:text-base-content hover:bg-base-200/50' }}"
+            {% if isActive %} aria-current="page" {% endif %}>
+            {{ item.name }}
+          </a>
           {% endfor %}
         </nav>
 
         <!-- Theme Toggle Button -->
-        <button
-          id="theme-toggle"
+        <button id="theme-toggle"
           class="btn btn-ghost btn-circle btn-sm h-10 w-10 md:h-8 md:w-8 flex items-center justify-center"
-          aria-label="Toggle Theme"
-          title="Toggle Light / Dark theme"
-        >
+          aria-label="Toggle Theme" title="Toggle Light / Dark theme">
           <!-- Sun Icon (visible in dark mode) -->
           <i id="theme-icon-sun" class="ph ph-sun text-lg hidden"></i>
           <!-- Moon Icon (visible in light mode) -->
@@ -43,14 +34,9 @@
         </button>
 
         <!-- Mobile Menu Hamburger Button -->
-        <button
-          id="mobile-menu-button"
-          type="button"
+        <button id="mobile-menu-button" type="button"
           class="md:hidden btn btn-ghost btn-square btn-sm h-10 w-10 ml-1 flex items-center justify-center transition-transform"
-          aria-label="Toggle Navigation Menu"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-        >
+          aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="mobile-menu">
           <i id="hamburger-icon" class="ph ph-list text-xl"></i>
           <i id="close-icon" class="ph ph-x text-xl hidden"></i>
         </button>
@@ -61,29 +47,19 @@
 </header>
 
 <!-- Mobile navigation drawer below navbar (animated via GSAP in app.js) -->
-<nav
-  id="mobile-menu"
-  class="mobile-menu-overlay"
-  aria-label="Mobile navigation"
-  aria-hidden="true"
-  data-lenis-prevent
-  hidden
->
+<nav id="mobile-menu" class="mobile-menu-overlay" aria-label="Mobile navigation" aria-hidden="true" data-lenis-prevent
+  hidden>
   <div class="mobile-menu-panel">
     <div id="mobile-menu-inner" class="mobile-menu-inner">
       {% for item in site.navigation %}
-        {%
+      {%
           set isActive = (page.url == item.url) or (item.url != '/' and page.url.startsWith(item.url))
         %}
-        <a
-          href="{{ item.url }}"
-          class="mobile-nav-link {{ 'text-primary font-bold' if isActive else 'text-base-content/75' }}"
-          {% if isActive %}
-            aria-current="page"
-          {% endif %}
-        >
-          <span>{{ item.name }}</span>
-        </a>
+      <a href="{{ item.url }}"
+        class="mobile-nav-link {{ 'text-primary font-bold' if isActive else 'text-base-content/75' }}" {% if isActive %}
+        aria-current="page" {% endif %}>
+        <span>{{ item.name }}</span>
+      </a>
       {% endfor %}
     </div>
   </div>

@@ -16,31 +16,31 @@ seoKey: projects
 <!-- Grouped by Year -->
 <div class="space-y-12">
   {% for group in projectsByYear %}
-    <section>
-      <div class="flex flex-wrap items-center gap-3 mb-6">
-        <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
-        <h2 class="text-2xl font-bold font-mono text-base-content tracking-tight">
-          {{ group.year }}
-        </h2>
-        <span
-          class="text-xs font-mono text-base-content/50 px-2 py-0.5 rounded-full bg-base-200 border border-base-content/10"
-        >
-          {{ group.items.length }} {{
+  <section>
+    <div class="flex flex-wrap items-center gap-3 mb-6">
+      <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+      <h2 class="text-2xl font-bold font-mono text-base-content tracking-tight">
+        {{ group.year }}
+      </h2>
+      <span
+        class="text-xs font-mono text-base-content/50 px-2 py-0.5 rounded-full bg-base-200 border border-base-content/10">
+        {{ group.items.length }} {{
             'case study' if group.items.length == 1 else 'case studies'
           }}
-        </span>
-      </div>
+      </span>
+    </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {% for project in group.items %}
-          {{ projectCard(project) }}
-        {% endfor %}
-      </div>
-    </section>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for project in group.items %}
+      {{ projectCard(project) }}
+      {% endfor %}
+    </div>
+  </section>
   {% endfor %}
 
   <!-- Open Source Callout -->
-  <section class="p-6 sm:p-8 rounded-3xl bg-base-200/60 border border-base-content/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-sm">
+  <section
+    class="p-6 sm:p-8 rounded-3xl bg-base-200/60 border border-base-content/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-sm">
     <div>
       <h3 class="text-lg font-bold text-base-content">
         {{ pages.projects.callout.heading }}
@@ -49,12 +49,8 @@ seoKey: projects
         {{ pages.projects.callout.body }}
       </p>
     </div>
-    <a
-      href="{{ pages.projects.callout.ctaUrl }}"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn btn-primary whitespace-nowrap shadow-sm flex items-center gap-2 shrink-0"
-    >
+    <a href="{{ pages.projects.callout.ctaUrl }}" target="_blank" rel="noopener noreferrer"
+      class="btn btn-primary whitespace-nowrap shadow-sm flex items-center gap-2 shrink-0">
       <i class="ph ph-github-logo text-base"></i>
       <span>{{ pages.projects.callout.ctaLabel }}</span>
       <i class="ph ph-arrow-right text-xs"></i>

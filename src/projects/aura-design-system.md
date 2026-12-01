@@ -40,18 +40,23 @@ By architecting **Aura** as a W3C-standard token pipeline paired with headless p
 ## 3. Key Stages
 
 ### Stage 1: Design Token Audit & Taxonomy Definition
+
 We audited over 400 unique hardcoded hex values, font sizes, and spacing definitions across all production codebases. Working closely with the product design team, we distilled them into a 3-tier W3C Design Token taxonomy:
+
 - **Tier 1 (Global)**: Base primitives (raw OKLCH color palettes, rem-based typography scales).
 - **Tier 2 (Semantic)**: Purpose-driven tokens (`--color-surface-elevated`, `--color-action-hover`).
 - **Tier 3 (Component)**: Scoped variants (`--btn-padding-x`, `--modal-backdrop-blur`).
 
 ### Stage 2: Headless Architecture & Component Engineering
+
 Rather than coupling styles directly to logic, we built components upon headless primitives (Radix UI and custom ARIA state machines) styled through Tailwind CSS v4. This decoupled accessibility, keyboard navigation, and state from branding.
 
 ### Stage 3: Automated Figma-to-Code CI Pipeline
+
 We created a GitHub Action that monitors design token commits in Figma via the Tokens Studio API, validates JSON schemas, and automatically generates TypeScript types and CSS custom properties via Style Dictionary.
 
 ### Stage 4: Visual Regression & Integration Testing
+
 Before any component release, automated Storybook test suites running Playwright in CI execute visual diffing across light, dark, and high-contrast viewports, preventing CSS regressions before pull requests merge.
 
 ---
@@ -59,37 +64,39 @@ Before any component release, automated Storybook test suites running Playwright
 ## 4. Final Design & Architecture
 
 ### Token Definition Pattern
+
 Tokens are declared using native CSS variables with OKLCH color spaces, ensuring perceptually uniform contrast across themes:
 
 ```typescript
 // tokens/semantic.ts
 export const semanticTokens = {
-  surface: {
-    base: "var(--color-base-100)",
-    muted: "var(--color-base-200)",
-    elevated: "var(--color-base-300)",
-  },
-  action: {
-    primary: "var(--color-primary)",
-    primaryHover: "oklch(from var(--color-primary) calc(l - 0.08) c h)",
-    focusRing: "var(--color-accent)",
-  }
+	surface: {
+		base: "var(--color-base-100)",
+		muted: "var(--color-base-200)",
+		elevated: "var(--color-base-300)",
+	},
+	action: {
+		primary: "var(--color-primary)",
+		primaryHover: "oklch(from var(--color-primary) calc(l - 0.08) c h)",
+		focusRing: "var(--color-accent)",
+	},
 } as const;
 ```
 
 ### Composable Component Interface
+
 Components expose ergonomic, typed props while maintaining polymorphic rendering via an `asChild` slot mechanism:
 
 ```tsx
 import { Button } from "@aura/ui";
 
 export function ActionBanner() {
-  return (
-    <Button variant="primary" size="md" motion="magnetic">
-      <span>Confirm Changes</span>
-      <i className="ph ph-check" aria-hidden="true" />
-    </Button>
-  );
+	return (
+		<Button variant="primary" size="md" motion="magnetic">
+			<span>Confirm Changes</span>
+			<i className="ph ph-check" aria-hidden="true" />
+		</Button>
+	);
 }
 ```
 
@@ -97,21 +104,23 @@ export function ActionBanner() {
 
 ## 5. Measurable Impact
 
-| Metric | Before Aura | After Aura | Improvement |
-| :--- | :--- | :--- | :--- |
-| **New UI Feature Delivery** | 3.5 Weeks | 2.0 Weeks | **42% Faster** |
-| **Average Client CSS Weight** | 185 kB | 74 kB | **60% Reduction** |
-| **Automated Test Coverage** | 32% | 99.8% | **+67.8%** |
-| **VPAT Accessibility Violations** | 47 Issues | 0 Issues | **100% Pass** |
+| Metric                            | Before Aura | After Aura | Improvement       |
+| :-------------------------------- | :---------- | :--------- | :---------------- |
+| **New UI Feature Delivery**       | 3.5 Weeks   | 2.0 Weeks  | **42% Faster**    |
+| **Average Client CSS Weight**     | 185 kB      | 74 kB      | **60% Reduction** |
+| **Automated Test Coverage**       | 32%         | 99.8%      | **+67.8%**        |
+| **VPAT Accessibility Violations** | 47 Issues   | 0 Issues   | **100% Pass**     |
 
 ---
 
 ## 6. Learnings & Next Steps
 
 ### Key Learnings:
+
 - **Adoption is a human problem, not a code problem**: Providing drop-in migration codemods (`jscodeshift`) accelerated team adoption far more than documentation alone.
 - **Strict token typing prevents drift**: Enforcing TypeScript autocomplete on semantic tokens eliminated arbitrary one-off CSS overrides.
 
 ### Next Steps & Roadmap:
+
 - Implementing automated contrast calculation during Figma exports.
 - Developing Web Component wrappers to support legacy multi-framework microfrontends.

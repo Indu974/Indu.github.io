@@ -1,59 +1,59 @@
 {
-  "seoTitle": "Home",
-  "seoDescription": "Software developer portfolio, case studies, and technical notes by Indu Ghosh.",
-  "hero": {
-    "greetingPrefix": "Hi, I'm",
-    "roleConnector": "based in",
-    "primaryCta": {
-      "label": "View projects",
-      "url": "/projects/"
-    },
-    "secondaryCta": {
-      "label": "About me",
-      "url": "/about/"
-    },
-    "contactTriggerLabel": "Contact"
-  },
-  "marqueeAriaLabel": "Technologies and tools",
-  "sections": {
-    "projects": {
-      "title": "Featured projects",
-      "linkLabel": "All case studies",
-      "linkUrl": "/projects/"
-    },
-    "articles": {
-      "title": "Latest articles",
-      "linkLabel": "All articles",
-      "linkUrl": "/blog/",
-      "emptyText": "No articles published yet."
-    },
-    "friends": {
-      "title": "Friends and collaborators",
-      "linkLabel": "Full webring",
-      "linkUrl": "/friends/"
-    }
-  },
-  "contactModal": {
-    "headingPrefix": "Contact",
-    "description": "Send questions, project inquiries, or frontend engineering notes on GitHub or LinkedIn.",
-    "closeLabel": "Close",
-    "links": [
-      {
-        "platform": "GitHub",
-        "handle": "@indughosh",
-        "url": "https://github.com",
-        "actionLabel": "Follow",
-        "icon": "github-logo",
-        "variant": "outline"
-      },
-      {
-        "platform": "LinkedIn",
-        "handle": "in/indughosh",
-        "url": "https://linkedin.com",
-        "actionLabel": "Connect",
-        "icon": "linkedin-logo",
-        "variant": "primary"
-      }
-    ]
-  }
+	"seoTitle": "Home",
+	"seoDescription": "Software developer portfolio, case studies, and technical notes by Indu Ghosh.",
+	"hero": {
+		"greetingPrefix": "Hi, I'm",
+		"roleConnector": "based in",
+		"primaryCta": {
+			"label": "View projects",
+			"url": "/projects/"
+		},
+		"secondaryCta": {
+			"label": "About me",
+			"url": "/about/"
+		},
+		"contactTriggerLabel": "Contact"
+	},
+	"marqueeAriaLabel": "Technologies and tools",
+	"sections": {
+		"projects": {
+			"title": "Featured projects",
+			"linkLabel": "All case studies",
+			"linkUrl": "/projects/"
+		},
+		"articles": {
+			"title": "Latest articles",
+			"linkLabel": "All articles",
+			"linkUrl": "/blog/",
+			"emptyText": "No articles published yet."
+		},
+		"friends": {
+			"title": "Friends and collaborators",
+			"linkLabel": "Full webring",
+			"linkUrl": "/friends/"
+		}
+	},
+	"contactModal": {
+		"headingPrefix": "Contact",
+		"description": "Send questions, project inquiries, or frontend engineering notes on GitHub or LinkedIn.",
+		"closeLabel": "Close",
+		"links": [
+			{
+				"platform": "GitHub",
+				"handle": "@indughosh",
+				"url": "https://github.com",
+				"actionLabel": "Follow",
+				"icon": "github-logo",
+				"variant": "outline"
+			},
+			{
+				"platform": "LinkedIn",
+				"handle": "in/indughosh",
+				"url": "https://linkedin.com",
+				"actionLabel": "Connect",
+				"icon": "linkedin-logo",
+				"variant": "primary"
+			}
+		]
+	}
 }

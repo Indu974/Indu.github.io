@@ -7,35 +7,26 @@ seoKey: home
 
 <!-- Hero Section -->
 <section class="relative isolate max-w-300 mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 lg:pt-20 pb-12 sm:pb-16">
-  <canvas
-    class="hero-ascii-canvas"
-    data-hero-ascii
-    aria-hidden="true"
-  ></canvas>
+  <canvas class="hero-ascii-canvas" data-hero-ascii aria-hidden="true"></canvas>
   <div class="hero-ascii-content grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
     <!-- Hero Profile Picture (On mobile: on the top; On desktop: on the right) -->
     <div class="order-1 lg:order-2 lg:col-span-4 flex justify-center lg:justify-end">
       <div class="motion-card relative group">
         <!-- Ambient decorative back-glow -->
-        <div class="pointer-events-none absolute -inset-1.5 rounded-3xl bg-linear-to-tr from-accent/30 via-primary/20 to-secondary/30 blur-xl opacity-60 group-hover:opacity-90 transition-opacity">
+        <div
+          class="pointer-events-none absolute -inset-1.5 rounded-3xl bg-linear-to-tr from-accent/30 via-primary/20 to-secondary/30 blur-xl opacity-60 group-hover:opacity-90 transition-opacity">
         </div>
 
         <!-- Picture Frame -->
-        <div class="relative w-48 sm:w-64 lg:w-80 aspect-4/5 rounded-3xl overflow-hidden border-2 border-base-content/10 shadow-2xl bg-base-200">
+        <div
+          class="relative w-48 sm:w-64 lg:w-80 aspect-4/5 rounded-3xl overflow-hidden border-2 border-base-content/10 shadow-2xl bg-base-200">
           <picture>
             {% if site.author.avatarWebp %}
-              <source srcset="{{ site.author.avatarWebp }}" type="image/webp" />
+            <source srcset="{{ site.author.avatarWebp }}" type="image/webp" />
             {% endif %}
-            <img
-              src="{{ site.author.avatar }}"
-              alt="{{ site.author.name }}"
-              width="1200"
-              height="1600"
+            <img src="{{ site.author.avatar }}" alt="{{ site.author.name }}" width="1200" height="1600"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-              loading="eager"
-              decoding="async"
-              fetchpriority="high"
-            />
+              loading="eager" decoding="async" fetchpriority="high" />
           </picture>
         </div>
       </div>
@@ -43,10 +34,10 @@ seoKey: home
 
     <!-- Hero Copy (On mobile: below image; On desktop: on the left) -->
     <div class="order-2 lg:order-1 lg:col-span-8 space-y-5 sm:space-y-6 text-center lg:text-left">
-      <h1 class="motion-hero text-[clamp(2.2rem,5.5vw,3.75rem)] font-black text-base-content tracking-tight leading-[1.1]">
+      <h1
+        class="motion-hero text-[clamp(2.2rem,5.5vw,3.75rem)] font-black text-base-content tracking-tight leading-[1.1]">
         {{ home.hero.greetingPrefix }} <span
-          class="bg-linear-to-r from-primary via-secondary to-accent bg-clip-text text-transparent"
-        >{{ site.author.name }}</span>.
+          class="bg-linear-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">{{ site.author.name }}</span>.
       </h1>
 
       <p class="motion-hero text-lg sm:text-2xl text-base-content/90 font-medium">
@@ -59,25 +50,16 @@ seoKey: home
 
       <!-- CTAs -->
       <div class="motion-hero flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1 sm:pt-2">
-        <a
-          href="{{ home.hero.primaryCta.url }}"
-          class="btn btn-primary shadow-lg shadow-primary/20 flex items-center gap-2"
-        >
+        <a href="{{ home.hero.primaryCta.url }}"
+          class="btn btn-primary shadow-lg shadow-primary/20 flex items-center gap-2">
           <span>{{ home.hero.primaryCta.label }}</span>
           <i class="ph ph-arrow-right text-sm"></i>
         </a>
-        <a
-          href="{{ home.hero.secondaryCta.url }}"
-          class="btn btn-outline"
-        >
+        <a href="{{ home.hero.secondaryCta.url }}" class="btn btn-outline">
           {{ home.hero.secondaryCta.label }}
         </a>
         <!-- DaisyUI Modal Trigger -->
-        <button
-          id="contact-modal-trigger"
-          type="button"
-          class="btn btn-ghost flex items-center gap-1.5"
-        >
+        <button id="contact-modal-trigger" type="button" class="btn btn-ghost flex items-center gap-1.5">
           <span>{{ home.hero.contactTriggerLabel }}</span>
           <i class="ph ph-chat-circle text-base"></i>
         </button>
@@ -85,15 +67,16 @@ seoKey: home
 
       <!-- DaisyUI Stats Component -->
       <div class="motion-hero pt-3 sm:pt-4 flex justify-center lg:justify-start">
-        <div class="stats stats-vertical sm:stats-horizontal shadow-sm bg-base-200/60 border border-base-content/10 w-full sm:w-auto">
+        <div
+          class="stats stats-vertical sm:stats-horizontal shadow-sm bg-base-200/60 border border-base-content/10 w-full sm:w-auto">
           {% for stat in stats %}
-            <div class="stat py-3 px-4 sm:px-5 lg:px-6">
-              <div class="stat-title text-xs font-mono">{{ stat.title }}</div>
-              <div class="stat-value text-xl sm:text-2xl {{ stat.color or 'text-primary' }} font-black">
-                {{ stat.value }}
-              </div>
-              <div class="stat-desc text-[11px] whitespace-normal">{{ stat.description }}</div>
+          <div class="stat py-3 px-4 sm:px-5 lg:px-6">
+            <div class="stat-title text-xs font-mono">{{ stat.title }}</div>
+            <div class="stat-value text-xl sm:text-2xl {{ stat.color or 'text-primary' }} font-black">
+              {{ stat.value }}
             </div>
+            <div class="stat-desc text-[11px] whitespace-normal">{{ stat.description }}</div>
+          </div>
           {% endfor %}
         </div>
       </div>
@@ -102,33 +85,30 @@ seoKey: home
 </section>
 
 <!-- Simple Seamless Infinite Horizontal Tech Marquee using Devicon -->
-<section
-  class="border-y border-base-content/10 bg-base-200/40 py-5 overflow-hidden select-none"
-  aria-label="{{ home.marqueeAriaLabel }}"
->
-  <div class="relative w-full overflow-hidden mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+<section class="border-y border-base-content/10 bg-base-200/40 py-5 overflow-hidden select-none"
+  aria-label="{{ home.marqueeAriaLabel }}">
+  <div
+    class="relative w-full overflow-hidden mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
     <div class="animate-infinite-scroll flex items-center gap-4 sm:gap-6 w-max">
       <!-- Track 1 -->
       <div class="flex items-center gap-4 sm:gap-6 shrink-0">
         {% for skill in techstack %}
-          <div class="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-base-100 border border-base-content/10 shadow-2xs hover:border-primary/40 hover:bg-base-200/50 transition-colors shrink-0 cursor-default">
-            <i class="{{ skill.icon }} text-xl"></i>
-            <span
-              class="text-xs sm:text-sm font-mono font-bold text-base-content/85"
-            >{{ skill.name }}</span>
-          </div>
+        <div
+          class="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-base-100 border border-base-content/10 shadow-2xs hover:border-primary/40 hover:bg-base-200/50 transition-colors shrink-0 cursor-default">
+          <i class="{{ skill.icon }} text-xl"></i>
+          <span class="text-xs sm:text-sm font-mono font-bold text-base-content/85">{{ skill.name }}</span>
+        </div>
         {% endfor %}
       </div>
 
       <!-- Track 2 (Identical duplicate for seamless continuous loop) -->
       <div class="flex items-center gap-4 sm:gap-6 shrink-0" aria-hidden="true">
         {% for skill in techstack %}
-          <div class="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-base-100 border border-base-content/10 shadow-2xs hover:border-primary/40 hover:bg-base-200/50 transition-colors shrink-0 cursor-default">
-            <i class="{{ skill.icon }} text-xl"></i>
-            <span
-              class="text-xs sm:text-sm font-mono font-bold text-base-content/85"
-            >{{ skill.name }}</span>
-          </div>
+        <div
+          class="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-base-100 border border-base-content/10 shadow-2xs hover:border-primary/40 hover:bg-base-200/50 transition-colors shrink-0 cursor-default">
+          <i class="{{ skill.icon }} text-xl"></i>
+          <span class="text-xs sm:text-sm font-mono font-bold text-base-content/85">{{ skill.name }}</span>
+        </div>
         {% endfor %}
       </div>
     </div>
@@ -144,10 +124,8 @@ seoKey: home
           {{ home.sections.projects.title }}
         </h2>
       </div>
-      <a
-        href="{{ home.sections.projects.linkUrl }}"
-        class="hidden sm:inline-flex btn btn-ghost btn-sm text-primary hover:bg-base-200 items-center gap-1.5 shrink-0"
-      >
+      <a href="{{ home.sections.projects.linkUrl }}"
+        class="hidden sm:inline-flex btn btn-ghost btn-sm text-primary hover:bg-base-200 items-center gap-1.5 shrink-0">
         <span>{{ home.sections.projects.linkLabel }}</span>
         <i class="ph ph-arrow-right text-xs"></i>
       </a>
@@ -159,16 +137,14 @@ seoKey: home
         set homeProjects = collections.project | reverse if collections.project.length > 0 else projects
       %}
       {% for project in homeProjects | slice(3) %}
-        {{ projectCard(project) }}
+      {{ projectCard(project) }}
       {% endfor %}
     </div>
 
     <!-- Mobile Section Link Below Cards -->
     <div class="mt-8 sm:hidden">
-      <a
-        href="{{ home.sections.projects.linkUrl }}"
-        class="btn btn-outline btn-sm w-full flex items-center justify-center gap-2"
-      >
+      <a href="{{ home.sections.projects.linkUrl }}"
+        class="btn btn-outline btn-sm w-full flex items-center justify-center gap-2">
         <span>{{ home.sections.projects.linkLabel }}</span>
         <i class="ph ph-arrow-right text-xs"></i>
       </a>
@@ -185,10 +161,8 @@ seoKey: home
           {{ home.sections.articles.title }}
         </h2>
       </div>
-      <a
-        href="{{ home.sections.articles.linkUrl }}"
-        class="hidden sm:inline-flex btn btn-ghost btn-sm text-primary hover:bg-base-200 items-center gap-1.5 shrink-0"
-      >
+      <a href="{{ home.sections.articles.linkUrl }}"
+        class="hidden sm:inline-flex btn btn-ghost btn-sm text-primary hover:bg-base-200 items-center gap-1.5 shrink-0">
         <span>{{ home.sections.articles.linkLabel }}</span>
         <i class="ph ph-arrow-right text-xs"></i>
       </a>
@@ -198,22 +172,20 @@ seoKey: home
     <div class="divide-y divide-base-content/10 md:divide-y-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6">
       {% set posts = collections.post | reverse %}
       {% if posts.length > 0 %}
-        {% for post in posts | slice(3) %}
-          {{ postCard(post) }}
-        {% endfor %}
+      {% for post in posts | slice(3) %}
+      {{ postCard(post) }}
+      {% endfor %}
       {% else %}
-        <p class="text-base-content/60 text-sm col-span-3 py-4">
-          {{ home.sections.articles.emptyText }}
-        </p>
+      <p class="text-base-content/60 text-sm col-span-3 py-4">
+        {{ home.sections.articles.emptyText }}
+      </p>
       {% endif %}
     </div>
 
     <!-- Mobile Section Link Below Articles -->
     <div class="mt-6 sm:hidden">
-      <a
-        href="{{ home.sections.articles.linkUrl }}"
-        class="btn btn-outline btn-sm w-full flex items-center justify-center gap-2"
-      >
+      <a href="{{ home.sections.articles.linkUrl }}"
+        class="btn btn-outline btn-sm w-full flex items-center justify-center gap-2">
         <span>{{ home.sections.articles.linkLabel }}</span>
         <i class="ph ph-arrow-right text-xs"></i>
       </a>
@@ -230,10 +202,8 @@ seoKey: home
           {{ home.sections.friends.title }}
         </h2>
       </div>
-      <a
-        href="{{ home.sections.friends.linkUrl }}"
-        class="hidden sm:inline-flex btn btn-ghost btn-sm text-primary hover:bg-base-200 items-center gap-1.5 shrink-0"
-      >
+      <a href="{{ home.sections.friends.linkUrl }}"
+        class="hidden sm:inline-flex btn btn-ghost btn-sm text-primary hover:bg-base-200 items-center gap-1.5 shrink-0">
         <span>{{ home.sections.friends.linkLabel }}</span>
         <i class="ph ph-arrow-right text-xs"></i>
       </a>
@@ -242,16 +212,14 @@ seoKey: home
     <!-- Reusable Friend Cards Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
       {% for friend in friends | slice(6) %}
-        {{ friendCard(friend) }}
+      {{ friendCard(friend) }}
       {% endfor %}
     </div>
 
     <!-- Mobile Section Link Below Friends -->
     <div class="mt-8 sm:hidden">
-      <a
-        href="{{ home.sections.friends.linkUrl }}"
-        class="btn btn-outline btn-sm w-full flex items-center justify-center gap-2"
-      >
+      <a href="{{ home.sections.friends.linkUrl }}"
+        class="btn btn-outline btn-sm w-full flex items-center justify-center gap-2">
         <span>{{ home.sections.friends.linkLabel }}</span>
         <i class="ph ph-arrow-right text-xs"></i>
       </a>
@@ -263,10 +231,8 @@ seoKey: home
 <dialog id="contact_modal" class="modal modal-bottom sm:modal-middle" data-lenis-prevent>
   <div class="modal-box bg-base-200 border border-base-content/10">
     <form method="dialog">
-      <button
-        class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
-        aria-label="{{ home.contactModal.closeLabel or 'Close modal' }}"
-      >
+      <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
+        aria-label="{{ home.contactModal.closeLabel or 'Close modal' }}">
         <i class="ph ph-x text-base"></i>
       </button>
     </form>
@@ -279,21 +245,17 @@ seoKey: home
 
     <div class="space-y-3 py-2">
       {% for contact in home.contactModal.links %}
-        <div class="p-3.5 rounded-xl bg-base-100 border border-base-content/10 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <i class="ph ph-{{ contact.icon or 'link' }} text-2xl text-primary shrink-0"></i>
-            <div class="min-w-0">
-              <p class="text-xs text-base-content/50">{{ contact.platform }}</p>
-              <p class="text-sm font-semibold text-base-content truncate">{{ contact.handle }}</p>
-            </div>
+      <div class="p-3.5 rounded-xl bg-base-100 border border-base-content/10 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <i class="ph ph-{{ contact.icon or 'link' }} text-2xl text-primary shrink-0"></i>
+          <div class="min-w-0">
+            <p class="text-xs text-base-content/50">{{ contact.platform }}</p>
+            <p class="text-sm font-semibold text-base-content truncate">{{ contact.handle }}</p>
           </div>
-          <a
-            href="{{ contact.url }}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-xs shrink-0 {{ 'btn-primary shadow-xs' if contact.variant == 'primary' else 'btn-outline' }}"
-          >{{ contact.actionLabel }}</a>
         </div>
+        <a href="{{ contact.url }}" target="_blank" rel="noopener noreferrer"
+          class="btn btn-xs shrink-0 {{ 'btn-primary shadow-xs' if contact.variant == 'primary' else 'btn-outline' }}">{{ contact.actionLabel }}</a>
+      </div>
       {% endfor %}
     </div>
 

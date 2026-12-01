@@ -9,7 +9,8 @@ seoKey: friends
 {{ pageHeader(pages.friends.title, pages.friends.description) }}
 
 <!-- Intro Note -->
-<div class="mb-8 sm:mb-10 p-4 sm:p-5 rounded-2xl bg-base-200/80 border border-base-content/10 text-base-content/80 text-sm flex items-start gap-3 shadow-xs">
+<div
+  class="mb-8 sm:mb-10 p-4 sm:p-5 rounded-2xl bg-base-200/80 border border-base-content/10 text-base-content/80 text-sm flex items-start gap-3 shadow-xs">
   <i class="ph ph-globe text-2xl text-primary shrink-0 mt-0.5"></i>
   <p class="leading-relaxed">
     {{ pages.friends.introNote }}
@@ -19,7 +20,7 @@ seoKey: friends
 <!-- Friends Grid -->
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-12 sm:mb-16">
   {% for friend in friends %}
-    {{ friendCard(friend) }}
+  {{ friendCard(friend) }}
   {% endfor %}
 </div>
 
@@ -37,16 +38,13 @@ seoKey: friends
     <!-- Code Snippet Box -->
     <div class="pt-2 min-w-0">
       <p class="text-xs font-mono text-base-content/60 mb-2">{{ pages.friends.joinSection.snippetCaption }}</p>
-      <pre class="p-4 rounded-xl bg-base-300 border border-base-content/10 text-xs font-mono text-base-content/90 overflow-x-auto max-w-full"><code class="language-json">{{ pages.friends.joinSection.snippetCode }}</code></pre>
+      <pre
+        class="p-4 rounded-xl bg-base-300 border border-base-content/10 text-xs font-mono text-base-content/90 overflow-x-auto max-w-full"><code class="language-json">{{ pages.friends.joinSection.snippetCode }}</code></pre>
     </div>
 
     <div class="pt-4 flex flex-wrap items-center gap-4">
-      <a 
-        href="{{ pages.friends.joinSection.ctaUrl }}" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        class="btn btn-primary btn-sm shadow-sm flex items-center gap-2"
-      >
+      <a href="{{ pages.friends.joinSection.ctaUrl }}" target="_blank" rel="noopener noreferrer"
+        class="btn btn-primary btn-sm shadow-sm flex items-center gap-2">
         <i class="ph ph-git-pull-request text-base"></i>
         <span>{{ pages.friends.joinSection.ctaLabel }}</span>
       </a>

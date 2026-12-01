@@ -1,27 +1,24 @@
 {% macro pageHeader(title, description, actionText, actionUrl) %}
-  <header class="py-8 sm:py-12 lg:py-16 border-b border-base-content/10 mb-8 sm:mb-12">
-    <div class="max-w-4xl motion-hero">
-      <h1 class="text-3xl sm:text-5xl font-black text-base-content tracking-tight">
-        {{ title }}
-      </h1>
+<header class="py-8 sm:py-12 lg:py-16 border-b border-base-content/10 mb-8 sm:mb-12">
+  <div class="max-w-4xl motion-hero">
+    <h1 class="text-3xl sm:text-5xl font-black text-base-content tracking-tight">
+      {{ title }}
+    </h1>
 
-      {% if description %}
-        <p class="mt-4 text-base sm:text-lg text-base-content/70 leading-relaxed max-w-2xl">
-          {{ description }}
-        </p>
-      {% endif %}
+    {% if description %}
+    <p class="mt-4 text-base sm:text-lg text-base-content/70 leading-relaxed max-w-2xl">
+      {{ description }}
+    </p>
+    {% endif %}
 
-      {% if actionText and actionUrl %}
-        <div class="mt-6">
-          <a
-            href="{{ actionUrl }}"
-            class="btn btn-primary btn-sm shadow-sm flex items-center gap-1.5 w-fit"
-          >
-            <span>{{ actionText }}</span>
-            <i class="ph ph-arrow-right text-xs"></i>
-          </a>
-        </div>
-      {% endif %}
+    {% if actionText and actionUrl %}
+    <div class="mt-6">
+      <a href="{{ actionUrl }}" class="btn btn-primary btn-sm shadow-sm flex items-center gap-1.5 w-fit">
+        <span>{{ actionText }}</span>
+        <i class="ph ph-arrow-right text-xs"></i>
+      </a>
     </div>
-  </header>
+    {% endif %}
+  </div>
+</header>
 {% endmacro %}

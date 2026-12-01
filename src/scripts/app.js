@@ -157,9 +157,7 @@ function initAsciiCanvas(canvas, prefersReducedMotion) {
 		const scrambleFrame = Math.floor(time / (letterGlitch ? 110 : 90));
 		const clickAge = time - click.time;
 		const clickProgress =
-			letterGlitch && clickAge >= 0 && clickAge < 560
-				? 1 - clickAge / 560
-				: 0;
+			letterGlitch && clickAge >= 0 && clickAge < 560 ? 1 - clickAge / 560 : 0;
 		const clickRadius = clickProgress > 0 ? Math.max(width * 0.42, 180) : 0;
 		const tearTimeFloor = clickProgress > 0 ? Math.floor(time / 38) : 0;
 		const tearBandHeight = height * 0.44;
