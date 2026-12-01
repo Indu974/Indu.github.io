@@ -12,6 +12,8 @@ import EleventyVitePlugin from "@11ty/eleventy-plugin-vite";
 import tailwindcss from "@tailwindcss/vite";
 import MarkdownIt from "markdown-it";
 import shiki from "@shikijs/markdown-it";
+import fs from "node:fs";
+import path from "node:path";
 import {
   transformerNotationDiff,
   transformerNotationHighlight,
@@ -87,7 +89,29 @@ export default async function (eleventyConfig) {
     return `<div class="code-block-wrapper not-prose ${isDiagram ? "is-diagram" : ""}"><div class="code-block-corner-controls">${badgeHtml}<button type="button" class="code-copy-floating-btn" aria-label="Copy code to clipboard"><i class="ph ph-copy text-sm"></i><span>Copy</span></button></div>${renderedCode}</div>`;
   };
 
+  // Wrap Markdown tables in a horizontally scrollable container for narrow mobile viewports
+  const origTableOpen = md.renderer.rules.table_open;
+  const origTableClose = md.renderer.rules.table_close;
+  md.renderer.rules.table_open = function (tokens, idx, options, env, self) {
+    const inner = origTableOpen
+      ? origTableOpen(tokens, idx, options, env, self)
+      : self.renderToken(tokens, idx, options);
+    return `<div class="prose-table-wrapper">${inner}`;
+  };
+  md.renderer.rules.table_close = function (tokens, idx, options, env, self) {
+    const inner = origTableClose
+      ? origTableClose(tokens, idx, options, env, self)
+      : self.renderToken(tokens, idx, options);
+    return `${inner}</div>`;
+  };
+
   eleventyConfig.setLibrary("md", md);
+
+  // Render inline Markdown (bold, links, inline code) inside CMS text fields
+  eleventyConfig.addFilter("mdInline", (value) => {
+    if (typeof value !== "string") return "";
+    return md.renderInline(value);
+  });
 
   // ---------------------------------------------------------------------------
   // Passthrough copy
@@ -138,6 +162,180 @@ export default async function (eleventyConfig) {
     const d = new Date(dateObj);
     if (isNaN(d)) return "";
     return d.toISOString().split("T")[0];
+  });
+
+  /**
+   * Returns a full ISO-8601 UTC timestamp for Atom feeds & structured data.
+   * Usage: {{ post.date | isoDateString }}
+   */
+  eleventyConfig.addFilter("isoDateString", (dateObj) => {
+    const d = !dateObj || dateObj === "now" ? new Date() : new Date(dateObj);
+    if (isNaN(d)) return new Date().toISOString();
+    return d.toISOString();
+  });
+
+  /**
+   * Returns the newest valid date across a collection for feed <updated>.
+   */
+  eleventyConfig.addFilter("newestDate", (items) => {
+    if (!Array.isArray(items) || items.length === 0) {
+      return new Date().toISOString();
+    }
+    let latest = 0;
+    for (const item of items) {
+      const d = new Date(item.date || item.data?.date || 0);
+      if (!isNaN(d.getTime()) && d.getTime() > latest) {
+        latest = d.getTime();
+      }
+    }
+    return latest > 0 ? new Date(latest).toISOString() : new Date().toISOString();
+  });
+
+  /**
+   * Resolves a path or relative URL against the site's canonical base URL.
+   * Usage: {{ page.url | absoluteUrl(site.url) }}
+   */
+  eleventyConfig.addFilter("absoluteUrl", (urlPath, baseUrl) => {
+    if (!urlPath) return baseUrl || "";
+    if (/^https?:\/\//i.test(urlPath)) return urlPath;
+    const cleanBase = String(baseUrl || "").replace(/\/+$/, "");
+    const cleanPath = String(urlPath).startsWith("/")
+      ? String(urlPath)
+      : `/${urlPath}`;
+    return `${cleanBase}${cleanPath}`;
+  });
+
+  /**
+   * Builds Schema.org JSON-LD structured data for the current page.
+   */
+  eleventyConfig.addFilter("buildJsonLd", (ctx) => {
+    if (!ctx || ctx.noindex) return "";
+    const site = ctx.site || {};
+    const author = site.author || {};
+    const baseUrl = String(site.url || "").replace(/\/+$/, "");
+    const abs = (u) => {
+      if (!u) return baseUrl;
+      if (/^https?:\/\//i.test(u)) return u;
+      return `${baseUrl}${String(u).startsWith("/") ? u : `/${u}`}`;
+    };
+
+    const sameAs = Array.isArray(site.socials)
+      ? site.socials.map((s) => s.url).filter(Boolean)
+      : [];
+
+    const personSchema = {
+      "@type": "Person",
+      "@id": `${baseUrl}/#person`,
+      name: author.name || site.title,
+      url: `${baseUrl}/`,
+      jobTitle: author.role,
+      description: author.bio || site.description,
+      image: abs(author.avatar || "/images/indu.jpg"),
+      ...(author.location
+        ? {
+            homeLocation: {
+              "@type": "Place",
+              name: author.location,
+            },
+          }
+        : {}),
+      ...(sameAs.length ? { sameAs } : {}),
+    };
+
+    const websiteSchema = {
+      "@type": "WebSite",
+      "@id": `${baseUrl}/#website`,
+      url: `${baseUrl}/`,
+      name: site.title,
+      description: site.description,
+      publisher: { "@id": `${baseUrl}/#person` },
+    };
+
+    const pageUrl = abs(ctx.canonicalUrl || ctx.pageUrl || "/");
+    const pageTitle = ctx.pageTitle || site.title;
+    const pageDesc = ctx.pageDesc || site.description;
+    const pageImage = abs(ctx.image || "/images/indu.jpg");
+    const graph = [];
+
+    if (ctx.seoKey === "home") {
+      graph.push(websiteSchema, personSchema);
+    } else if (ctx.seoKey === "about" || ctx.seoKey === "resume") {
+      graph.push(personSchema, {
+        "@type": "ProfilePage",
+        url: pageUrl,
+        name: pageTitle,
+        description: pageDesc,
+        mainEntity: { "@id": `${baseUrl}/#person` },
+      });
+    } else if (ctx.isPost) {
+      const keywords = Array.isArray(ctx.tags)
+        ? ctx.tags.filter((t) => t !== "post")
+        : [];
+      graph.push(personSchema, {
+        "@type": "BlogPosting",
+        headline: pageTitle,
+        description: pageDesc,
+        url: pageUrl,
+        mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+        image: pageImage,
+        ...(ctx.date ? { datePublished: new Date(ctx.date).toISOString() } : {}),
+        author: { "@id": `${baseUrl}/#person` },
+        publisher: { "@id": `${baseUrl}/#person` },
+        ...(keywords.length ? { keywords: keywords.join(", ") } : {}),
+      });
+      graph.push({
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${baseUrl}/` },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${baseUrl}/blog/` },
+          { "@type": "ListItem", position: 3, name: pageTitle, item: pageUrl },
+        ],
+      });
+    } else if (ctx.isCaseStudy) {
+      const keywords = Array.isArray(ctx.tags)
+        ? ctx.tags.filter((t) => t !== "project")
+        : [];
+      graph.push(personSchema, {
+        "@type": "TechArticle",
+        headline: pageTitle,
+        description: pageDesc,
+        url: pageUrl,
+        mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+        image: pageImage,
+        ...(ctx.date ? { datePublished: new Date(ctx.date).toISOString() } : {}),
+        author: { "@id": `${baseUrl}/#person` },
+        publisher: { "@id": `${baseUrl}/#person` },
+        ...(keywords.length ? { keywords: keywords.join(", ") } : {}),
+      });
+      graph.push({
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${baseUrl}/` },
+          { "@type": "ListItem", position: 2, name: "Projects", item: `${baseUrl}/projects/` },
+          { "@type": "ListItem", position: 3, name: pageTitle, item: pageUrl },
+        ],
+      });
+    } else {
+      graph.push(personSchema, {
+        "@type": "CollectionPage",
+        url: pageUrl,
+        name: pageTitle,
+        description: pageDesc,
+        isPartOf: { "@id": `${baseUrl}/#website` },
+      });
+      graph.push({
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${baseUrl}/` },
+          { "@type": "ListItem", position: 2, name: pageTitle, item: pageUrl },
+        ],
+      });
+    }
+
+    return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(
+      /<\/script/gi,
+      "<\\/script",
+    );
   });
 
   // ---------------------------------------------------------------------------
@@ -255,11 +453,57 @@ export default async function (eleventyConfig) {
   // ---------------------------------------------------------------------------
   // Vite plugin (with Tailwind CSS v4)
   // ---------------------------------------------------------------------------
+  // Vite's production build only treats .html files as entrypoints and wipes
+  // non-HTML files in _site/; preserve Eleventy-generated SEO files at root.
+  const preserveSeoRootAssets = () => {
+    const seoFiles = ["sitemap.xml", "robots.txt", "feed.xml"];
+    let captured = [];
+    return {
+      name: "preserve-seo-root-assets",
+      buildStart() {
+        const tempDir = path.resolve(".11ty-vite");
+        captured = [];
+        for (const name of seoFiles) {
+          const srcPath = path.join(tempDir, name);
+          if (fs.existsSync(srcPath)) {
+            captured.push({ name, source: fs.readFileSync(srcPath, "utf8") });
+          }
+        }
+        // Keep stable un-hashed /images/* copies so og:image, twitter:image,
+        // JSON-LD image URLs, and site.webmanifest icon paths never 404.
+        const imagesDir = path.join(tempDir, "images");
+        if (fs.existsSync(imagesDir)) {
+          const collectImages = (dir, relBase = "images") => {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const full = path.join(dir, entry.name);
+              const rel = path.posix.join(relBase, entry.name);
+              if (entry.isDirectory()) {
+                collectImages(full, rel);
+              } else {
+                captured.push({ name: rel, source: fs.readFileSync(full) });
+              }
+            }
+          };
+          collectImages(imagesDir);
+        }
+      },
+      generateBundle() {
+        for (const asset of captured) {
+          this.emitFile({
+            type: "asset",
+            fileName: asset.name,
+            source: asset.source,
+          });
+        }
+      },
+    };
+  };
+
   eleventyConfig.addPlugin(EleventyVitePlugin, {
     viteOptions: {
       // Public base path for built assets (from the deploy workflow)
       base: BASE_PATH,
-      plugins: [tailwindcss()],
+      plugins: [tailwindcss(), preserveSeoRootAssets()],
     },
   });
 

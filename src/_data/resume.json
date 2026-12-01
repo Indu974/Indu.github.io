@@ -1,21 +1,35 @@
 {
+  "pageTitle": "Resume",
+  "pageDescription": "Work experience, education, technical skills, and certifications for Indu Ghosh.",
+  "actions": {
+    "printLabel": "Print or PDF",
+    "connectLabel": "Connect",
+    "connectUrl": "https://linkedin.com"
+  },
+  "sectionTitles": {
+    "summary": "Summary",
+    "experience": "Work experience",
+    "education": "Education",
+    "skills": "Technical skills",
+    "certifications": "Certifications"
+  },
   "basics": {
     "name": "Indu Ghosh",
-    "title": "Software Developer",
+    "title": "Software developer",
     "website": "https://indughosh.dev",
     "location": "West Bengal, India",
-    "summary": "High-achieving Computer Science graduate (8.8 CGPA) and software developer with hands-on internship experience building modern, accessible web applications and developer tools. Passionate about frontend architecture, UI performance, and clean code."
+    "summary": "Computer Science graduate with an 8.8 CGPA and internship experience building accessible web applications, real-time dashboards, and developer tools. Focused on frontend architecture, backend APIs, and automated testing."
   },
   "experience": [
     {
       "role": "Software Engineering Intern",
       "company": "InnoWave Solutions",
       "location": "Kolkata, India",
-      "period": "Jan 2024 - Jun 2024",
+      "period": "Jan 2024 to Jun 2024",
       "highlights": [
-        "Developed modular, accessible UI components with Tailwind CSS and TypeScript, improving web accessibility compliance and achieving 98+ Lighthouse scores.",
-        "Engineered real-time dashboard widgets using WebSockets and client-side caching to reduce server round-trips by 35%.",
-        "Configured automated unit tests and accessibility audits (axe-core) within GitHub Actions CI/CD pipelines."
+        "Built modular UI components with Tailwind CSS and TypeScript, raising Lighthouse accessibility and performance scores above 98.",
+        "Added real-time dashboard widgets with WebSockets and client-side caching, cutting server round-trips by 35%.",
+        "Configured automated unit tests and axe-core accessibility checks in GitHub Actions CI pipelines."
       ],
       "technologies": ["TypeScript", "React", "Tailwind CSS", "Vite", "WebSockets", "Jest"]
     },
@@ -23,61 +37,61 @@
       "role": "Full-Stack Developer Trainee",
       "company": "CloudByte Technologies",
       "location": "Remote, India",
-      "period": "Jul 2023 - Dec 2023",
+      "period": "Jul 2023 to Dec 2023",
       "highlights": [
-        "Built and documented RESTful API endpoints with Node.js, Express, and PostgreSQL, implementing token bucket rate limiting and robust error handling.",
-        "Assisted in developing background worker queues with Redis to handle asynchronous batch processing.",
-        "Collaborated with product designers to implement interactive data visualization charts and CSV export utilities."
+        "Built and documented REST API endpoints in Node.js, Express, and PostgreSQL with token-bucket rate limiting and structured error responses.",
+        "Added Redis background worker queues to process asynchronous batch jobs.",
+        "Worked with product designers to build interactive charts and CSV export utilities."
       ],
-      "technologies": ["JavaScript (ESNext)", "Node.js", "Express", "PostgreSQL", "Redis", "Docker"]
+      "technologies": ["JavaScript", "Node.js", "Express", "PostgreSQL", "Redis", "Docker"]
     },
     {
-      "role": "Open-Source Contributor & Web Project Intern",
+      "role": "Open-Source Contributor and Web Project Intern",
       "company": "DevCircle Collective",
       "location": "Remote",
-      "period": "2022 - 2023",
+      "period": "2022 to 2023",
       "highlights": [
-        "Authored reusable static site generation starter kits and component documentation with Eleventy and modern CSS.",
-        "Contributed bug fixes, documentation improvements, and performance patches to community open-source repositories.",
-        "Conducted peer code reviews and mentored junior cohort members in Git workflows and responsive design principles."
+        "Created static site starter templates and component docs using Eleventy and CSS.",
+        "Submitted bug fixes, documentation updates, and performance patches to open-source repositories.",
+        "Reviewed peer pull requests and helped junior cohort members with Git workflows and responsive CSS."
       ],
-      "technologies": ["HTML5/Modern CSS", "JavaScript", "Eleventy (11ty)", "Git", "REST APIs"]
+      "technologies": ["HTML5", "Modern CSS", "JavaScript", "Eleventy", "Git", "REST APIs"]
     }
   ],
   "education": [
     {
       "degree": "B.Tech in Computer Science and Engineering",
       "institution": "Institute of Technology",
-      "year": "2020 - 2024",
-      "honors": "8.8 / 10 CGPA · First Class with Distinction"
+      "year": "2020 to 2024",
+      "honors": "8.8 / 10 CGPA, First Class with Distinction"
     }
   ],
   "skills": [
     {
       "category": "Languages",
-      "items": ["TypeScript", "JavaScript (ESNext)", "Go", "HTML5", "CSS3 / Modern CSS", "SQL", "Python"]
+      "items": ["TypeScript", "JavaScript", "Go", "HTML5", "CSS3", "SQL", "Python"]
     },
     {
-      "category": "Frontend & Frameworks",
-      "items": ["Tailwind CSS v4", "Eleventy (11ty)", "React / Next.js", "Vite", "DaisyUI", "Web Components"]
+      "category": "Frontend and frameworks",
+      "items": ["Tailwind CSS v4", "Eleventy", "React / Next.js", "Vite", "DaisyUI", "Web Components"]
     },
     {
-      "category": "Backend & Storage",
+      "category": "Backend and storage",
       "items": ["Node.js", "Express", "PostgreSQL", "Redis", "REST APIs", "SQLite"]
     },
     {
-      "category": "DevOps & Tooling",
-      "items": ["Git & GitHub Actions", "Docker", "Linux / Bash", "Vercel / Netlify", "Playwright", "Jest"]
+      "category": "DevOps and tooling",
+      "items": ["Git and GitHub Actions", "Docker", "Linux / Bash", "Vercel / Netlify", "Playwright", "Jest"]
     }
   ],
   "certifications": [
     {
-      "name": "AWS Certified Solutions Architect – Associate",
+      "name": "AWS Certified Solutions Architect, Associate",
       "issuer": "Amazon Web Services",
       "year": "2024"
     },
     {
-      "name": "Web Accessibility Specialist (WAS)",
+      "name": "Web Accessibility Specialist",
       "issuer": "IAAP",
       "year": "2023"
     }

@@ -1,19 +1,12 @@
 ---
 layout: layouts/page.njk
-title: Projects & Case Studies
-description: In-depth engineering case studies, systems architecture, and open-source tools designed and built by Indu Ghosh.
-
+seoKey: projects
 ---
 
 {% from "components/page-header.njk" import pageHeader %}
 {% from "components/cards.njk" import projectCard %}
 
-{{
-  pageHeader(
-    "Projects & Case Studies",
-    "Deep-dive technical case studies covering systems architecture, design systems, WebGL rendering engines, and developer productivity tools."
-  )
-}}
+{{ pageHeader(pages.projects.title, pages.projects.description) }}
 
 {%
   set projectList = collections.project | reverse if collections.project.length > 0 else projects
@@ -24,7 +17,7 @@ description: In-depth engineering case studies, systems architecture, and open-s
 <div class="space-y-12">
   {% for group in projectsByYear %}
     <section>
-      <div class="flex items-center gap-3 mb-6">
+      <div class="flex flex-wrap items-center gap-3 mb-6">
         <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
         <h2 class="text-2xl font-bold font-mono text-base-content tracking-tight">
           {{ group.year }}
@@ -47,24 +40,23 @@ description: In-depth engineering case studies, systems architecture, and open-s
   {% endfor %}
 
   <!-- Open Source Callout -->
-  <section class="p-8 rounded-3xl bg-base-200/60 border border-base-content/10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
+  <section class="p-6 sm:p-8 rounded-3xl bg-base-200/60 border border-base-content/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-sm">
     <div>
       <h3 class="text-lg font-bold text-base-content">
-        Interested in my open source work?
+        {{ pages.projects.callout.heading }}
       </h3>
       <p class="text-sm text-base-content/70 mt-1 max-w-xl">
-        All public repositories, tools, snippets, and ongoing experiments are
-        hosted on GitHub.
+        {{ pages.projects.callout.body }}
       </p>
     </div>
     <a
-      href="https://github.com"
+      href="{{ pages.projects.callout.ctaUrl }}"
       target="_blank"
       rel="noopener noreferrer"
-      class="btn btn-primary whitespace-nowrap shadow-sm flex items-center gap-2"
+      class="btn btn-primary whitespace-nowrap shadow-sm flex items-center gap-2 shrink-0"
     >
       <i class="ph ph-github-logo text-base"></i>
-      <span>Visit GitHub Profile</span>
+      <span>{{ pages.projects.callout.ctaLabel }}</span>
       <i class="ph ph-arrow-right text-xs"></i>
     </a>
   </section>

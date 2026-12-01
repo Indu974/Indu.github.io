@@ -125,16 +125,31 @@ html[data-theme="dark"] .hero-ascii-canvas {
 .mobile-menu-panel {
 	display: flex;
 	flex-direction: column;
+	justify-content: safe center;
 	width: 100%;
 	height: 100%;
 	overflow-y: auto;
 	padding: clamp(1.25rem, 4vw, 2rem);
+	padding-bottom: max(clamp(1.25rem, 4vw, 2rem), env(safe-area-inset-bottom));
 	background-color: var(--color-base-100);
 }
 
 .mobile-menu-inner {
-	width: min(100%, 34rem);
-	margin: auto 0;
+	width: 100%;
+	max-width: 75rem;
+	margin: 0 auto;
+}
+
+@media (max-height: 540px) {
+	.mobile-menu-panel {
+		justify-content: flex-start;
+		padding-block: 1rem;
+	}
+	.mobile-nav-link {
+		min-height: 2.35rem;
+		margin-bottom: 0.2rem;
+		font-size: clamp(1.25rem, 4.5vh, 1.65rem);
+	}
 }
 
 .mobile-nav-link {
@@ -378,7 +393,7 @@ html[data-theme="dark"] .shiki {
    Top padding (2.85rem) provides dedicated room for the corner controls (language badge & copy button). */
 pre.shiki,
 .prose pre.shiki {
-	--code-pad-x: 1.5rem;
+	--code-pad-x: 1rem;
 	margin: 1.75rem 0 !important;
 	padding: 2.85rem var(--code-pad-x) 1.35rem var(--code-pad-x) !important;
 	border-radius: 1rem !important;
@@ -386,15 +401,17 @@ pre.shiki,
 		color-mix(in oklab, var(--color-base-content) 12%, transparent) !important;
 	box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.08) !important;
 	font-family: var(--font-mono) !important;
-	font-size: 0.95rem !important;
+	font-size: 0.875rem !important;
 	line-height: 1.6 !important;
 	overflow-x: auto !important;
+	-webkit-overflow-scrolling: touch;
 	tab-size: 2;
 }
 
 @media (min-width: 640px) {
 	pre.shiki,
 	.prose pre.shiki {
+		--code-pad-x: 1.5rem;
 		font-size: 1rem !important;
 	}
 }
@@ -450,9 +467,9 @@ pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text))
 	.line::before {
 	content: counter(step);
 	counter-increment: step;
-	width: 1.75rem;
-	margin-right: 1.25rem;
-	padding-right: 0.75rem;
+	width: 1.5rem;
+	margin-right: 0.75rem;
+	padding-right: 0.5rem;
 	display: inline-block;
 	text-align: right;
 	color: color-mix(in oklab, var(--color-base-content) 30%, transparent);
@@ -462,6 +479,16 @@ pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text))
 	-webkit-user-select: none;
 	border-right: 1px solid
 		color-mix(in oklab, var(--color-base-content) 12%, transparent);
+}
+
+@media (min-width: 640px) {
+	pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text))
+		code:not(.language-txt):not(.language-text)
+		.line::before {
+		width: 1.75rem;
+		margin-right: 1.25rem;
+		padding-right: 0.75rem;
+	}
 }
 
 pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text))
@@ -480,7 +507,7 @@ pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text))
 	color: #f85149;
 }
 
-/* ---- 7.4 Inline code (outside <pre>) ---- */
+/* ---- 7.4 Inline code (outside <pre>) & responsive tables ---- */
 .prose :not(pre) > code {
 	font-family: var(--font-mono) !important;
 	font-size: 0.925em !important;
@@ -489,6 +516,19 @@ pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text))
 	background-color: var(--color-base-200) !important;
 	color: var(--color-primary) !important;
 	font-weight: 500 !important;
+	overflow-wrap: anywhere;
+}
+
+.prose-table-wrapper {
+	width: 100%;
+	max-width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	margin: 1.5rem 0;
+}
+
+.prose .prose-table-wrapper table {
+	margin: 0 !important;
 }
 
 /* Remove the backticks the Typography plugin adds around inline code */
@@ -500,6 +540,8 @@ pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text))
 /* ---- 7.4 Code block wrapper & corner controls (Language badge + Copy button) ---- */
 .code-block-wrapper {
 	position: relative;
+	min-width: 0;
+	max-width: 100%;
 	margin-top: 1.75rem;
 	margin-bottom: 1.75rem;
 	border-radius: 1rem;
@@ -691,6 +733,9 @@ pre.shiki:not(:has(code.language-txt)):not(:has(code.language-text))
 		background-color: #f6f8fa !important;
 		white-space: pre-wrap !important;
 		word-break: break-word;
+		overflow: visible !important;
+	}
+	.prose-table-wrapper {
 		overflow: visible !important;
 	}
 }

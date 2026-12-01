@@ -2,12 +2,12 @@
 layout: layouts/base.njk
 ---
 
-<div class="max-w-300 mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+<div class="max-w-300 mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 lg:py-16">
   <article class="max-w-3xl mx-auto">
     <!-- Back Link -->
     <a 
       href="/blog/" 
-      class="btn btn-ghost btn-sm text-primary hover:bg-base-200 gap-2 mb-8 pl-0 inline-flex items-center"
+      class="btn btn-ghost btn-sm text-primary hover:bg-base-200 gap-2 mb-6 sm:mb-8 pl-0 inline-flex items-center"
     >
       <i class="ph ph-arrow-left text-sm"></i>
       <span>Back to all posts</span>
@@ -15,13 +15,13 @@ layout: layouts/base.njk
 
   <!-- Header -->
   <header class="pb-8 border-b border-base-content/10 motion-hero">
-    <div class="flex items-center gap-3 text-xs text-base-content/60 mb-4">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-base-content/60 mb-4">
       <time datetime="{{ date | htmlDateString }}">{{ date | readableDate }}</time>
       <span>&middot;</span>
       <span>{{ readingTime or "5 min read" }}</span>
       {% if tags %}
         <span>&middot;</span>
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-2">
           {% for tag in tags %}
             {% if tag != "post" %}
               <span class="text-xs font-mono text-primary font-medium">#{{ tag }}</span>
@@ -87,7 +87,7 @@ layout: layouts/base.njk
   </div>
 
   <!-- Post Footer / Navigation -->
-  <footer class="mt-16 pt-8 border-t border-base-content/10 flex items-center justify-between">
+  <footer class="mt-14 sm:mt-16 pt-8 border-t border-base-content/10 flex flex-wrap items-center justify-between gap-4">
     <a 
       href="/blog/" 
       class="btn btn-outline btn-sm flex items-center gap-1.5"
@@ -99,7 +99,7 @@ layout: layouts/base.njk
       href="#top" 
       class="text-xs font-semibold text-base-content/60 hover:text-primary transition flex items-center gap-1"
     >
-      <span>Back to top</span>
+      <span>{{ site.footer.backToTopLabel or "Back to top" }}</span>
       <i class="ph ph-arrow-up text-xs"></i>
     </a>
   </footer>

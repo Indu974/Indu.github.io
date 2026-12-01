@@ -1,5 +1,5 @@
 # =============================================================================
-# Pages CMS configuration
+# Pages CMS v2 configuration
 # =============================================================================
 # Place this file at the repository root (.pages.yml).
 # Docs: https://pagescms.org/docs/configuration/
@@ -7,40 +7,50 @@
 # Sections:
 #   1. media    → where uploaded images are stored
 #   2. actions  → buttons that trigger GitHub Actions workflows
-#   3. content  → everything editable, organised into menu groups
+#   3. settings → content merge rules
+#   4. content  → everything editable, organised into menu groups
 #        • Writing → Blog Articles
 #        • Work    → Project Case Studies
-#        • Site    → Settings, Hero Stats, Tech Stack, About, Friends
+#        • Pages   → Homepage & Page Headers / 404
+#        • Site    → Metadata, Preloader, Footer, Stats, Tech Stack, About, Friends
 #        • Career  → Resume
 # =============================================================================
 
 # -----------------------------------------------------------------------------
 # 1. MEDIA
 # -----------------------------------------------------------------------------
-# `input`  = folder in the repo where files are saved
-# `output` = path written into your content (what the site uses)
-# `rename: safe` cleans uploaded filenames (no spaces or odd characters)
 media:
   - name: images
     label: Images
     input: src/images
     output: /images
+    categories: [image]
     rename: safe
     extensions: [jpg, jpeg, png, webp, svg, gif]
 
 # -----------------------------------------------------------------------------
 # 2. ACTIONS
 # -----------------------------------------------------------------------------
-# Runs .github/workflows/deploy.yml (needs `workflow_dispatch`, which it has).
-# Publishing content already triggers a deploy on push, so use this button
-# for a manual re-deploy.
 actions:
   - name: deploy
     label: Deploy Website
     workflow: deploy.yml
+    ref: current
+    cancelable: true
+    confirm:
+      title: Deploy website?
+      message: This will trigger the GitHub Pages build and deployment workflow.
+      button: Deploy
 
 # -----------------------------------------------------------------------------
-# 3. CONTENT
+# 3. SETTINGS
+# -----------------------------------------------------------------------------
+settings:
+  content:
+    merge: true
+
+# -----------------------------------------------------------------------------
+# 4. CONTENT
 # -----------------------------------------------------------------------------
 content:
   # ===========================================================================
@@ -49,10 +59,8 @@ content:
   - name: writing
     label: Writing
     type: group
+    icon: pen-line
     items:
-      # -----------------------------------------------------------------------
-      # Blog articles (src/blog/*.md)
-      # -----------------------------------------------------------------------
       - name: blog
         label: Blog Articles
         type: collection
@@ -60,13 +68,10 @@ content:
         format: yaml-frontmatter
         exclude: ["index.njk"]
 
-        # The filename becomes the URL slug, so you can edit it when creating
-        # a new article (e.g. "my-first-post" → /blog/my-first-post/).
         filename:
           template: "{primary}.md"
           field: create
 
-        # How the list looks in the CMS: columns, sorting, search
         view:
           fields: [title, date, tags]
           primary: title
@@ -101,9 +106,20 @@ content:
             list: true
           - name: cover
             label: Cover Image (Optional)
-            description: Shown on the article page only.
+            description: Shown on the article page and social share previews.
             type: image
             required: false
+            options:
+              media: images
+          - name: canonicalUrl
+            label: Canonical URL Override (Optional)
+            description: Set if this article was originally published elsewhere.
+            type: string
+            required: false
+          - name: noindex
+            label: Hide from Search & Sitemap
+            type: boolean
+            default: false
           - name: body
             label: Article Content (Markdown)
             type: rich-text
@@ -114,10 +130,8 @@ content:
   - name: work
     label: Work
     type: group
+    icon: briefcase
     items:
-      # -----------------------------------------------------------------------
-      # Project case studies (src/projects/*.md)
-      # -----------------------------------------------------------------------
       - name: projects
         label: Project Case Studies
         type: collection
@@ -125,7 +139,6 @@ content:
         format: yaml-frontmatter
         exclude: ["index.njk"]
 
-        # Editable slug on create, same as blog articles
         filename:
           template: "{primary}.md"
           field: create
@@ -153,6 +166,8 @@ content:
             description: Shown on the case study page only.
             type: image
             required: false
+            options:
+              media: images
           - name: date
             label: Release Date
             type: date
@@ -168,10 +183,11 @@ content:
             label: Project Status
             type: select
             options:
-              - Production
-              - Active
-              - Open Source
-              - Archived
+              values:
+                - Production
+                - Active
+                - Open Source
+                - Archived
           - name: role
             label: Your Role
             type: string
@@ -197,9 +213,313 @@ content:
             description: Names like "TypeScript" or "Node.js" also get matching Devicon icons.
             type: string
             list: true
+          - name: canonicalUrl
+            label: Canonical URL Override (Optional)
+            type: string
+            required: false
+          - name: noindex
+            label: Hide from Search & Sitemap
+            type: boolean
+            default: false
           - name: body
             label: Case Study Narrative (Markdown)
             type: rich-text
+
+  # ===========================================================================
+  # PAGES
+  # ===========================================================================
+  - name: pages-group
+    label: Pages
+    type: group
+    icon: layout-grid
+    items:
+      - name: home-page
+        label: Homepage Content
+        type: file
+        path: src/_data/home.json
+        format: json
+        fields:
+          - name: seoTitle
+            label: Browser Tab Title
+            type: string
+            required: true
+          - name: seoDescription
+            label: Meta Description
+            type: text
+          - name: hero
+            label: Hero Section
+            type: object
+            fields:
+              - name: greetingPrefix
+                label: Greeting Prefix
+                description: Text displayed before your name (e.g. Hi, I'm).
+                type: string
+              - name: roleConnector
+                label: Role / Location Connector
+                description: Text between your role and location (e.g. based in).
+                type: string
+              - name: primaryCta
+                label: Primary Button
+                type: object
+                fields:
+                  - name: label
+                    label: Button Text
+                    type: string
+                  - name: url
+                    label: Target Path
+                    type: string
+              - name: secondaryCta
+                label: Secondary Button
+                type: object
+                fields:
+                  - name: label
+                    label: Button Text
+                    type: string
+                  - name: url
+                    label: Target Path
+                    type: string
+              - name: contactTriggerLabel
+                label: Quick Contact Button Text
+                type: string
+          - name: marqueeAriaLabel
+            label: Tech Marquee Accessibility Label
+            type: string
+          - name: sections
+            label: Homepage Sections
+            type: object
+            fields:
+              - name: projects
+                label: Featured Projects Section
+                type: object
+                fields:
+                  - name: title
+                    label: Section Heading
+                    type: string
+                  - name: linkLabel
+                    label: Archive Link Text
+                    type: string
+                  - name: linkUrl
+                    label: Archive Link Path
+                    type: string
+              - name: articles
+                label: Latest Articles Section
+                type: object
+                fields:
+                  - name: title
+                    label: Section Heading
+                    type: string
+                  - name: linkLabel
+                    label: Archive Link Text
+                    type: string
+                  - name: linkUrl
+                    label: Archive Link Path
+                    type: string
+                  - name: emptyText
+                    label: Empty State Message
+                    type: string
+              - name: friends
+                label: Friends & Collaborators Section
+                type: object
+                fields:
+                  - name: title
+                    label: Section Heading
+                    type: string
+                  - name: linkLabel
+                    label: Webring Link Text
+                    type: string
+                  - name: linkUrl
+                    label: Webring Link Path
+                    type: string
+          - name: contactModal
+            label: Quick Contact Modal
+            type: object
+            fields:
+              - name: headingPrefix
+                label: Heading Prefix
+                description: Displayed before your name (e.g. Get in Touch with).
+                type: string
+              - name: description
+                label: Modal Description
+                type: text
+              - name: closeLabel
+                label: Close Button Text
+                type: string
+              - name: links
+                label: Contact Channels
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{platform} ({handle})"
+                fields:
+                  - name: platform
+                    label: Platform Name
+                    type: string
+                    required: true
+                  - name: handle
+                    label: Handle / Display Text
+                    type: string
+                    required: true
+                  - name: url
+                    label: Profile URL
+                    type: string
+                    required: true
+                  - name: actionLabel
+                    label: Action Button Text
+                    type: string
+                  - name: icon
+                    label: Phosphor Icon Name
+                    description: e.g. github-logo, linkedin-logo, envelope
+                    type: string
+                  - name: variant
+                    label: Button Style
+                    type: select
+                    options:
+                      values:
+                        - primary
+                        - outline
+
+      - name: standalone-pages
+        label: Archive Pages & 404
+        type: file
+        path: src/_data/pages.json
+        format: json
+        fields:
+          - name: projects
+            label: Projects Listing Page
+            type: object
+            fields:
+              - name: title
+                label: Page Heading
+                type: string
+              - name: description
+                label: Header Description
+                type: text
+              - name: seoDescription
+                label: SEO Meta Description
+                type: text
+              - name: callout
+                label: Open Source Callout Box
+                type: object
+                fields:
+                  - name: heading
+                    label: Callout Heading
+                    type: string
+                  - name: body
+                    label: Callout Description
+                    type: text
+                  - name: ctaLabel
+                    label: Button Text
+                    type: string
+                  - name: ctaUrl
+                    label: Button URL
+                    type: string
+          - name: blog
+            label: Blog Archive Page
+            type: object
+            fields:
+              - name: title
+                label: Page Heading
+                type: string
+              - name: seoTitle
+                label: Browser Tab Title
+                type: string
+              - name: description
+                label: Header Description
+                type: text
+              - name: seoDescription
+                label: SEO Meta Description
+                type: text
+              - name: emptyText
+                label: Empty State Message
+                type: string
+          - name: friends
+            label: Friends & Webring Page
+            type: object
+            fields:
+              - name: title
+                label: Page Heading
+                type: string
+              - name: seoTitle
+                label: Browser Tab Title
+                type: string
+              - name: description
+                label: Header Description
+                type: text
+              - name: seoDescription
+                label: SEO Meta Description
+                type: text
+              - name: introNote
+                label: Intro Banner Text
+                type: text
+              - name: joinSection
+                label: Join Webring Card
+                type: object
+                fields:
+                  - name: heading
+                    label: Card Heading
+                    type: string
+                  - name: body
+                    label: Card Description
+                    type: text
+                  - name: snippetCaption
+                    label: Code Snippet Caption
+                    type: string
+                  - name: snippetCode
+                    label: Sample JSON Snippet
+                    type: code
+                    options:
+                      language: json
+                  - name: ctaLabel
+                    label: PR Button Text
+                    type: string
+                  - name: ctaUrl
+                    label: Repository / PR URL
+                    type: string
+          - name: notFound
+            label: 404 Error Page
+            type: object
+            fields:
+              - name: badge
+                label: Error Badge Label
+                type: string
+              - name: title
+                label: Page Heading
+                type: string
+              - name: seoTitle
+                label: Browser Tab Title
+                type: string
+              - name: description
+                label: Message Text
+                type: text
+              - name: seoDescription
+                label: SEO Meta Description
+                type: text
+              - name: actions
+                label: Action Buttons
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{label} ({url})"
+                fields:
+                  - name: label
+                    label: Button Label
+                    type: string
+                  - name: url
+                    label: Target Path
+                    type: string
+                  - name: icon
+                    label: Phosphor Icon Name
+                    type: string
+                  - name: variant
+                    label: Button Style
+                    type: select
+                    options:
+                      values:
+                        - primary
+                        - outline
+                        - ghost
 
   # ===========================================================================
   # SITE
@@ -207,12 +527,10 @@ content:
   - name: site
     label: Site
     type: group
+    icon: globe
     items:
-      # -----------------------------------------------------------------------
-      # Global metadata (src/_data/site.json)
-      # -----------------------------------------------------------------------
       - name: site-settings
-        label: Site Metadata & Author
+        label: Site Metadata, Author & Footer
         type: file
         path: src/_data/site.json
         format: json
@@ -248,16 +566,23 @@ content:
               - name: avatar
                 label: Avatar Image (JPG)
                 type: image
+                options:
+                  media: images
               - name: avatarWebp
                 label: Avatar Image (WebP)
                 type: image
+                options:
+                  media: images
               - name: bio
                 label: Short Biography
                 type: text
           - name: navigation
             label: Navigation Menu Links
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name} ({url})"
             fields:
               - name: name
                 label: Link Text
@@ -269,7 +594,10 @@ content:
           - name: socials
             label: Social Profile Links
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name}"
             fields:
               - name: name
                 label: Platform Name
@@ -280,10 +608,53 @@ content:
               - name: icon
                 label: Icon Identifier
                 type: string
+          - name: preloader
+            label: Entry Preloader
+            type: object
+            fields:
+              - name: ariaLabel
+                label: Screen Reader Label
+                type: string
+              - name: subtitle
+                label: Subtitle Text
+                type: string
+          - name: footer
+            label: Footer Copy
+            type: object
+            fields:
+              - name: copyrightSuffix
+                label: Copyright Suffix
+                type: string
+              - name: watermarkText
+                label: Watermark Display Name
+                type: string
+              - name: backToTopLabel
+                label: Back to Top Label
+                type: string
+          - name: seo
+            label: SEO & Social Defaults
+            type: object
+            fields:
+              - name: locale
+                label: Open Graph Locale
+                description: e.g. en_US or en_IN
+                type: string
+              - name: twitterHandle
+                label: X / Twitter Handle (Optional)
+                description: e.g. @indughosh
+                type: string
+              - name: defaultOgImage
+                label: Default Social Share Image
+                type: image
+                options:
+                  media: images
+              - name: googleSiteVerification
+                label: Google Search Console Verification Token
+                type: string
+              - name: bingSiteVerification
+                label: Bing Webmaster Verification Token
+                type: string
 
-      # -----------------------------------------------------------------------
-      # Homepage stat cards (src/_data/stats.json)
-      # -----------------------------------------------------------------------
       - name: hero-stats
         label: Hero Stats Cards
         type: file
@@ -308,9 +679,6 @@ content:
             description: A Tailwind class such as text-primary.
             type: string
 
-      # -----------------------------------------------------------------------
-      # Scrolling tech marquee (src/_data/techstack.json)
-      # -----------------------------------------------------------------------
       - name: techstack
         label: Tech Stack Marquee
         type: file
@@ -328,19 +696,36 @@ content:
             type: string
             required: true
 
-      # -----------------------------------------------------------------------
-      # About page (src/_data/about.json)
-      # -----------------------------------------------------------------------
       - name: about-content
-        label: About Page Sections
+        label: About Page Content
         type: file
         path: src/_data/about.json
         format: json
         fields:
+          - name: pageTitle
+            label: Page Heading
+            type: string
+          - name: pageDescription
+            label: Header Description
+            type: text
+          - name: seoDescription
+            label: SEO Meta Description
+            type: text
+          - name: bioParagraphs
+            label: Biography Paragraphs
+            description: Supports basic Markdown such as **bold** and [links](https://...).
+            type: text
+            list: true
+          - name: focusHeading
+            label: Focus Section Heading
+            type: string
           - name: focusAreas
             label: What I Focus On Cards
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{number}. {title}"
             fields:
               - name: number
                 label: Item Index
@@ -352,10 +737,16 @@ content:
               - name: description
                 label: Area Summary
                 type: text
+          - name: principlesHeading
+            label: Principles Section Heading
+            type: string
           - name: principles
             label: Engineering Principles
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
             fields:
               - name: title
                 label: Principle Name
@@ -363,12 +754,37 @@ content:
               - name: description
                 label: Core Philosophy
                 type: text
+          - name: sidebar
+            label: Profile Sidebar Card
+            type: object
+            fields:
+              - name: facts
+                label: Quick Facts
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{label} {value}"
+                fields:
+                  - name: label
+                    label: Label
+                    type: string
+                  - name: value
+                    label: Value
+                    type: string
+                  - name: highlight
+                    label: Highlight Status Color
+                    type: boolean
+                    default: false
+              - name: ctaLabel
+                label: Resume Button Text
+                type: string
+              - name: ctaUrl
+                label: Resume Button Path
+                type: string
 
-      # -----------------------------------------------------------------------
-      # Friends & webring (src/_data/friends.json)
-      # -----------------------------------------------------------------------
       - name: friends
-        label: Friends & Webring
+        label: Friends & Webring List
         type: file
         path: src/_data/friends.json
         format: json
@@ -407,16 +823,52 @@ content:
   - name: career
     label: Career
     type: group
+    icon: file-text
     items:
-      # -----------------------------------------------------------------------
-      # Resume data (src/_data/resume.json)
-      # -----------------------------------------------------------------------
       - name: resume
         label: Resume & Experience
         type: file
         path: src/_data/resume.json
         format: json
         fields:
+          - name: pageTitle
+            label: Browser Tab Title
+            type: string
+          - name: pageDescription
+            label: SEO Meta Description
+            type: text
+          - name: actions
+            label: Header Action Buttons
+            type: object
+            fields:
+              - name: printLabel
+                label: Print Button Label
+                type: string
+              - name: connectLabel
+                label: Connect Button Label
+                type: string
+              - name: connectUrl
+                label: Connect Profile URL
+                type: string
+          - name: sectionTitles
+            label: Section Headings
+            type: object
+            fields:
+              - name: summary
+                label: Summary Heading
+                type: string
+              - name: experience
+                label: Experience Heading
+                type: string
+              - name: education
+                label: Education Heading
+                type: string
+              - name: skills
+                label: Skills Heading
+                type: string
+              - name: certifications
+                label: Certifications Heading
+                type: string
           - name: basics
             label: Professional Summary
             type: object
@@ -439,7 +891,10 @@ content:
           - name: experience
             label: Work & Internship Experience
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{role} @ {company}"
             fields:
               - name: role
                 label: Job / Intern Title
@@ -468,7 +923,10 @@ content:
           - name: education
             label: Educational Background
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{degree} ({year})"
             fields:
               - name: degree
                 label: Degree Program
@@ -487,7 +945,10 @@ content:
           - name: skills
             label: Technical Skill Categories
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{category}"
             fields:
               - name: category
                 label: Category Name
@@ -499,7 +960,10 @@ content:
           - name: certifications
             label: Professional Certifications
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name} ({year})"
             fields:
               - name: name
                 label: Certification Name

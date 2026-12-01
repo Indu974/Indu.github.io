@@ -1,15 +1,15 @@
 {
   "title": "Indu Ghosh",
   "url": "https://indughosh.dev",
-  "tagline": "Software Developer & Builder",
-  "description": "Personal website, portfolio, thoughts, and digital garden of Indu Ghosh.",
+  "tagline": "Software developer",
+  "description": "Software developer portfolio, case studies, and technical notes by Indu Ghosh.",
   "author": {
     "name": "Indu Ghosh",
-    "role": "Software Developer",
+    "role": "Software developer",
     "location": "West Bengal, India",
     "avatar": "/images/indu.jpg",
     "avatarWebp": "/images/indu.webp",
-    "bio": "I build fast, accessible, and delightful digital products using modern web technologies."
+    "bio": "I build fast, accessible web apps and developer tools with TypeScript, Eleventy, and CSS."
   },
   "navigation": [
     { "name": "Home", "url": "/" },
@@ -22,6 +22,22 @@
   "socials": [
     { "name": "GitHub", "url": "https://github.com", "icon": "github-logo" },
     { "name": "LinkedIn", "url": "https://linkedin.com", "icon": "linkedin-logo" },
-    { "name": "X (Twitter)", "url": "https://x.com", "icon": "x-logo" }
-  ]
+    { "name": "X", "url": "https://x.com", "icon": "x-logo" }
+  ],
+  "preloader": {
+    "ariaLabel": "Loading portfolio",
+    "subtitle": "Software developer"
+  },
+  "footer": {
+    "copyrightSuffix": "All rights reserved.",
+    "watermarkText": "Indu Ghosh",
+    "backToTopLabel": "Back to top"
+  },
+  "seo": {
+    "locale": "en_US",
+    "twitterHandle": "",
+    "defaultOgImage": "/images/indu.jpg",
+    "googleSiteVerification": "",
+    "bingSiteVerification": ""
+  }
 }

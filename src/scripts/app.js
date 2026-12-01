@@ -96,7 +96,7 @@ function initAsciiCanvas(canvas, prefersReducedMotion) {
 
 	function rebuildGrid() {
 		if (!width || !height || !colors.length) return;
-		cellWidth = width < 640 ? 9 : 10;
+		cellWidth = width < 640 ? 9 : width > 1600 ? 12 : 10;
 		columns = Math.ceil(width / cellWidth);
 		rows = Math.ceil(height / cellHeight);
 		const count = columns * rows;
@@ -278,7 +278,15 @@ function initAsciiCanvas(canvas, prefersReducedMotion) {
 
 	function resize() {
 		const rect = updateBounds();
-		pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+		const nextRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+		if (
+			Math.abs(rect.width - width) < 0.5 &&
+			Math.abs(rect.height - height) < 0.5 &&
+			nextRatio === pixelRatio
+		) {
+			return;
+		}
+		pixelRatio = nextRatio;
 		width = rect.width;
 		height = rect.height;
 		canvas.width = Math.round(width * pixelRatio);
@@ -772,7 +780,7 @@ function initApp() {
 						});
 					}
 				},
-				{ threshold: 0.05, rootMargin: "0px 0px -24px 0px" },
+				{ threshold: 0.01, rootMargin: "0px 0px -8px 0px" },
 			);
 
 			deferredCards.forEach((card) => cardObserver.observe(card));

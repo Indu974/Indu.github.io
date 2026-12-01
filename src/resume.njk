@@ -1,53 +1,51 @@
 ---
 layout: layouts/page.njk
-title: Resume & Experience
-description: Professional experience, education, engineering skills, and career history of Indu Ghosh.
-
+seoKey: resume
 ---
 
-{% from "components/page-header.njk" import pageHeader %}
 {% from "components/cards.njk" import timelineItem %}
 
-<header class="py-12 sm:py-16 border-b border-base-content/10 mb-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-  <div class="motion-hero">
+<header class="py-8 sm:py-14 border-b border-base-content/10 mb-8 sm:mb-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+  <div class="motion-hero min-w-0">
     <h1 class="text-3xl sm:text-5xl font-black text-base-content tracking-tight">
       {{ resume.basics.name }}
     </h1>
-    <p class="text-lg text-primary font-medium mt-1">
+    <p class="text-base sm:text-lg text-primary font-medium mt-1">
       {{ resume.basics.title }} &middot; <span
-        class="text-base-content/60 text-base font-normal"
+        class="text-base-content/60 text-sm sm:text-base font-normal"
       >{{ resume.basics.location }}</span>
     </p>
   </div>
 
-  <div class="flex items-center gap-3">
+  <div class="flex flex-wrap items-center gap-3 shrink-0">
     <button
+      type="button"
       onclick="window.print()"
       class="btn btn-outline btn-sm"
     >
       <i class="ph ph-printer text-base"></i>
-      <span>Print / PDF</span>
+      <span>{{ resume.actions.printLabel }}</span>
     </button>
     <a
-      href="https://linkedin.com"
+      href="{{ resume.actions.connectUrl }}"
       target="_blank"
       rel="noopener noreferrer"
       class="btn btn-primary btn-sm shadow-sm shadow-primary/20"
     >
       <i class="ph ph-linkedin-logo text-base"></i>
-      <span>Connect</span>
+      <span>{{ resume.actions.connectLabel }}</span>
     </a>
   </div>
 </header>
 
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
   <!-- Left Main Column (Experience & Education) -->
-  <div class="lg:col-span-8 space-y-12">
+  <div class="lg:col-span-8 space-y-10 sm:space-y-12 min-w-0">
     <!-- Executive Summary -->
     <section>
       <h2 class="text-xl font-bold text-base-content mb-3 flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
-        Professional Summary
+        <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+        <span>{{ resume.sectionTitles.summary }}</span>
       </h2>
       <p class="text-base-content/80 leading-relaxed text-base">
         {{ resume.basics.summary }}
@@ -57,8 +55,8 @@ description: Professional experience, education, engineering skills, and career 
     <!-- Work Experience -->
     <section>
       <h2 class="text-xl font-bold text-base-content mb-6 flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
-        Work Experience
+        <span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
+        <span>{{ resume.sectionTitles.experience }}</span>
       </h2>
 
       <div class="space-y-2">
@@ -71,8 +69,8 @@ description: Professional experience, education, engineering skills, and career 
     <!-- Education -->
     <section>
       <h2 class="text-xl font-bold text-base-content mb-6 flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
-        Education
+        <span class="w-2.5 h-2.5 rounded-full bg-accent shrink-0"></span>
+        <span>{{ resume.sectionTitles.education }}</span>
       </h2>
 
       <div class="space-y-2">
@@ -84,12 +82,12 @@ description: Professional experience, education, engineering skills, and career 
   </div>
 
   <!-- Right Sidebar (Skills & Certifications) -->
-  <aside class="lg:col-span-4 space-y-8">
+  <aside class="lg:col-span-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-6 lg:gap-8 content-start">
     <!-- Skills by Category -->
-    <div class="motion-card card bg-base-200/80 border border-base-content/10 p-6 space-y-6">
+    <div class="motion-card card bg-base-200/80 border border-base-content/10 p-5 sm:p-6 space-y-6">
       <h2 class="text-lg font-bold text-base-content flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
-        Technical Expertise
+        <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+        <span>{{ resume.sectionTitles.skills }}</span>
       </h2>
 
       {% for group in resume.skills %}
@@ -115,19 +113,19 @@ description: Professional experience, education, engineering skills, and career 
     </div>
 
     <!-- Certifications -->
-    <div class="motion-card card bg-base-200/80 border border-base-content/10 p-6 space-y-4">
+    <div class="motion-card card bg-base-200/80 border border-base-content/10 p-5 sm:p-6 space-y-4">
       <h2 class="text-lg font-bold text-base-content flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
-        Certifications
+        <span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
+        <span>{{ resume.sectionTitles.certifications }}</span>
       </h2>
 
       <div class="space-y-3">
         {% for cert in resume.certifications %}
           <div class="p-3.5 rounded-xl bg-base-300/60 border border-base-content/5">
             <h3 class="text-sm font-bold text-base-content">{{ cert.name }}</h3>
-            <div class="flex justify-between items-center text-xs text-base-content/60 mt-1">
+            <div class="flex justify-between gap-2 items-center text-xs text-base-content/60 mt-1">
               <span>{{ cert.issuer }}</span>
-              <span class="font-mono">{{ cert.year }}</span>
+              <span class="font-mono shrink-0">{{ cert.year }}</span>
             </div>
           </div>
         {% endfor %}

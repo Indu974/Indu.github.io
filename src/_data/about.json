@@ -1,38 +1,68 @@
 {
+  "pageTitle": "About me",
+  "pageDescription": "Software developer focused on frontend architecture, accessible interfaces, and fast web apps.",
+  "seoDescription": "Background, focus areas, and engineering principles of Indu Ghosh.",
+  "bioParagraphs": [
+    "I'm Indu Ghosh, a computer science graduate with an 8.8 CGPA and software developer in West Bengal, India. Through internships and open-source work, I build frontend components, static sites, and CLI tools with automated tests.",
+    "My work focuses on frontend architecture, CSS design tokens, and static site generation. I keep bundle sizes small, write semantic HTML, and test keyboard and screen-reader flows."
+  ],
+  "focusHeading": "What I focus on",
   "focusAreas": [
     {
       "number": "01",
-      "title": "Component Systems",
-      "description": "Designing tokenized, composable component libraries that scale across multiple platforms and apps."
+      "title": "Component systems",
+      "description": "Building reusable UI components backed by shared color, spacing, and typography tokens."
     },
     {
       "number": "02",
-      "title": "Web Performance",
-      "description": "Optimizing Core Web Vitals, tree-shaking, minimal bundles, and asset pipeline tuning."
+      "title": "Web performance",
+      "description": "Keeping JavaScript payloads small, reducing layout shift, and tuning build and asset pipelines."
     },
     {
       "number": "03",
-      "title": "Static & Jamstack",
-      "description": "Harnessing 11ty, Vite, and modern edge runtimes for zero-friction content publication."
+      "title": "Static sites",
+      "description": "Shipping static sites with Eleventy, Vite, and Markdown so content updates build in seconds."
     },
     {
       "number": "04",
-      "title": "Accessibility (a11y)",
-      "description": "Adhering to WCAG standards, proper ARIA semantics, and keyboard-first user flows."
+      "title": "Accessibility",
+      "description": "Following WCAG contrast rules, semantic landmarks, and full keyboard navigation across pages."
     }
   ],
+  "principlesHeading": "Engineering principles",
   "principles": [
     {
       "title": "Simplicity beats cleverness",
-      "description": "Write code that is easy to delete, easy to reason about, and straightforward to test."
+      "description": "Write code that another developer can read, test, and delete without surprises."
     },
     {
       "title": "Progressive enhancement",
-      "description": "The web works best when core content is accessible first, then enhanced with scripts."
+      "description": "Render core content in HTML first, then layer JavaScript interactions on top."
     },
     {
       "title": "Open by default",
-      "description": "Share knowledge, write in public, and build tools that empower the wider developer community."
+      "description": "Document decisions in public and release reusable tools when they solve common problems."
     }
-  ]
+  ],
+  "sidebar": {
+    "facts": [
+      {
+        "label": "Experience",
+        "value": "Entry level",
+        "highlight": false
+      },
+      {
+        "label": "Academics",
+        "value": "8.8 CGPA, B.Tech CS",
+        "highlight": false
+      },
+      {
+        "label": "Status",
+        "value": "Open to collaborate",
+        "highlight": true
+      }
+    ],
+    "ctaLabel": "View full resume",
+    "ctaUrl": "/resume/"
+  }
 }

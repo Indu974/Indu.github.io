@@ -1,0 +1,38 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.title }}</title>
+  <subtitle>{{ site.description }}</subtitle>
+  <link href="{{ '/feed.xml' | absoluteUrl(site.url) }}" rel="self" type="application/atom+xml" />
+  <link href="{{ '/' | absoluteUrl(site.url) }}" rel="alternate" type="text/html" />
+  <updated>{{ collections.post | newestDate }}</updated>
+  <id>{{ '/' | absoluteUrl(site.url) }}</id>
+  <author>
+    <name>{{ site.author.name }}</name>
+  </author>
+  {%- for post in collections.post | reverse %}
+    {%- if not post.data.noindex %}
+      {%- set postUrl = post.url | absoluteUrl(site.url) %}
+  <entry>
+    <title>{{ post.data.title | escape }}</title>
+    <link href="{{ postUrl }}" rel="alternate" type="text/html" />
+    <updated>{{ post.date | isoDateString }}</updated>
+    <id>{{ postUrl }}</id>
+    {%- if post.data.description %}
+    <summary type="text">{{ post.data.description | escape }}</summary>
+    {%- endif %}
+    {%- if post.data.tags %}
+      {%- for tag in post.data.tags %}
+        {%- if tag != "post" %}
+    <category term="{{ tag | escape }}" />
+        {%- endif %}
+      {%- endfor %}
+    {%- endif %}
+    <content type="html">{{ (post.content or post.templateContent) | escape }}</content>
+  </entry>
+    {%- endif %}
+  {%- endfor %}
+</feed>

@@ -1,0 +1,62 @@
+{
+  "projects": {
+    "title": "Projects and case studies",
+    "description": "Engineering write-ups on design systems, WebGL graph rendering, static publishing, and CLI tools.",
+    "seoDescription": "Engineering case studies and open-source tools built by Indu Ghosh.",
+    "callout": {
+      "heading": "Open-source repositories",
+      "body": "Public repositories, utilities, and experiments are hosted on GitHub.",
+      "ctaLabel": "Visit GitHub profile",
+      "ctaUrl": "https://github.com"
+    }
+  },
+  "blog": {
+    "title": "Writing and notes",
+    "seoTitle": "Blog",
+    "description": "Notes on frontend architecture, Eleventy, Tailwind CSS, and software engineering.",
+    "seoDescription": "Articles and engineering notes on web development and static site architecture.",
+    "emptyText": "No blog posts found yet."
+  },
+  "friends": {
+    "title": "Friends and collaborators",
+    "seoTitle": "Friends and webring",
+    "description": "A small webring of engineers, designers, and writers whose work I follow.",
+    "seoDescription": "Personal webring of colleagues, designers, and open-source collaborators.",
+    "introNote": "Personal homepages keep the open web connected. Below are engineers, designers, and writers I have worked with or learned from.",
+    "joinSection": {
+      "heading": "Join the webring",
+      "body": "If we have worked together or you maintain a personal site, open a pull request on GitHub with your entry.",
+      "snippetCaption": "Sample entry format in src/_data/friends.json:",
+      "snippetCode": "{\n  \"name\": \"Your Name\",\n  \"role\": \"Software Engineer / Designer\",\n  \"website\": \"https://yourwebsite.com\",\n  \"github\": \"https://github.com/yourhandle\",\n  \"avatar\": \"https://yourwebsite.com/avatar.jpg\"\n}",
+      "ctaLabel": "Submit via GitHub pull request",
+      "ctaUrl": "https://github.com"
+    }
+  },
+  "notFound": {
+    "badge": "404",
+    "title": "Page not found",
+    "seoTitle": "Page not found",
+    "description": "The page at this URL does not exist or has moved.",
+    "seoDescription": "The requested page does not exist or has moved.",
+    "actions": [
+      {
+        "label": "Back to homepage",
+        "url": "/",
+        "icon": "house",
+        "variant": "primary"
+      },
+      {
+        "label": "Browse projects",
+        "url": "/projects/",
+        "icon": "folder-open",
+        "variant": "outline"
+      },
+      {
+        "label": "Read blog",
+        "url": "/blog/",
+        "icon": "article",
+        "variant": "ghost"
+      }
+    ]
+  }
+}

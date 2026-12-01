@@ -1,8 +1,8 @@
 [
   {
     "title": "Experience",
-    "value": "Fresher",
-    "description": "Ready to Build · Open to Roles",
+    "value": "Entry level",
+    "description": "Open to full-time roles",
     "color": "text-primary"
   },
   {
@@ -13,8 +13,8 @@
   },
   {
     "title": "Credentials",
-    "value": "4+ Completed",
-    "description": "Trainings, Internships & Certs",
+    "value": "4+ completed",
+    "description": "Internships and certifications",
     "color": "text-accent"
   }
 ]

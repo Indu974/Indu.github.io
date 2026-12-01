@@ -1,47 +1,35 @@
 ---
 layout: layouts/page.njk
-title: Page Not Found (404)
-description: The page you are looking for does not exist or has been moved.
+seoKey: notFound
 permalink: 404.html
+noindex: true
 eleventyExcludeFromCollections: true
 ---
 
-<div class="py-16 sm:py-24 text-center max-w-xl mx-auto space-y-6">
+<div class="py-12 sm:py-24 text-center max-w-xl mx-auto space-y-6">
   <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-base-200/80 border border-base-content/10 shadow-xs mb-2">
     <i class="ph ph-compass text-4xl text-primary animate-pulse"></i>
   </div>
 
   <div class="space-y-2">
-    <span class="text-xs font-mono font-bold uppercase tracking-wider text-primary">Error 404</span>
+    <span class="text-xs font-mono font-bold uppercase tracking-wider text-primary">{{ pages.notFound.badge }}</span>
     <h1 class="text-3xl sm:text-5xl font-black text-base-content tracking-tight">
-      Lost in Cyberspace
+      {{ pages.notFound.title }}
     </h1>
     <p class="text-base text-base-content/70 leading-relaxed pt-2">
-      The link you clicked may be broken, outdated, or the page may have been moved. Let's get you back on track.
+      {{ pages.notFound.description }}
     </p>
   </div>
 
   <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
-    <a
-      href="/"
-      class="btn btn-primary shadow-sm flex items-center gap-2"
-    >
-      <i class="ph ph-house text-base"></i>
-      <span>Back to Homepage</span>
-    </a>
-    <a
-      href="/projects/"
-      class="btn btn-outline flex items-center gap-2"
-    >
-      <i class="ph ph-folder-open text-base"></i>
-      <span>Browse Projects</span>
-    </a>
-    <a
-      href="/blog/"
-      class="btn btn-ghost flex items-center gap-2"
-    >
-      <i class="ph ph-article text-base"></i>
-      <span>Read Blog</span>
-    </a>
+    {% for action in pages.notFound.actions %}
+      <a
+        href="{{ action.url }}"
+        class="btn flex items-center gap-2 {{ 'btn-primary shadow-sm' if action.variant == 'primary' else ('btn-outline' if action.variant == 'outline' else 'btn-ghost') }}"
+      >
+        <i class="ph ph-{{ action.icon }} text-base"></i>
+        <span>{{ action.label }}</span>
+      </a>
+    {% endfor %}
   </div>
 </div>
