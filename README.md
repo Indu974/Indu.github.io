@@ -5,11 +5,13 @@ A modern, fast, component-driven website built with the latest **Eleventy v3**, 
 ## 🎨 Typography & Design Tokens
 
 ### Fonts
+
 - **Headlines / Display / Brand**: `Fraunces` (Google Font &mdash; elegant variable optical-size serif)
 - **Body / Interface**: `Sora` (Google Font &mdash; geometric, modern clean sans-serif)
 - **Monospace / Code**: `Fira Code` (Google Font &mdash; developer programming font with ligatures)
 
 ### Light Mode (`data-theme="light"`)
+
 - **Background**: `#F4F1E8` (Warm parchment cream)
 - **Text**: `#2D3A1F` (Deep forest olive)
 - **Primary**: `#2D3A1F`
@@ -17,6 +19,7 @@ A modern, fast, component-driven website built with the latest **Eleventy v3**, 
 - **Surface / Cards**: `#EAE6DB` (Elevated warm tone)
 
 ### Dark Mode (`data-theme="dark"`)
+
 - **Background**: `#1A2340` (Midnight navy)
 - **Text**: `#F4EAD5` (Warm antique cream)
 - **Primary**: `#D4A574` (Warm terracotta amber)
