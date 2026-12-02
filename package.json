@@ -1,9 +1,14 @@
 {
-  "name": "indughosh",
+  "name": "indughosh.github.io",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Personal portfolio site built with Eleventy, Vite and Tailwind CSS",
+  "homepage": "https://indughosh.github.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/InduGhosh/InduGhosh.github.io.git"
+  },
   "engines": {
     "node": ">=22"
   },

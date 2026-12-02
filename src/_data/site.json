@@ -1,6 +1,6 @@
 {
 	"title": "Indu Ghosh",
-	"url": "https://indughosh.dev",
+	"url": "https://indughosh.github.io",
 	"tagline": "Software developer",
 	"description": "Software developer portfolio, case studies, and technical notes by Indu Ghosh.",
 	"author": {
@@ -20,7 +20,7 @@
 		{ "name": "Friends", "url": "/friends/" }
 	],
 	"socials": [
-		{ "name": "GitHub", "url": "https://github.com", "icon": "github-logo" },
+		{ "name": "GitHub", "url": "https://github.com/InduGhosh", "icon": "github-logo" },
 		{
 			"name": "LinkedIn",
 			"url": "https://linkedin.com",

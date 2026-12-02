@@ -7,7 +7,7 @@
 			"heading": "Open-source repositories",
 			"body": "Public repositories, utilities, and experiments are hosted on GitHub.",
 			"ctaLabel": "Visit GitHub profile",
-			"ctaUrl": "https://github.com"
+			"ctaUrl": "https://github.com/InduGhosh"
 		}
 	},
 	"blog": {
@@ -29,7 +29,7 @@
 			"snippetCaption": "Sample entry format in src/_data/friends.json:",
 			"snippetCode": "{\n  \"name\": \"Your Name\",\n  \"role\": \"Software Engineer / Designer\",\n  \"website\": \"https://yourwebsite.com\",\n  \"github\": \"https://github.com/yourhandle\",\n  \"avatar\": \"https://yourwebsite.com/avatar.jpg\"\n}",
 			"ctaLabel": "Submit via GitHub pull request",
-			"ctaUrl": "https://github.com"
+			"ctaUrl": "https://github.com/InduGhosh/InduGhosh.github.io"
 		}
 	},
 	"notFound": {

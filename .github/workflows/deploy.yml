@@ -16,9 +16,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-    # Skip deployments when only non-site files change (faster, saves minutes)
+    # Skip deployments when only root non-site files change (faster, saves minutes)
     paths-ignore:
-      - "**.md"
+      - "*.md"
       - ".gitignore"
       - "LICENSE"
   workflow_dispatch:
@@ -47,10 +47,9 @@ concurrency:
 # Global environment variables
 # -----------------------------------------------------------------------------
 env:
-  # 👉 EDIT ME: your repository name (used as the URL sub-path).
-  # Site URL will be: https://<username>.github.io/<REPO_NAME>/
-  # Use "" for a user/org site (<username>.github.io) or a custom domain.
-  REPO_NAME: "indughosh.github.io"
+  # Repository name (e.g. "InduGhosh.github.io" for user site or "my-site" for project site).
+  # User/org sites (*.github.io) resolve to BASE_PATH="/"; project sites resolve to "/<REPO_NAME>/".
+  REPO_NAME: "InduGhosh.github.io"
 
   NODE_VERSION: 22
 
@@ -84,16 +83,21 @@ jobs:
         uses: actions/configure-pages@v5
 
       # Derives BASE_PATH from REPO_NAME and exposes it to all later steps.
-      # Read by .eleventy.js (pathPrefix) and Vite (base).
-      #   REPO_NAME="my-site" → BASE_PATH=/my-site/
-      #   REPO_NAME=""        → BASE_PATH=/
+      # Read by eleventy.config.js (pathPrefix) and Vite (base).
+      #   REPO_NAME="my-site"             → BASE_PATH=/my-site/
+      #   REPO_NAME="InduGhosh.github.io" → BASE_PATH=/
+      #   REPO_NAME=""                    → BASE_PATH=/
       - name: Compute base path
         run: |
-          if [ -n "$REPO_NAME" ]; then
-            echo "BASE_PATH=/$REPO_NAME/" >> "$GITHUB_ENV"
-          else
-            echo "BASE_PATH=/" >> "$GITHUB_ENV"
-          fi
+          repo_lower=$(printf '%s' "$REPO_NAME" | tr '[:upper:]' '[:lower:]')
+          case "$repo_lower" in
+            ""|*.github.io)
+              echo "BASE_PATH=/" >> "$GITHUB_ENV"
+              ;;
+            *)
+              echo "BASE_PATH=/$REPO_NAME/" >> "$GITHUB_ENV"
+              ;;
+          esac
 
       # Caches Eleventy and Vite build caches between runs for faster rebuilds.
       # Adjust the paths if your project uses different cache folders.
